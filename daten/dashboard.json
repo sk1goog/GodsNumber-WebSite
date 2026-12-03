@@ -1,0 +1,2116 @@
+{
+  "schema": 1,
+  "stand": [
+    {
+      "trainingsstufe": 2,
+      "stufe_name": "Erste Ebene",
+      "stufen_gesamt": 8,
+      "fertig": false,
+      "fenster_gezaehlt": 200,
+      "fenster_groesse": 200,
+      "fenster_erfolgreich": 151,
+      "fenster_quote": 0.755,
+      "aufstieg_quote": 0.9,
+      "max_zuege": 30,
+      "versuche_gesamt": 23813,
+      "laeufe": 2,
+      "db_eintraege": 38383,
+      "db_ungueltig": 0,
+      "verbesserungen_datenbank": 67781,
+      "verbesserungen_neu": 53717,
+      "version": "0.4.0",
+      "stand_vom": "2026-11-28T10:09:24",
+      "erstellt": "2026-12-01T21:57:56"
+    }
+  ],
+  "stufen": [
+    {
+      "nummer": 1,
+      "name": "Weißes Kreuz",
+      "ziel": 4,
+      "max_zuege": 20,
+      "status": "erreicht"
+    },
+    {
+      "nummer": 2,
+      "name": "Erste Ebene",
+      "ziel": 8,
+      "max_zuege": 30,
+      "status": "aktuell"
+    },
+    {
+      "nummer": 3,
+      "name": "Zweite Ebene halb",
+      "ziel": 10,
+      "max_zuege": 30,
+      "status": "offen"
+    },
+    {
+      "nummer": 4,
+      "name": "Zweite Ebene",
+      "ziel": 12,
+      "max_zuege": 30,
+      "status": "offen"
+    },
+    {
+      "nummer": 5,
+      "name": "Gelb 2 Steine",
+      "ziel": 14,
+      "max_zuege": 40,
+      "status": "offen"
+    },
+    {
+      "nummer": 6,
+      "name": "Gelb 4 Steine",
+      "ziel": 16,
+      "max_zuege": 40,
+      "status": "offen"
+    },
+    {
+      "nummer": 7,
+      "name": "Gelb 6 Steine",
+      "ziel": 18,
+      "max_zuege": 40,
+      "status": "offen"
+    },
+    {
+      "nummer": 8,
+      "name": "Gelöst",
+      "ziel": 20,
+      "max_zuege": 40,
+      "status": "offen"
+    }
+  ],
+  "fenster": [
+    {
+      "nr": 1,
+      "erfolgreich": true,
+      "zuege": 14
+    },
+    {
+      "nr": 2,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 3,
+      "erfolgreich": true,
+      "zuege": 14
+    },
+    {
+      "nr": 4,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 5,
+      "erfolgreich": true,
+      "zuege": 19
+    },
+    {
+      "nr": 6,
+      "erfolgreich": true,
+      "zuege": 11
+    },
+    {
+      "nr": 7,
+      "erfolgreich": true,
+      "zuege": 11
+    },
+    {
+      "nr": 8,
+      "erfolgreich": true,
+      "zuege": 21
+    },
+    {
+      "nr": 9,
+      "erfolgreich": true,
+      "zuege": 18
+    },
+    {
+      "nr": 10,
+      "erfolgreich": true,
+      "zuege": 19
+    },
+    {
+      "nr": 11,
+      "erfolgreich": true,
+      "zuege": 20
+    },
+    {
+      "nr": 12,
+      "erfolgreich": true,
+      "zuege": 14
+    },
+    {
+      "nr": 13,
+      "erfolgreich": true,
+      "zuege": 22
+    },
+    {
+      "nr": 14,
+      "erfolgreich": true,
+      "zuege": 13
+    },
+    {
+      "nr": 15,
+      "erfolgreich": true,
+      "zuege": 15
+    },
+    {
+      "nr": 16,
+      "erfolgreich": true,
+      "zuege": 20
+    },
+    {
+      "nr": 17,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 18,
+      "erfolgreich": true,
+      "zuege": 19
+    },
+    {
+      "nr": 19,
+      "erfolgreich": true,
+      "zuege": 13
+    },
+    {
+      "nr": 20,
+      "erfolgreich": true,
+      "zuege": 16
+    },
+    {
+      "nr": 21,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 22,
+      "erfolgreich": true,
+      "zuege": 17
+    },
+    {
+      "nr": 23,
+      "erfolgreich": true,
+      "zuege": 14
+    },
+    {
+      "nr": 24,
+      "erfolgreich": true,
+      "zuege": 12
+    },
+    {
+      "nr": 25,
+      "erfolgreich": true,
+      "zuege": 19
+    },
+    {
+      "nr": 26,
+      "erfolgreich": true,
+      "zuege": 18
+    },
+    {
+      "nr": 27,
+      "erfolgreich": true,
+      "zuege": 15
+    },
+    {
+      "nr": 28,
+      "erfolgreich": true,
+      "zuege": 19
+    },
+    {
+      "nr": 29,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 30,
+      "erfolgreich": true,
+      "zuege": 14
+    },
+    {
+      "nr": 31,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 32,
+      "erfolgreich": true,
+      "zuege": 15
+    },
+    {
+      "nr": 33,
+      "erfolgreich": true,
+      "zuege": 9
+    },
+    {
+      "nr": 34,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 35,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 36,
+      "erfolgreich": true,
+      "zuege": 14
+    },
+    {
+      "nr": 37,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 38,
+      "erfolgreich": true,
+      "zuege": 16
+    },
+    {
+      "nr": 39,
+      "erfolgreich": true,
+      "zuege": 6
+    },
+    {
+      "nr": 40,
+      "erfolgreich": true,
+      "zuege": 18
+    },
+    {
+      "nr": 41,
+      "erfolgreich": true,
+      "zuege": 16
+    },
+    {
+      "nr": 42,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 43,
+      "erfolgreich": true,
+      "zuege": 19
+    },
+    {
+      "nr": 44,
+      "erfolgreich": true,
+      "zuege": 11
+    },
+    {
+      "nr": 45,
+      "erfolgreich": true,
+      "zuege": 14
+    },
+    {
+      "nr": 46,
+      "erfolgreich": true,
+      "zuege": 17
+    },
+    {
+      "nr": 47,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 48,
+      "erfolgreich": true,
+      "zuege": 21
+    },
+    {
+      "nr": 49,
+      "erfolgreich": true,
+      "zuege": 12
+    },
+    {
+      "nr": 50,
+      "erfolgreich": true,
+      "zuege": 18
+    },
+    {
+      "nr": 51,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 52,
+      "erfolgreich": true,
+      "zuege": 15
+    },
+    {
+      "nr": 53,
+      "erfolgreich": true,
+      "zuege": 15
+    },
+    {
+      "nr": 54,
+      "erfolgreich": true,
+      "zuege": 14
+    },
+    {
+      "nr": 55,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 56,
+      "erfolgreich": true,
+      "zuege": 20
+    },
+    {
+      "nr": 57,
+      "erfolgreich": true,
+      "zuege": 14
+    },
+    {
+      "nr": 58,
+      "erfolgreich": true,
+      "zuege": 16
+    },
+    {
+      "nr": 59,
+      "erfolgreich": true,
+      "zuege": 12
+    },
+    {
+      "nr": 60,
+      "erfolgreich": true,
+      "zuege": 14
+    },
+    {
+      "nr": 61,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 62,
+      "erfolgreich": true,
+      "zuege": 22
+    },
+    {
+      "nr": 63,
+      "erfolgreich": true,
+      "zuege": 19
+    },
+    {
+      "nr": 64,
+      "erfolgreich": true,
+      "zuege": 13
+    },
+    {
+      "nr": 65,
+      "erfolgreich": true,
+      "zuege": 18
+    },
+    {
+      "nr": 66,
+      "erfolgreich": true,
+      "zuege": 19
+    },
+    {
+      "nr": 67,
+      "erfolgreich": true,
+      "zuege": 11
+    },
+    {
+      "nr": 68,
+      "erfolgreich": true,
+      "zuege": 15
+    },
+    {
+      "nr": 69,
+      "erfolgreich": true,
+      "zuege": 14
+    },
+    {
+      "nr": 70,
+      "erfolgreich": true,
+      "zuege": 13
+    },
+    {
+      "nr": 71,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 72,
+      "erfolgreich": true,
+      "zuege": 15
+    },
+    {
+      "nr": 73,
+      "erfolgreich": true,
+      "zuege": 16
+    },
+    {
+      "nr": 74,
+      "erfolgreich": true,
+      "zuege": 16
+    },
+    {
+      "nr": 75,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 76,
+      "erfolgreich": true,
+      "zuege": 17
+    },
+    {
+      "nr": 77,
+      "erfolgreich": true,
+      "zuege": 9
+    },
+    {
+      "nr": 78,
+      "erfolgreich": true,
+      "zuege": 14
+    },
+    {
+      "nr": 79,
+      "erfolgreich": true,
+      "zuege": 13
+    },
+    {
+      "nr": 80,
+      "erfolgreich": true,
+      "zuege": 15
+    },
+    {
+      "nr": 81,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 82,
+      "erfolgreich": true,
+      "zuege": 13
+    },
+    {
+      "nr": 83,
+      "erfolgreich": true,
+      "zuege": 20
+    },
+    {
+      "nr": 84,
+      "erfolgreich": true,
+      "zuege": 15
+    },
+    {
+      "nr": 85,
+      "erfolgreich": true,
+      "zuege": 16
+    },
+    {
+      "nr": 86,
+      "erfolgreich": true,
+      "zuege": 20
+    },
+    {
+      "nr": 87,
+      "erfolgreich": true,
+      "zuege": 15
+    },
+    {
+      "nr": 88,
+      "erfolgreich": true,
+      "zuege": 14
+    },
+    {
+      "nr": 89,
+      "erfolgreich": true,
+      "zuege": 12
+    },
+    {
+      "nr": 90,
+      "erfolgreich": true,
+      "zuege": 18
+    },
+    {
+      "nr": 91,
+      "erfolgreich": true,
+      "zuege": 19
+    },
+    {
+      "nr": 92,
+      "erfolgreich": true,
+      "zuege": 14
+    },
+    {
+      "nr": 93,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 94,
+      "erfolgreich": true,
+      "zuege": 17
+    },
+    {
+      "nr": 95,
+      "erfolgreich": true,
+      "zuege": 17
+    },
+    {
+      "nr": 96,
+      "erfolgreich": true,
+      "zuege": 13
+    },
+    {
+      "nr": 97,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 98,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 99,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 100,
+      "erfolgreich": true,
+      "zuege": 12
+    },
+    {
+      "nr": 101,
+      "erfolgreich": true,
+      "zuege": 18
+    },
+    {
+      "nr": 102,
+      "erfolgreich": true,
+      "zuege": 21
+    },
+    {
+      "nr": 103,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 104,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 105,
+      "erfolgreich": true,
+      "zuege": 13
+    },
+    {
+      "nr": 106,
+      "erfolgreich": true,
+      "zuege": 14
+    },
+    {
+      "nr": 107,
+      "erfolgreich": true,
+      "zuege": 9
+    },
+    {
+      "nr": 108,
+      "erfolgreich": true,
+      "zuege": 20
+    },
+    {
+      "nr": 109,
+      "erfolgreich": true,
+      "zuege": 15
+    },
+    {
+      "nr": 110,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 111,
+      "erfolgreich": true,
+      "zuege": 12
+    },
+    {
+      "nr": 112,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 113,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 114,
+      "erfolgreich": true,
+      "zuege": 8
+    },
+    {
+      "nr": 115,
+      "erfolgreich": true,
+      "zuege": 11
+    },
+    {
+      "nr": 116,
+      "erfolgreich": true,
+      "zuege": 13
+    },
+    {
+      "nr": 117,
+      "erfolgreich": true,
+      "zuege": 19
+    },
+    {
+      "nr": 118,
+      "erfolgreich": true,
+      "zuege": 16
+    },
+    {
+      "nr": 119,
+      "erfolgreich": true,
+      "zuege": 13
+    },
+    {
+      "nr": 120,
+      "erfolgreich": true,
+      "zuege": 13
+    },
+    {
+      "nr": 121,
+      "erfolgreich": true,
+      "zuege": 16
+    },
+    {
+      "nr": 122,
+      "erfolgreich": true,
+      "zuege": 17
+    },
+    {
+      "nr": 123,
+      "erfolgreich": true,
+      "zuege": 19
+    },
+    {
+      "nr": 124,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 125,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 126,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 127,
+      "erfolgreich": true,
+      "zuege": 17
+    },
+    {
+      "nr": 128,
+      "erfolgreich": true,
+      "zuege": 18
+    },
+    {
+      "nr": 129,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 130,
+      "erfolgreich": true,
+      "zuege": 15
+    },
+    {
+      "nr": 131,
+      "erfolgreich": true,
+      "zuege": 12
+    },
+    {
+      "nr": 132,
+      "erfolgreich": true,
+      "zuege": 19
+    },
+    {
+      "nr": 133,
+      "erfolgreich": true,
+      "zuege": 15
+    },
+    {
+      "nr": 134,
+      "erfolgreich": true,
+      "zuege": 16
+    },
+    {
+      "nr": 135,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 136,
+      "erfolgreich": true,
+      "zuege": 19
+    },
+    {
+      "nr": 137,
+      "erfolgreich": true,
+      "zuege": 20
+    },
+    {
+      "nr": 138,
+      "erfolgreich": true,
+      "zuege": 18
+    },
+    {
+      "nr": 139,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 140,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 141,
+      "erfolgreich": true,
+      "zuege": 15
+    },
+    {
+      "nr": 142,
+      "erfolgreich": true,
+      "zuege": 14
+    },
+    {
+      "nr": 143,
+      "erfolgreich": true,
+      "zuege": 17
+    },
+    {
+      "nr": 144,
+      "erfolgreich": true,
+      "zuege": 23
+    },
+    {
+      "nr": 145,
+      "erfolgreich": true,
+      "zuege": 12
+    },
+    {
+      "nr": 146,
+      "erfolgreich": true,
+      "zuege": 14
+    },
+    {
+      "nr": 147,
+      "erfolgreich": true,
+      "zuege": 13
+    },
+    {
+      "nr": 148,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 149,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 150,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 151,
+      "erfolgreich": true,
+      "zuege": 11
+    },
+    {
+      "nr": 152,
+      "erfolgreich": true,
+      "zuege": 18
+    },
+    {
+      "nr": 153,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 154,
+      "erfolgreich": true,
+      "zuege": 14
+    },
+    {
+      "nr": 155,
+      "erfolgreich": true,
+      "zuege": 13
+    },
+    {
+      "nr": 156,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 157,
+      "erfolgreich": true,
+      "zuege": 9
+    },
+    {
+      "nr": 158,
+      "erfolgreich": true,
+      "zuege": 21
+    },
+    {
+      "nr": 159,
+      "erfolgreich": true,
+      "zuege": 14
+    },
+    {
+      "nr": 160,
+      "erfolgreich": true,
+      "zuege": 21
+    },
+    {
+      "nr": 161,
+      "erfolgreich": true,
+      "zuege": 15
+    },
+    {
+      "nr": 162,
+      "erfolgreich": true,
+      "zuege": 19
+    },
+    {
+      "nr": 163,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 164,
+      "erfolgreich": true,
+      "zuege": 10
+    },
+    {
+      "nr": 165,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 166,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 167,
+      "erfolgreich": true,
+      "zuege": 15
+    },
+    {
+      "nr": 168,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 169,
+      "erfolgreich": true,
+      "zuege": 19
+    },
+    {
+      "nr": 170,
+      "erfolgreich": true,
+      "zuege": 13
+    },
+    {
+      "nr": 171,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 172,
+      "erfolgreich": true,
+      "zuege": 13
+    },
+    {
+      "nr": 173,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 174,
+      "erfolgreich": true,
+      "zuege": 16
+    },
+    {
+      "nr": 175,
+      "erfolgreich": true,
+      "zuege": 18
+    },
+    {
+      "nr": 176,
+      "erfolgreich": true,
+      "zuege": 19
+    },
+    {
+      "nr": 177,
+      "erfolgreich": true,
+      "zuege": 20
+    },
+    {
+      "nr": 178,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 179,
+      "erfolgreich": true,
+      "zuege": 20
+    },
+    {
+      "nr": 180,
+      "erfolgreich": true,
+      "zuege": 22
+    },
+    {
+      "nr": 181,
+      "erfolgreich": true,
+      "zuege": 6
+    },
+    {
+      "nr": 182,
+      "erfolgreich": true,
+      "zuege": 16
+    },
+    {
+      "nr": 183,
+      "erfolgreich": true,
+      "zuege": 12
+    },
+    {
+      "nr": 184,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 185,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 186,
+      "erfolgreich": true,
+      "zuege": 16
+    },
+    {
+      "nr": 187,
+      "erfolgreich": true,
+      "zuege": 18
+    },
+    {
+      "nr": 188,
+      "erfolgreich": true,
+      "zuege": 18
+    },
+    {
+      "nr": 189,
+      "erfolgreich": true,
+      "zuege": 19
+    },
+    {
+      "nr": 190,
+      "erfolgreich": true,
+      "zuege": 19
+    },
+    {
+      "nr": 191,
+      "erfolgreich": true,
+      "zuege": 16
+    },
+    {
+      "nr": 192,
+      "erfolgreich": true,
+      "zuege": 18
+    },
+    {
+      "nr": 193,
+      "erfolgreich": true,
+      "zuege": 15
+    },
+    {
+      "nr": 194,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 195,
+      "erfolgreich": true,
+      "zuege": 11
+    },
+    {
+      "nr": 196,
+      "erfolgreich": true,
+      "zuege": 14
+    },
+    {
+      "nr": 197,
+      "erfolgreich": false,
+      "zuege": null
+    },
+    {
+      "nr": 198,
+      "erfolgreich": true,
+      "zuege": 15
+    },
+    {
+      "nr": 199,
+      "erfolgreich": true,
+      "zuege": 18
+    },
+    {
+      "nr": 200,
+      "erfolgreich": true,
+      "zuege": 15
+    }
+  ],
+  "messungen": [
+    {
+      "datum": "2026-11-28",
+      "label": "v1.0-grundlage",
+      "version": "0.1.0",
+      "konfig_fingerabdruck": "4e67278d700d",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "1",
+      "quote": 1.0,
+      "zuege_min": 4,
+      "zuege_mittel": 14.3,
+      "zuege_median": 14.0,
+      "zuege_max": 23,
+      "dauer_s": 12.1,
+      "drehungen": "nein",
+      "zusammenfassen": "nein",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 1
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v1.0-grundlage",
+      "version": "0.1.0",
+      "konfig_fingerabdruck": "4e67278d700d",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "2",
+      "quote": 0.4,
+      "zuege_min": 6,
+      "zuege_mittel": 16.1,
+      "zuege_median": 17.0,
+      "zuege_max": 21,
+      "dauer_s": 12.1,
+      "drehungen": "nein",
+      "zusammenfassen": "nein",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 1
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v1.0-grundlage",
+      "version": "0.1.0",
+      "konfig_fingerabdruck": "4e67278d700d",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "gesamt",
+      "quote": 0.4,
+      "zuege_min": 19,
+      "zuege_mittel": 30.3,
+      "zuege_median": 30.5,
+      "zuege_max": 39,
+      "dauer_s": 12.1,
+      "drehungen": "nein",
+      "zusammenfassen": "nein",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 1
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v2.0-gegenprobe-ohne-drehungen",
+      "version": "0.2.0",
+      "konfig_fingerabdruck": "bc50f546bbaf",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "1",
+      "quote": 1.0,
+      "zuege_min": 4,
+      "zuege_mittel": 14.3,
+      "zuege_median": 14.0,
+      "zuege_max": 23,
+      "dauer_s": 11.6,
+      "drehungen": "nein",
+      "zusammenfassen": "nein",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 2
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v2.0-gegenprobe-ohne-drehungen",
+      "version": "0.2.0",
+      "konfig_fingerabdruck": "bc50f546bbaf",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "2",
+      "quote": 0.4,
+      "zuege_min": 6,
+      "zuege_mittel": 16.1,
+      "zuege_median": 17.0,
+      "zuege_max": 21,
+      "dauer_s": 11.6,
+      "drehungen": "nein",
+      "zusammenfassen": "nein",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 2
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v2.0-gegenprobe-ohne-drehungen",
+      "version": "0.2.0",
+      "konfig_fingerabdruck": "bc50f546bbaf",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "gesamt",
+      "quote": 0.4,
+      "zuege_min": 19,
+      "zuege_mittel": 30.3,
+      "zuege_median": 30.5,
+      "zuege_max": 39,
+      "dauer_s": 11.6,
+      "drehungen": "nein",
+      "zusammenfassen": "nein",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 2
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v2.0-drehungen",
+      "version": "0.2.0",
+      "konfig_fingerabdruck": "21f10135961b",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "1",
+      "quote": 1.0,
+      "zuege_min": 4,
+      "zuege_mittel": 13.9,
+      "zuege_median": 14.0,
+      "zuege_max": 24,
+      "dauer_s": 5.8,
+      "drehungen": "ja",
+      "zusammenfassen": "nein",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 2
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v2.0-drehungen",
+      "version": "0.2.0",
+      "konfig_fingerabdruck": "21f10135961b",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "2",
+      "quote": 0.69,
+      "zuege_min": 10,
+      "zuege_mittel": 17.4,
+      "zuege_median": 17,
+      "zuege_max": 26,
+      "dauer_s": 5.8,
+      "drehungen": "ja",
+      "zusammenfassen": "nein",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 2
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v2.0-drehungen",
+      "version": "0.2.0",
+      "konfig_fingerabdruck": "21f10135961b",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "gesamt",
+      "quote": 0.69,
+      "zuege_min": 16,
+      "zuege_mittel": 31.3,
+      "zuege_median": 31,
+      "zuege_max": 44,
+      "dauer_s": 5.8,
+      "drehungen": "ja",
+      "zusammenfassen": "nein",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 2
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v2.0-drehungen-altes-wissen",
+      "version": "0.2.0",
+      "konfig_fingerabdruck": "df0604d27d88",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "1",
+      "quote": 1.0,
+      "zuege_min": 4,
+      "zuege_mittel": 11.2,
+      "zuege_median": 11.0,
+      "zuege_max": 19,
+      "dauer_s": 7.9,
+      "drehungen": "ja",
+      "zusammenfassen": "nein",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 2
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v2.0-drehungen-altes-wissen",
+      "version": "0.2.0",
+      "konfig_fingerabdruck": "df0604d27d88",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "2",
+      "quote": 0.62,
+      "zuege_min": 6,
+      "zuege_mittel": 16.1,
+      "zuege_median": 16.0,
+      "zuege_max": 22,
+      "dauer_s": 7.9,
+      "drehungen": "ja",
+      "zusammenfassen": "nein",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 2
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v2.0-drehungen-altes-wissen",
+      "version": "0.2.0",
+      "konfig_fingerabdruck": "df0604d27d88",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "gesamt",
+      "quote": 0.62,
+      "zuege_min": 16,
+      "zuege_mittel": 27.4,
+      "zuege_median": 27.5,
+      "zuege_max": 37,
+      "dauer_s": 7.9,
+      "drehungen": "ja",
+      "zusammenfassen": "nein",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 2
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v3.0-gegenprobe-ohne-zusammenfassen",
+      "version": "0.3.0",
+      "konfig_fingerabdruck": "2621b0a50436",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "1",
+      "quote": 1.0,
+      "zuege_min": 4,
+      "zuege_mittel": 13.9,
+      "zuege_median": 14.0,
+      "zuege_max": 24,
+      "dauer_s": 5.6,
+      "drehungen": "ja",
+      "zusammenfassen": "nein",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 3
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v3.0-gegenprobe-ohne-zusammenfassen",
+      "version": "0.3.0",
+      "konfig_fingerabdruck": "2621b0a50436",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "2",
+      "quote": 0.69,
+      "zuege_min": 10,
+      "zuege_mittel": 17.4,
+      "zuege_median": 17,
+      "zuege_max": 26,
+      "dauer_s": 5.6,
+      "drehungen": "ja",
+      "zusammenfassen": "nein",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 3
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v3.0-gegenprobe-ohne-zusammenfassen",
+      "version": "0.3.0",
+      "konfig_fingerabdruck": "2621b0a50436",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "gesamt",
+      "quote": 0.69,
+      "zuege_min": 16,
+      "zuege_mittel": 31.3,
+      "zuege_median": 31,
+      "zuege_max": 44,
+      "dauer_s": 5.6,
+      "drehungen": "ja",
+      "zusammenfassen": "nein",
+      "eingespart_mittel": 0.0,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 3
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v3.0-zusammenfassen",
+      "version": "0.3.0",
+      "konfig_fingerabdruck": "4549f5e17e98",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "1",
+      "quote": 1.0,
+      "zuege_min": 3,
+      "zuege_mittel": 12.9,
+      "zuege_median": 13.0,
+      "zuege_max": 21,
+      "dauer_s": 5.7,
+      "drehungen": "ja",
+      "zusammenfassen": "ja",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 3
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v3.0-zusammenfassen",
+      "version": "0.3.0",
+      "konfig_fingerabdruck": "4549f5e17e98",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "2",
+      "quote": 0.69,
+      "zuege_min": 9,
+      "zuege_mittel": 16.2,
+      "zuege_median": 16,
+      "zuege_max": 24,
+      "dauer_s": 5.7,
+      "drehungen": "ja",
+      "zusammenfassen": "ja",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 3
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v3.0-zusammenfassen",
+      "version": "0.3.0",
+      "konfig_fingerabdruck": "4549f5e17e98",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "gesamt",
+      "quote": 0.69,
+      "zuege_min": 15,
+      "zuege_mittel": 29.2,
+      "zuege_median": 29,
+      "zuege_max": 39,
+      "dauer_s": 5.7,
+      "drehungen": "ja",
+      "zusammenfassen": "ja",
+      "eingespart_mittel": 2.07,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 3
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v3.0-zusammenfassen-altes-wissen",
+      "version": "0.3.0",
+      "konfig_fingerabdruck": "9596881ad67a",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "1",
+      "quote": 1.0,
+      "zuege_min": 4,
+      "zuege_mittel": 10.4,
+      "zuege_median": 10.0,
+      "zuege_max": 17,
+      "dauer_s": 7.7,
+      "drehungen": "ja",
+      "zusammenfassen": "ja",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 3
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v3.0-zusammenfassen-altes-wissen",
+      "version": "0.3.0",
+      "konfig_fingerabdruck": "9596881ad67a",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "2",
+      "quote": 0.62,
+      "zuege_min": 6,
+      "zuege_mittel": 15.2,
+      "zuege_median": 15.0,
+      "zuege_max": 21,
+      "dauer_s": 7.7,
+      "drehungen": "ja",
+      "zusammenfassen": "ja",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 3
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v3.0-zusammenfassen-altes-wissen",
+      "version": "0.3.0",
+      "konfig_fingerabdruck": "9596881ad67a",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "gesamt",
+      "quote": 0.62,
+      "zuege_min": 16,
+      "zuege_mittel": 25.7,
+      "zuege_median": 26.0,
+      "zuege_max": 34,
+      "dauer_s": 7.7,
+      "drehungen": "ja",
+      "zusammenfassen": "ja",
+      "eingespart_mittel": 1.76,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 3
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v4.0-gegenprobe-messlauf",
+      "version": "0.4.0",
+      "konfig_fingerabdruck": "203879ade45f",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "1",
+      "quote": 1.0,
+      "zuege_min": 3,
+      "zuege_mittel": 12.9,
+      "zuege_median": 13.0,
+      "zuege_max": 21,
+      "dauer_s": 5.8,
+      "drehungen": "ja",
+      "zusammenfassen": "ja",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 4
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v4.0-gegenprobe-messlauf",
+      "version": "0.4.0",
+      "konfig_fingerabdruck": "203879ade45f",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "2",
+      "quote": 0.69,
+      "zuege_min": 9,
+      "zuege_mittel": 16.2,
+      "zuege_median": 16,
+      "zuege_max": 24,
+      "dauer_s": 5.8,
+      "drehungen": "ja",
+      "zusammenfassen": "ja",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 4
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v4.0-gegenprobe-messlauf",
+      "version": "0.4.0",
+      "konfig_fingerabdruck": "203879ade45f",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "gesamt",
+      "quote": 0.69,
+      "zuege_min": 15,
+      "zuege_mittel": 29.2,
+      "zuege_median": 29,
+      "zuege_max": 39,
+      "dauer_s": 5.8,
+      "drehungen": "ja",
+      "zusammenfassen": "ja",
+      "eingespart_mittel": 2.07,
+      "zeit_median_s": 0.001,
+      "zeit_max_s": 0.134,
+      "feature": 4
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v4.0-erkunden",
+      "version": "0.4.0",
+      "konfig_fingerabdruck": "e1daa638d634",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "1",
+      "quote": 1.0,
+      "zuege_min": 4,
+      "zuege_mittel": 11.7,
+      "zuege_median": 11.5,
+      "zuege_max": 20,
+      "dauer_s": 7.0,
+      "drehungen": "ja",
+      "zusammenfassen": "ja",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 4
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v4.0-erkunden",
+      "version": "0.4.0",
+      "konfig_fingerabdruck": "e1daa638d634",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "2",
+      "quote": 0.59,
+      "zuege_min": 8,
+      "zuege_mittel": 16.6,
+      "zuege_median": 17,
+      "zuege_max": 25,
+      "dauer_s": 7.0,
+      "drehungen": "ja",
+      "zusammenfassen": "ja",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 4
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v4.0-erkunden",
+      "version": "0.4.0",
+      "konfig_fingerabdruck": "e1daa638d634",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "gesamt",
+      "quote": 0.59,
+      "zuege_min": 19,
+      "zuege_mittel": 28.0,
+      "zuege_median": 29,
+      "zuege_max": 41,
+      "dauer_s": 7.0,
+      "drehungen": "ja",
+      "zusammenfassen": "ja",
+      "eingespart_mittel": 1.69,
+      "zeit_median_s": 0.001,
+      "zeit_max_s": 0.121,
+      "feature": 4
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v4.0-grundlinie-ohne-erkunden",
+      "version": "0.4.0",
+      "konfig_fingerabdruck": "7621e1f9be0a",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "1",
+      "quote": 1.0,
+      "zuege_min": 3,
+      "zuege_mittel": 12.9,
+      "zuege_median": 13.0,
+      "zuege_max": 21,
+      "dauer_s": 6.3,
+      "drehungen": "ja",
+      "zusammenfassen": "ja",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 4
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v4.0-grundlinie-ohne-erkunden",
+      "version": "0.4.0",
+      "konfig_fingerabdruck": "7621e1f9be0a",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "2",
+      "quote": 0.67,
+      "zuege_min": 9,
+      "zuege_mittel": 16.2,
+      "zuege_median": 16,
+      "zuege_max": 24,
+      "dauer_s": 6.3,
+      "drehungen": "ja",
+      "zusammenfassen": "ja",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 4
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v4.0-grundlinie-ohne-erkunden",
+      "version": "0.4.0",
+      "konfig_fingerabdruck": "7621e1f9be0a",
+      "trainingsstufe": 2,
+      "anzahl": 100,
+      "mischtiefe": 25,
+      "startwert": 2027,
+      "zeitlimit": "nein",
+      "stufe": "gesamt",
+      "quote": 0.67,
+      "zuege_min": 15,
+      "zuege_mittel": 29.2,
+      "zuege_median": 29,
+      "zuege_max": 39,
+      "dauer_s": 6.3,
+      "drehungen": "ja",
+      "zusammenfassen": "ja",
+      "eingespart_mittel": 2.03,
+      "zeit_median_s": 0.001,
+      "zeit_max_s": 0.137,
+      "feature": 4
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v4.0-zusatz-500-erkunden",
+      "version": "0.4.0",
+      "konfig_fingerabdruck": "107b37f74770",
+      "trainingsstufe": 2,
+      "anzahl": 500,
+      "mischtiefe": 25,
+      "startwert": 2028,
+      "zeitlimit": "nein",
+      "stufe": "1",
+      "quote": 1.0,
+      "zuege_min": 3,
+      "zuege_mittel": 11.9,
+      "zuege_median": 12.0,
+      "zuege_max": 24,
+      "dauer_s": 31.1,
+      "drehungen": "ja",
+      "zusammenfassen": "ja",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 4
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v4.0-zusatz-500-erkunden",
+      "version": "0.4.0",
+      "konfig_fingerabdruck": "107b37f74770",
+      "trainingsstufe": 2,
+      "anzahl": 500,
+      "mischtiefe": 25,
+      "startwert": 2028,
+      "zeitlimit": "nein",
+      "stufe": "2",
+      "quote": 0.686,
+      "zuege_min": 5,
+      "zuege_mittel": 15.8,
+      "zuege_median": 16,
+      "zuege_max": 25,
+      "dauer_s": 31.1,
+      "drehungen": "ja",
+      "zusammenfassen": "ja",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 4
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v4.0-zusatz-500-erkunden",
+      "version": "0.4.0",
+      "konfig_fingerabdruck": "107b37f74770",
+      "trainingsstufe": 2,
+      "anzahl": 500,
+      "mischtiefe": 25,
+      "startwert": 2028,
+      "zeitlimit": "nein",
+      "stufe": "gesamt",
+      "quote": 0.686,
+      "zuege_min": 14,
+      "zuege_mittel": 27.8,
+      "zuege_median": 27,
+      "zuege_max": 42,
+      "dauer_s": 31.1,
+      "drehungen": "ja",
+      "zusammenfassen": "ja",
+      "eingespart_mittel": 1.89,
+      "zeit_median_s": 0.001,
+      "zeit_max_s": 0.166,
+      "feature": 4
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v4.0-zusatz-500-grundlinie",
+      "version": "0.4.0",
+      "konfig_fingerabdruck": "ebe042dd56d7",
+      "trainingsstufe": 2,
+      "anzahl": 500,
+      "mischtiefe": 25,
+      "startwert": 2028,
+      "zeitlimit": "nein",
+      "stufe": "1",
+      "quote": 1.0,
+      "zuege_min": 4,
+      "zuege_mittel": 13.2,
+      "zuege_median": 13.0,
+      "zuege_max": 27,
+      "dauer_s": 28.0,
+      "drehungen": "ja",
+      "zusammenfassen": "ja",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 4
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v4.0-zusatz-500-grundlinie",
+      "version": "0.4.0",
+      "konfig_fingerabdruck": "ebe042dd56d7",
+      "trainingsstufe": 2,
+      "anzahl": 500,
+      "mischtiefe": 25,
+      "startwert": 2028,
+      "zeitlimit": "nein",
+      "stufe": "2",
+      "quote": 0.724,
+      "zuege_min": 6,
+      "zuege_mittel": 15.8,
+      "zuege_median": 16.0,
+      "zuege_max": 26,
+      "dauer_s": 28.0,
+      "drehungen": "ja",
+      "zusammenfassen": "ja",
+      "eingespart_mittel": null,
+      "zeit_median_s": null,
+      "zeit_max_s": null,
+      "feature": 4
+    },
+    {
+      "datum": "2026-11-28",
+      "label": "v4.0-zusatz-500-grundlinie",
+      "version": "0.4.0",
+      "konfig_fingerabdruck": "ebe042dd56d7",
+      "trainingsstufe": 2,
+      "anzahl": 500,
+      "mischtiefe": 25,
+      "startwert": 2028,
+      "zeitlimit": "nein",
+      "stufe": "gesamt",
+      "quote": 0.724,
+      "zuege_min": 15,
+      "zuege_mittel": 29.2,
+      "zuege_median": 29.0,
+      "zuege_max": 43,
+      "dauer_s": 28.0,
+      "drehungen": "ja",
+      "zusammenfassen": "ja",
+      "eingespart_mittel": 2.06,
+      "zeit_median_s": 0.001,
+      "zeit_max_s": 0.224,
+      "feature": 4
+    }
+  ],
+  "features": [
+    {
+      "nummer": 1,
+      "version": "0.1.0",
+      "label": "v1.0",
+      "titel": "Grundlage – Stufen-Training mit Zugdatenbank",
+      "ordner": "001-stufen-training-zugdatenbank",
+      "aufgaben_erledigt": 51,
+      "aufgaben_offen": 0
+    },
+    {
+      "nummer": 2,
+      "version": "0.2.0",
+      "label": "v2.0",
+      "titel": "Drehungen in der Zugdatenbank",
+      "ordner": "002-drehungen-zugdatenbank",
+      "aufgaben_erledigt": 39,
+      "aufgaben_offen": 0
+    },
+    {
+      "nummer": 3,
+      "version": "0.3.0",
+      "label": "v3.0",
+      "titel": "Züge zusammenfassen",
+      "ordner": "003-zuege-zusammenfassen",
+      "aufgaben_erledigt": 33,
+      "aufgaben_offen": 0
+    },
+    {
+      "nummer": 4,
+      "version": "0.4.0",
+      "label": "v4.0",
+      "titel": "Erkunden und Lösungsphase",
+      "ordner": "004-erkunden-loesungsphase",
+      "aufgaben_erledigt": 33,
+      "aufgaben_offen": 0
+    }
+  ],
+  "laeufe": [
+    {
+      "lauf": 1,
+      "start": "2026-11-27T23:46:59",
+      "ende": "2026-11-28T00:46:59",
+      "version": "0.1.0",
+      "stufe_start": 1,
+      "stufe_ende": 2,
+      "versuche": 23613,
+      "bestanden": 5834,
+      "quote": 0.247,
+      "neue_eintraege": 53537,
+      "eintraege_kumuliert": 53537
+    },
+    {
+      "lauf": 2,
+      "start": "2026-11-28T10:09:08",
+      "ende": "2026-11-28T10:09:24",
+      "version": "0.2.0",
+      "stufe_start": 2,
+      "stufe_ende": 2,
+      "versuche": 200,
+      "bestanden": 151,
+      "quote": 0.755,
+      "neue_eintraege": 181,
+      "eintraege_kumuliert": 53718
+    }
+  ],
+  "versuche_je_stufe": [
+    {
+      "stufe": 1,
+      "versuche": 204,
+      "bestanden": 196,
+      "quote": 0.961,
+      "zuege_mittel": 13.6,
+      "zuege_median": 13.0,
+      "eingespart_mittel": 0.0,
+      "iterationen_pro_s": 2256
+    },
+    {
+      "stufe": 2,
+      "versuche": 23609,
+      "bestanden": 5789,
+      "quote": 0.245,
+      "zuege_mittel": 15.9,
+      "zuege_median": 16,
+      "eingespart_mittel": 0.0,
+      "iterationen_pro_s": 2206
+    }
+  ],
+  "zugdatenbank": [
+    {
+      "stufe": 1,
+      "score_nachher": 1,
+      "eintraege": 10968,
+      "laenge_mittel": 2.64,
+      "wiederverwendungen": 779
+    },
+    {
+      "stufe": 1,
+      "score_nachher": 2,
+      "eintraege": 11395,
+      "laenge_mittel": 4.21,
+      "wiederverwendungen": 5182
+    },
+    {
+      "stufe": 1,
+      "score_nachher": 3,
+      "eintraege": 1139,
+      "laenge_mittel": 4.07,
+      "wiederverwendungen": 21000
+    },
+    {
+      "stufe": 1,
+      "score_nachher": 4,
+      "eintraege": 44,
+      "laenge_mittel": 4.3,
+      "wiederverwendungen": 23708
+    },
+    {
+      "stufe": 2,
+      "score_nachher": 5,
+      "eintraege": 10495,
+      "laenge_mittel": 4.24,
+      "wiederverwendungen": 1146
+    },
+    {
+      "stufe": 2,
+      "score_nachher": 6,
+      "eintraege": 3924,
+      "laenge_mittel": 3.94,
+      "wiederverwendungen": 3793
+    },
+    {
+      "stufe": 2,
+      "score_nachher": 7,
+      "eintraege": 397,
+      "laenge_mittel": 4.03,
+      "wiederverwendungen": 6444
+    },
+    {
+      "stufe": 2,
+      "score_nachher": 8,
+      "eintraege": 21,
+      "laenge_mittel": 4.52,
+      "wiederverwendungen": 5732
+    }
+  ],
+  "drehungen": [
+    {
+      "drehung": "0°",
+      "treffer": 311
+    },
+    {
+      "drehung": "90°",
+      "treffer": 259
+    },
+    {
+      "drehung": "180°",
+      "treffer": 276
+    },
+    {
+      "drehung": "270°",
+      "treffer": 262
+    }
+  ]
+}

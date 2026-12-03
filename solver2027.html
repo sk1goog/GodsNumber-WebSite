@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" lang="de">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no"/>
+        <title>Solver 2027 – Projekttagebuch – GodsNumber</title>
+        <meta name="description" content="Projekttagebuch des GodsNumber Solver 2027: ein selbst entwickelter Rubik’s-Cube-Löser in Python, Version für Version gemessen und dokumentiert."/>
+        <meta name="author" content="Steffen Kraft"/>
+        <link rel="canonical" href="https://www.godsnumber.de/solver2027.html"/>
+        <meta property="og:title" content="Solver 2027 – Projekttagebuch"/>
+        <meta property="og:description" content="Ein eigener Rubik’s-Cube-Löser, Schritt für Schritt gemessen: Stufen, Quoten, Zugzahlen."/>
+        <meta property="og:url" content="https://www.godsnumber.de/solver2027.html"/>
+        <meta property="og:type" content="article"/>
+        <meta property="og:locale" content="de_DE"/>
+        <!-- Styles -->
+        <link rel="stylesheet" href="assets/css/bootstrap.min.css"/>
+        <link rel="stylesheet" href="assets/css/Footer-Multi-Column-icons.css"/>
+        <link rel="stylesheet" href="assets/css/styles.css"/>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+        <link rel="stylesheet" href="assets/css/solver2027.css"/>
+        <!-- Favicons -->
+        <link rel="icon" href="favicon.png" type="image/png"/>
+        <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+    </head>
+    <body class="flex-column min-vh-100" style="display: flex;">
+        <nav class="navbar navbar-expand-md my-navbar-bg mb-0 pb-0">
+            <div class="container-fluid"><a href="index.html"> <img src="assets/img/GodCubeLogo.png" alt="GodCube Logo" style="height: 85px; width: 85px;" class="pb-0"/> </a>
+                <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navcol-2"><span class="visually-hidden">Toggle navigation</span><span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navcol-2">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Welcome</a>
+                        </li>
+                        <li class="nav-item active">
+                            <a class="nav-link active" href="#">Solver 2027</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="scripts.html">Scripts</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="base.html">Base</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="algs.html">Algs</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="links.html">Links</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">About</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <div class="container flex-fill py-5" style="max-width: 960px;">
+            <h2>Solver 2027 – Projekttagebuch</h2>
+            <p>
+            Nach den ersten Skripten von 2025 habe ich noch einmal neu angefangen: ein eigener Löser in Python,
+            ohne fremde Lösungsbibliotheken und ohne auswendig gelernte Verfahren. Er löst den Würfel
+            Ebene für Ebene, von Weiß unten nach Gelb oben, und lernt dabei aus jeder gefundenen Verbesserung.
+            Jede neue Version hat genau eine Idee. Sie wird unter gleichen Bedingungen gemessen
+            (eine Stunde Training, danach immer dieselben 100 Test-Stellungen), und das Ergebnis steht hier,
+            auch wenn es nicht das erhoffte ist.</p>
+
+            <h3 class="h4 mt-5">Wo der Löser gerade steht</h3>
+            <p class="gn-leise">
+            Der Löser trainiert in acht Stufen. Er steigt erst auf, wenn er 90 % der letzten 200 Versuche
+            einer Stufe schafft.</p>
+            <div class="gn-karte" data-gn-status>
+                <p class="gn-leise mb-0">Lade aktuellen Stand …</p>
+            </div>
+
+            <h3 class="h4 mt-5">Verlauf über die Versionen</h3>
+            <p class="gn-leise">
+            Gemessen auf denselben 100 Test-Stellungen, jeweils bis zur fertigen ersten Ebene (weißes Kreuz plus vier Ecken).</p>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="gn-karte h-100">
+                        <h4 class="h6 mb-1">Erste Ebene gelöst</h4>
+                        <p class="gn-leise mb-2">Anteil der 100 Stellungen, höher ist besser</p>
+                        <div class="gn-diagramm" id="gn-verlauf-quote"></div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="gn-karte h-100">
+                        <h4 class="h6 mb-1">Züge bis zur ersten Ebene</h4>
+                        <p class="gn-leise mb-2">Median der gelösten Stellungen, niedriger ist besser</p>
+                        <div class="gn-diagramm" id="gn-verlauf-zuege"></div>
+                    </div>
+                </div>
+            </div>
+            <details class="mt-3">
+                <summary class="gn-leise">Zahlen als Tabelle</summary>
+                <table class="table table-sm gn-tabelle mt-2" id="gn-tabelle">
+                    <thead>
+                        <tr>
+                            <th>Version</th>
+                            <th class="text-end">erste Ebene gelöst</th>
+                            <th class="text-end">Züge Median</th>
+                            <th class="text-end">Züge Ø</th>
+                            <th class="text-end">kürzeste–längste</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </details>
+
+            <h3 class="h4 mt-5 mb-4">Tagebuch</h3>
+
+            <div class="gn-eintrag">
+                <span class="gn-marke">in Arbeit</span>
+                <h3>Als Nächstes: Kurzsuche bei Stillstand</h3>
+                <p>
+                Fast die Hälfte aller Versuche in der ersten Ebene scheitert daran, dass der Löser gar keine
+                Verbesserung mehr findet. Meine erste Vermutung war, dass er dafür einen „Umweg“ ohne Gewinn
+                bräuchte. Eine Auswertung aller 13.867 gescheiterten Versuche hat das widerlegt: In jedem Fall
+                hätte es eine echte Verbesserung in höchstens sechs Zügen gegeben, meist sogar in drei oder vier.
+                Die Zufallssuche trifft sie nur nicht. Die nächste Version soll deshalb im Stillstand alle kurzen
+                Zugfolgen der Reihe nach durchgehen, statt weiter zu würfeln.</p>
+            </div>
+
+            <div class="gn-eintrag">
+                <span class="gn-marke">28.11.2026</span><span class="gn-marke gemischt">gemischtes Ergebnis</span>
+                <h3>v4.0 – Erkunden</h3>
+                <p>
+                Hat die Zugdatenbank schon eine Antwort, sucht der Löser in 30 % der Fälle trotzdem weiter und
+                ersetzt den Eintrag, wenn er etwas Kürzeres findet.
+                <strong>Ergebnis:</strong> Das Kreuz wird kürzer (Median 13 → 11,5 Züge), die Lösungen insgesamt im
+                Schnitt 1,2 Züge kürzer. Die erste Ebene gelang im Messlauf aber nur noch bei 59 % statt 67 %
+                der Stellungen. Mit 500 zusätzlichen Stellungen schrumpft der Abstand auf 3,8 Punkte, ein Teil
+                davon ist also Zufall. Mein Erfolgskriterium habe ich trotzdem verfehlt.</p>
+            </div>
+
+            <div class="gn-eintrag">
+                <span class="gn-marke">28.11.2026</span><span class="gn-marke besser">kürzer</span>
+                <h3>v3.0 – Züge zusammenfassen</h3>
+                <p>
+                Beim Aneinanderhängen von Verbesserungen entstand oft Unsinn wie <code>R' R'</code> oder
+                <code>U' U</code>. Jetzt werden solche Züge sofort zusammengefasst, auch über einen Zug der
+                Gegenseite hinweg (<code>R L R'</code> wird <code>L</code>).
+                <strong>Ergebnis:</strong> gleiche Quote, aber jede Lösung im Schnitt 2,1 Züge kürzer
+                (Median 31 → 29). Mit dem länger trainierten Wissen ist die erste Ebene im Median nach
+                <strong>26 Zügen</strong> fertig, mein bester Stand bisher.</p>
+            </div>
+
+            <div class="gn-eintrag">
+                <span class="gn-marke">28.11.2026</span><span class="gn-marke besser">deutlich besser</span>
+                <h3>v2.0 – Drehungen</h3>
+                <p>
+                Eine gelernte Zugfolge half bisher nur in genau der Lage, in der sie gefunden wurde. Jetzt
+                erkennt der Löser dieselbe Lage wieder, wenn der Würfel nur um die senkrechte Achse gedreht
+                ist. Jede Zugfolge gilt damit für bis zu vier Lagen.
+                <strong>Ergebnis:</strong> erste Ebene <strong>69 % statt 40 %</strong> nach derselben Stunde
+                Training. Drei von vier Treffern in der Datenbank stammen aus Lagen, die v1.0 gar nicht erkannt
+                hätte.</p>
+            </div>
+
+            <div class="gn-eintrag">
+                <span class="gn-marke">28.11.2026</span><span class="gn-marke">Start</span>
+                <h3>v1.0 – Grundlage</h3>
+                <p>
+                Der Neuanfang: acht Stufen von Weiß nach Gelb, eine Zufallssuche mit kurzen Zugfolgen und eine
+                Zugdatenbank, die jede gefundene Verbesserung speichert und beim nächsten Mal zuerst gefragt wird.
+                <strong>Ergebnis nach einer Stunde Training:</strong> das weiße Kreuz bei 100 % der Stellungen,
+                die erste Ebene bei 40 %. Mit einer fast leeren Datenbank waren es nur 6 %. Das Lernen wirkt
+                also.</p>
+            </div>
+
+            <div class="gn-eintrag vorgeschichte">
+                <span class="gn-marke">2025</span>
+                <h3>Vorgeschichte: die ersten Skripte</h3>
+                <p>
+                Bevor der Solver 2027 entstand, habe ich drei Skripte geschrieben: Zufallszüge mit Bewertung
+                (erste Lösung nach 99 Zügen), dann ein lernendes Skript (Ø 92 Züge) und schließlich eines,
+                das nur gelernte Zugfolgen kombiniert (rund 90 % gelöst). Sie sind unter
+                <a class="cube-link ps-0" href="scripts.html">Scripts</a> beschrieben.</p>
+            </div>
+        </div>
+        <footer class="text-center py-4 my-navbar-bg">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-12 col-lg-6 text-center text-lg-start mb-3 mb-lg-0">
+                        <p class="text-muted mb-0">&copy; GodsNumber.de</p>
+                    </div>
+                    <div class="col-12 col-lg-6 text-center text-lg-end">
+                        <ul class="list-inline mb-0">
+                            <li class="list-inline-item"><a class="cube-link" href="impressum.html">Impressum Datenschutz</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+        <script src="assets/scripts/solver2027.js"></script>
+    </body>
+</html>
