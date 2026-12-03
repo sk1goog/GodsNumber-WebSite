@@ -232,3 +232,73 @@
 .gn-kennzahl {
     white-space: nowrap;
 }
+
+/* Scripts-Seite: Spannen-Diagramm der Skripte 2025 */
+.gn-diagramm .spanne {
+    fill: var(--gn-akzent-hell);
+}
+
+.gn-diagramm .median {
+    fill: var(--gn-akzent);
+    stroke: #fff;
+    stroke-width: 2;
+}
+
+.gn-diagramm .mittel {
+    stroke: #212529;
+    stroke-width: 2;
+}
+
+.gn-diagramm text.klein {
+    font-size: 11px;
+    fill: #6c757d;
+}
+
+.gn-legende {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    font-size: 0.85rem;
+    color: #495057;
+}
+
+.gn-legende span::before {
+    content: "";
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 0.4rem;
+}
+
+.gn-legende .l-spanne::before {
+    width: 10px;
+    height: 16px;
+    border-radius: 3px;
+    background: var(--gn-akzent-hell);
+}
+
+.gn-legende .l-median::before {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gn-akzent);
+}
+
+.gn-legende .l-mittel::before {
+    width: 16px;
+    height: 2px;
+    background: #212529;
+}
+
+.gn-legende .l-ziel::before {
+    width: 18px;
+    border-top: 1.5px dashed #212529;
+}
+
+.gn-breit {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.gn-breit svg {
+    min-width: 560px;
+}

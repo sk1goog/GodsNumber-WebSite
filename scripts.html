@@ -10,6 +10,7 @@
         <link rel="stylesheet" href="assets/css/styles.css">
         <link rel="stylesheet" href="assets/css/textarea.css">
         <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+        <link rel="stylesheet" href="assets/css/solver2027.css">
         <link rel="icon" href="favicon.png" type="image/png">
         <link rel="apple-touch-icon" href="apple-touch-icon.png">
     </head>
@@ -47,12 +48,40 @@
             sondern sie programmatisch erreichen – oder ihr zumindest gefährlich nahekommen. </p>
             <h2>Annäherung an God’s Number</h2>
             <p>
-            Diese Grafik visualisiert zentrale statistische Kennzahlen zur Anzahl der Züge, die von verschiedenen Versionen
-            meiner Rubik’s-Cube-Skripte zur Lösung benötigt wurden. Dargestellt sind Minimum, Maximum, Durchschnitt, Median,
-            Standardabweichung und Varianz – jeweils bezogen auf definierte Testmengen. Die Datenbasis wird fortlaufend erweitert:
-            Jede neue Skriptversion ergänzt den Verlauf um weitere Messpunkte. Die Darstellung dient der Vergleichbarkeit der
-            Skriptentwicklungen im Zeitverlauf. </p>
-            <img src="assets/img/statistics_plot.png" alt="Statistik" class="img-fluid w-100 mb-4" width="696" height="1044">
+            Wie viele Züge brauchen meine Skripte, bis der Würfel vollständig gelöst ist? Die Grafik zeigt für jede Version
+            die Spanne von der kürzesten bis zur längsten Lösung, dazu Median und Durchschnitt. Die gestrichelte Linie markiert
+            das Ziel: Jede Stellung lässt sich in höchstens 20 Zügen lösen. Bis dahin ist es noch ein weiter Weg – und genau
+            den will ich hier sichtbar machen. Jede neue Version ergänzt die Grafik um einen weiteren Messpunkt.</p>
+            <div class="gn-karte mb-3" style="max-width: 820px;">
+                <h4 class="h6 mb-1">Züge bis zum gelösten Würfel</h4>
+                <p class="gn-leise mb-2">je Skript, weniger ist besser</p>
+                <div class="gn-legende mb-2">
+                    <span class="l-spanne">kürzeste bis längste Lösung</span>
+                    <span class="l-median">Median</span>
+                    <span class="l-mittel">Durchschnitt</span>
+                    <span class="l-ziel">God’s Number</span>
+                </div>
+                <div class="gn-diagramm gn-breit" id="gn-skripte-verlauf"></div>
+            </div>
+            <details class="mb-3" style="max-width: 820px;">
+                <summary class="gn-leise">Zahlen als Tabelle</summary>
+                <table class="table table-sm gn-tabelle mt-2" id="gn-skripte-tabelle">
+                    <thead>
+                        <tr>
+                            <th>Skript</th>
+                            <th>Stand</th>
+                            <th class="text-end">Median</th>
+                            <th class="text-end">Ø</th>
+                            <th class="text-end">kürzeste–längste</th>
+                            <th class="text-end">Standardabw.</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </details>
+            <p class="gn-leise mb-5">
+            Der neue <a class="cube-link ps-0" href="solver2027.html">Solver 2027</a> wird anders gemessen: Er löst bisher bis zur
+            ersten Ebene und wird dafür auf 100 festen Test-Stellungen geprüft. Seine Zahlen stehen deshalb auf einer eigenen Seite.</p>
             <h2>Skriptübersicht – Solver Skripte</h2>
             <p>
             Hier findest Du alle bisher von mir entwickelten Skripte rund um die Lösung des Rubik’s Cube – jeweils mit einer kurzen
@@ -155,5 +184,6 @@
             </div>
         </footer>
         <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+        <script src="assets/scripts/scripts-verlauf.js"></script>
     </body>
 </html>
