@@ -302,3 +302,21 @@
 .gn-breit svg {
     min-width: 560px;
 }
+
+/* Base-Seite: Mathematik des Würfels */
+.gn-formel {
+    background: #fff;
+    border: 1px solid var(--gn-linie);
+    border-left: 4px solid var(--gn-akzent);
+    border-radius: 0.375rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.gn-mathe li {
+    margin-bottom: 0.35rem;
+}

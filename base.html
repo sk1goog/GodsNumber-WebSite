@@ -16,6 +16,7 @@
         <link rel="stylesheet" href="assets/css/styles.css">
         <link rel="stylesheet" href="assets/css/textarea.css">
         <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+        <link rel="stylesheet" href="assets/css/solver2027.css">
         <!-- Favicons -->
         <link rel="icon" href="favicon.png" type="image/png">
         <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -56,6 +57,61 @@
             <h2>Base</h2>
             <p>
         BASE ist meine persönliche Knowledge Base &ndash; ein Ort, an dem ich systematisch Grundlagenwissen rund um den Rubik&rsquo;s Cube zusammentrage. Hier findest du verständlich aufbereitete Informationen zu allen wichtigen Themen, die beim Lösen und Verstehen des Würfels eine Rolle spielen. Dazu gehören unter anderem die Notation der Züge, Definitionen und Erläuterungen zu den Bewegungen, mathematische Prinzipien, die dem Cube zugrunde liegen, sowie weiterführende Gedanken zu Gruppentheorie, Permutationen und anderen spannenden Konzepten. Diese Seite soll nicht nur als Nachschlagewerk dienen, sondern auch als Ausgangspunkt für alle, die den Würfel nicht nur lösen, sondern auch verstehen wollen &ndash; von den Basics bis zu tiefergehenden Analysen. </p>
+            <article class="gn-mathe mt-5" style="max-width: 860px;">
+                <h3>Die Mathematik des Würfels – kompakt</h3>
+                <p class="gn-leise">Ein kurzer Überblick: woraus der Würfel besteht, wie viele Stellungen es gibt, warum nicht jede denkbare Stellung möglich ist und warum man nie mehr als 20 Züge braucht.</p>
+
+                <h4 class="h5 mt-4">1. Die Bausteine</h4>
+                <p>Der Würfel hat 26 sichtbare Steine: <strong>6 Mittelsteine</strong> mit einer Farbe, <strong>8 Ecken</strong> mit drei Farben und <strong>12 Kanten</strong> mit zwei Farben. Die Mittelsteine bewegen sich zueinander nie, sie legen fest, welche Farbe auf welche Seite gehört. Ein Zug kann Ecken nur mit Ecken und Kanten nur mit Kanten vertauschen. Jeder Stein hat also zwei Eigenschaften: seinen <em>Platz</em> und seine <em>Ausrichtung</em> (wie er auf dem Platz gedreht ist).</p>
+
+                <h4 class="h5 mt-4">2. Züge und wie man sie zählt</h4>
+                <p>Die sechs Seiten heißen <code>U</code> (oben), <code>D</code> (unten), <code>L</code> (links), <code>R</code> (rechts), <code>F</code> (vorne) und <code>B</code> (hinten). Ein Buchstabe allein ist eine Vierteldrehung im Uhrzeigersinn, mit Strich (<code>R'</code>) gegen den Uhrzeigersinn, mit 2 (<code>R2</code>) eine halbe Drehung. Beim Zählen gibt es zwei Konventionen:</p>
+                <ul>
+                    <li><strong>HTM</strong> (Half Turn Metric): Jede Drehung einer Seite zählt als ein Zug, auch die halbe. Es gibt 18 verschiedene Züge. Mein Solver zählt so.</li>
+                    <li><strong>QTM</strong> (Quarter Turn Metric): Nur Vierteldrehungen zählen als ein Zug, eine halbe Drehung zählt zwei. Hier gibt es 12 Züge.</li>
+                </ul>
+
+                <h4 class="h5 mt-4">3. Wie viele Stellungen gibt es?</h4>
+                <p>Man zählt einfach, wie die Steine liegen können, und berücksichtigt drei Einschränkungen (Abschnitt 4):</p>
+                <div class="gn-formel">
+                    8! · 3<sup>7</sup> · 12! · 2<sup>11</sup> / 2 = 43.252.003.274.489.856.000
+                </div>
+                <ul>
+                    <li><strong>8!</strong> – die 8 Ecken auf ihre 8 Plätze verteilen</li>
+                    <li><strong>3<sup>7</sup></strong> – jede Ecke kann dreifach gedreht sein, die letzte ist dann aber schon festgelegt</li>
+                    <li><strong>12!</strong> – die 12 Kanten auf ihre 12 Plätze verteilen</li>
+                    <li><strong>2<sup>11</sup></strong> – jede Kante kann gekippt sein, die letzte ist wieder festgelegt</li>
+                    <li><strong>/ 2</strong> – Ecken und Kanten können nicht unabhängig voneinander vertauscht sein</li>
+                </ul>
+                <p>Das sind rund 4,3 · 10<sup>19</sup>, also 43 Trillionen Stellungen. Wer jede Sekunde eine davon ansieht, bräuchte etwa 1,4 Billionen Jahre, rund hundertmal so lange, wie das Universum alt ist.</p>
+
+                <h4 class="h5 mt-4">4. Drei Gesetze, die nie verletzt werden</h4>
+                <p>Kein Zug kann diese drei Regeln brechen:</p>
+                <ol>
+                    <li><strong>Eckendrehung:</strong> Zählt man für jede Ecke, wie weit sie verdreht ist (0, 1 oder 2), ist die Summe immer durch 3 teilbar. Eine einzelne verdrehte Ecke ist unmöglich.</li>
+                    <li><strong>Kantenkippung:</strong> Die Zahl der gekippten Kanten ist immer gerade. Eine einzelne gekippte Kante ist unmöglich.</li>
+                    <li><strong>Parität:</strong> Jede Vierteldrehung vertauscht vier Ecken im Kreis und vier Kanten im Kreis. Beides ist mathematisch eine „ungerade“ Vertauschung. Deshalb sind Ecken und Kanten immer gleich oft „ungerade“ vertauscht. Zwei Kanten allein lassen sich nie tauschen.</li>
+                </ol>
+                <p>Folge: Nimmt man den Würfel auseinander und setzt ihn zufällig wieder zusammen, ist er nur mit einer Wahrscheinlichkeit von <strong>1 zu 12</strong> lösbar (3 · 2 · 2 = 12).</p>
+
+                <h4 class="h5 mt-4">5. Der Würfel als Gruppe</h4>
+                <p>Alle Zugfolgen zusammen bilden in der Mathematik eine <strong>Gruppe</strong>: Zwei Folgen nacheinander ergeben wieder eine Folge, „nichts tun“ ist das neutrale Element, und jede Folge lässt sich rückgängig machen, indem man sie rückwärts und mit umgekehrter Drehrichtung ausführt: Zu <code>R U</code> gehört <code>U' R'</code>.</p>
+                <ul>
+                    <li><strong>Die Reihenfolge zählt:</strong> <code>R U</code> führt zu einer anderen Stellung als <code>U R</code>. Die Gruppe ist nicht kommutativ, und genau das macht den Würfel schwer.</li>
+                    <li><strong>Alles kehrt zurück:</strong> Wiederholt man eine Zugfolge immer wieder, ist der Würfel irgendwann wieder im Ausgangszustand. <code>R U R' U'</code> braucht dafür 6 Wiederholungen, <code>R U</code> schon 105. Die längste mögliche Wiederholungszahl ist 1260.</li>
+                    <li><strong>Kommutator</strong> <code>X Y X' Y'</code>: Haben X und Y wenig gemeinsam, ändert diese Folge nur wenige Steine und lässt den Rest unberührt. Das ist der Grundgedanke hinter fast allen Lösungsschritten.</li>
+                    <li><strong>Konjugation</strong> <code>A X A'</code>: Sie verschiebt die Wirkung von X an eine andere Stelle des Würfels. A bringt die Steine in Position, X wirkt, A' räumt wieder auf.</li>
+                </ul>
+
+                <h4 class="h5 mt-4">6. God’s Number: 20</h4>
+                <p>Die entscheidende Frage: Wie viele Züge braucht die schwerste Stellung, wenn man optimal löst?</p>
+                <ul>
+                    <li><strong>Mindestens 18</strong> zeigt schon reines Zählen: Mit höchstens 17 Zügen gibt es nur etwa 2 · 10<sup>19</sup> sinnvolle Zugfolgen (ohne Unsinn wie <code>R R'</code>). Das ist weniger als die Zahl der Stellungen, also muss es Stellungen geben, die mehr brauchen.</li>
+                    <li><strong>Mindestens 20:</strong> Der <em>Superflip</em>, bei dem jede Kante an ihrem Platz, aber gekippt ist, braucht nachweislich 20 Züge (Michael Reid, 1995).</li>
+                    <li><strong>Höchstens 20:</strong> 2010 bewiesen Tomas Rokicki, Herbert Kociemba, Morley Davidson und John Dethridge, dass jede Stellung in 20 Zügen lösbar ist. Sie teilten die Stellungen geschickt in Gruppen auf und ließen Rechner von Google rund 35 CPU-Jahre daran arbeiten.</li>
+                </ul>
+                <p>Damit ist <strong>God’s Number = 20</strong> (in HTM). In QTM liegt sie bei 26, bewiesen 2014. Zum Vergleich: Mein <a class="cube-link ps-0" href="solver2027.html">Solver 2027</a> braucht im Moment rund 29 Züge allein für die erste Ebene. Der Weg zur 20 ist noch weit.</p>
+            </article>
             <img class="img-fluid" src="assets/img/MathsFormulas.jpg" alt="Mathematische Formeln zum Rubik’s Cube visualisiert auf einem Poster" width="696" height="1044" style="width: 400px;">
         </div>
         <!-- Footer -->
