@@ -300,7 +300,7 @@
 }
 
 .gn-breit svg {
-    min-width: 560px;
+    min-width: 0;
 }
 
 /* Base-Seite: Mathematik des Würfels */

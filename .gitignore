@@ -4,3 +4,6 @@ _pginfo/
 
 # macOS
 .DS_Store
+
+# Pinegrow-Projektdatei (nur lokal)
+pinegrow.json

@@ -16,7 +16,9 @@
         z.toLocaleString("de-DE", { minimumFractionDigits: stellen, maximumFractionDigits: stellen });
 
     function diagramm(ziel) {
-        const B = 720, H = 300, L = 44, R = 16, O = 16, U = 48;
+        // Schmale Bildschirme bekommen eine eigene, kompaktere Fassung statt seitlich zu scrollen
+        const eng = ziel.clientWidth < 520;
+        const B = eng ? 360 : 720, H = eng ? 320 : 300, L = eng ? 34 : 44, R = eng ? 8 : 16, O = 16, U = eng ? 62 : 48;
         const breite = B - L - R, hoehe = H - O - U;
         const MAX = 180;
         const ns = "http://www.w3.org/2000/svg";
@@ -38,7 +40,7 @@
 
         // Bezugslinie God's Number
         svg.append(s("line", { class: "ziel", x1: L, x2: B - R, y1: y(GOD), y2: y(GOD) }));
-        svg.append(s("text", { x: B - R, y: y(GOD) - 6, "text-anchor": "end" }, "God’s Number: höchstens 20 Züge"));
+        svg.append(s("text", { x: B - R, y: y(GOD) - 6, "text-anchor": "end" }, eng ? "God’s Number: 20" : "God’s Number: höchstens 20 Züge"));
 
         const tip = document.createElement("div");
         tip.className = "gn-tooltip";
@@ -50,16 +52,23 @@
 
             // Spanne kürzeste–längste Lösung
             svg.append(s("rect", { class: "spanne", x: x - 7, y: y(p.max), width: 14, height: y(p.min) - y(p.max), rx: 4 }));
-            svg.append(s("text", { class: "klein", x: x + 22, y: y(p.max) + 4 }, `${p.max}`));
-            svg.append(s("text", { class: "klein", x: x + 22, y: y(p.min) + 4 }, `${p.min}`));
+            const abstand = eng ? 12 : 22;
+            svg.append(s("text", { class: "klein", x: x + abstand, y: y(p.max) + 4 }, `${p.max}`));
+            svg.append(s("text", { class: "klein", x: x + abstand, y: y(p.min) + 4 }, `${p.min}`));
 
             // Durchschnitt als Querstrich, Median als Punkt
             svg.append(s("line", { class: "mittel", x1: x - 16, x2: x + 16, y1: y(p.mittel), y2: y(p.mittel) }));
             svg.append(s("circle", { class: "median", cx: x, cy: y(p.median), r: 6 }));
-            svg.append(s("text", { class: "wert", x: x - 24, y: y(p.median) + 4, "text-anchor": "end" }, `${p.median}`));
+            svg.append(s("text", { class: "wert", x: x - (eng ? 18 : 24), y: y(p.median) + 4, "text-anchor": "end" }, `${p.median}`));
 
-            svg.append(s("text", { x, y: H - U + 20, "text-anchor": "middle" }, `Skript ${p.nr} – ${p.name}`));
-            svg.append(s("text", { class: "name", x, y: H - U + 36, "text-anchor": "middle" }, p.datum));
+            if (eng) {
+                svg.append(s("text", { x, y: H - U + 20, "text-anchor": "middle" }, `Skript ${p.nr}`));
+                svg.append(s("text", { class: "name", x, y: H - U + 34, "text-anchor": "middle" }, p.name));
+                svg.append(s("text", { class: "name", x, y: H - U + 47, "text-anchor": "middle" }, p.datum));
+            } else {
+                svg.append(s("text", { x, y: H - U + 20, "text-anchor": "middle" }, `Skript ${p.nr} – ${p.name}`));
+                svg.append(s("text", { class: "name", x, y: H - U + 36, "text-anchor": "middle" }, p.datum));
+            }
 
             const t = s("rect", { class: "treffer", x: L + schritt * i, y: O, width: schritt, height: hoehe });
             t.addEventListener("mousemove", (e) => {
@@ -99,7 +108,15 @@
     }
 
     const ziel = document.getElementById("gn-skripte-verlauf");
-    if (ziel) diagramm(ziel);
+    if (ziel) {
+        diagramm(ziel);
+        let breite = ziel.clientWidth;
+        window.addEventListener("resize", () => {
+            if (Math.abs(ziel.clientWidth - breite) < 40) return;
+            breite = ziel.clientWidth;
+            diagramm(ziel);
+        });
+    }
     const tb = document.querySelector("#gn-skripte-tabelle tbody");
     if (tb) tabelle(tb);
 })();

@@ -8,7 +8,6 @@
   </url>
   
   <!-- Standardseiten -->
-  <url><loc>https://www.godsnumber.de/index.html</loc></url>
   <url><loc>https://www.godsnumber.de/solver2027.html</loc></url>
   <url><loc>https://www.godsnumber.de/about.html</loc></url>
   <url><loc>https://www.godsnumber.de/impressum.html</loc></url>
@@ -29,5 +28,4 @@
   <url><loc>https://www.godsnumber.de/scripts_a_02.html</loc></url>
 
   <!-- Optional (Test-/Entwicklungsseite) -->
-  <url><loc>https://www.godsnumber.de/dummy.html</loc></url>
 </urlset>

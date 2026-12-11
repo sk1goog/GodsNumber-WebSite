@@ -13,6 +13,10 @@
         { label: "v2.0-drehungen", kurz: "v2.0", name: "Drehungen" },
         { label: "v3.0-zusammenfassen", kurz: "v3.0", name: "Zusammenfassen" },
         { label: "v4.0-erkunden", kurz: "v4.0", name: "Erkunden" },
+        // v5.0 misst bis Stufe 3, die Zeile „gesamt“ ist darum nicht vergleichbar.
+        // Werte bis zur ersten Ebene (Stufe 1 + 2) aus messungen/2026-12-04_v5.0-kurzsuche.csv.
+        { label: "v5.0-kurzsuche", kurz: "v5.0", name: "Kurzsuche",
+          bisErsteEbene: { quote: 0.87, median: 26, mittel: 25.7, min: 17, max: 33, anzahl: 100 } },
     ];
 
     const prozent = (q, stellen = 0) =>
@@ -110,6 +114,7 @@
 
     function messwerte(d) {
         return VERSIONEN.map((v) => {
+            if (v.bisErsteEbene) return { ...v, ...v.bisErsteEbene };
             const m = d.messungen.find((x) => x.label === v.label && x.stufe === "gesamt");
             return m ? { ...v, quote: m.quote, median: m.zuege_median, mittel: m.zuege_mittel, min: m.zuege_min, max: m.zuege_max, anzahl: m.anzahl } : null;
         }).filter(Boolean);
