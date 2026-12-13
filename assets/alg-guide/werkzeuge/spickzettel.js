@@ -1,12 +1,14 @@
 /*
- * Erzeugt die Spickzettel (LBL: eine Seite, CFOP: zwei Seiten) als HTML; Chrome macht daraus das PDF.
+ * Erzeugt die Spickzettel (LBL: eine Seite, CFOP: zwei Seiten, volles OLL/PLL: zwei Seiten) als HTML; Chrome macht daraus das PDF.
  * Würfelbilder und Züge kommen aus alg-guide.js und data/*.js, hier stehen nur Kurztexte.
+ * Die Zugfolgen für das volle OLL und PLL stehen in oll-pll-voll.js.
  *
  *   node assets/alg-guide/werkzeuge/spickzettel.js lbl  /tmp/lbl.html
  *   node assets/alg-guide/werkzeuge/spickzettel.js cfop /tmp/cfop.html
+ *   node assets/alg-guide/werkzeuge/spickzettel.js voll /tmp/voll.html
  *   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
  *     --print-to-pdf=assets/pdf/layer-by-layer-spickzettel.pdf file:///tmp/lbl.html
- *   (CFOP entsprechend nach assets/pdf/cfop-spickzettel.pdf)
+ *   (entsprechend cfop nach assets/pdf/cfop-spickzettel.pdf, voll nach assets/pdf/oll-pll-spickzettel.pdf)
  */
 const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "..");
@@ -14,9 +16,9 @@ global.window = global;
 global.THREE = { Vector3: class { fromArray() { return this; } } };
 (0, eval)(fs.readFileSync(path.join(root, "alg-guide.js"), "utf8"));
 const ART = process.argv[2], ZIEL = process.argv[3];
-if (!["lbl", "cfop"].includes(ART) || !ZIEL) throw new Error("Aufruf: spickzettel.js lbl|cfop ziel.html");
-(0, eval)(fs.readFileSync(path.join(root, `data/${ART}.js`), "utf8"));
-const G = global.AlgGuide, guide = G.library[ART];
+if (!["lbl", "cfop", "voll"].includes(ART) || !ZIEL) throw new Error("Aufruf: spickzettel.js lbl|cfop|voll ziel.html");
+if (ART !== "voll") (0, eval)(fs.readFileSync(path.join(root, `data/${ART}.js`), "utf8"));
+const G = global.AlgGuide, guide = G.library[ART] || { sections: [] };
 
 const SUNE = "R U R' U R U2 R'", KREUZ = "F R U R' U' F'";
 const KANTEN = "R' U R' U' R' U' R' U R U R2", ECKEN = "R U' R D2 R' U R D2 R2";
@@ -102,11 +104,39 @@ const CFOP = {
     "pll-kanten-gegenueber": ["H-Perm", "Keine Seite fertig. Die vordere Kante gehört nach hinten. Haltung egal."],
     "pll-kanten-nachbarn": ["Z-Perm", "Keine Seite fertig. So halten, dass die vordere Kante nach rechts gehört und die rechte nach vorne."] },
 };
-const TEXT = { lbl: LBL, cfop: CFOP }[ART];
+const TEXT = { lbl: LBL, cfop: CFOP, voll: {} }[ART];
 
 const FARBE = { W: "#ffffff", Y: "#ffd21f", R: "#d11f36", O: "#ff7a1a", G: "#12a150", B: "#1c6be0" };
 const mul = (m, v) => m.map((r) => r[0] * v[0] + r[1] * v[1] + r[2] * v[2]);
 const moves = (c) => c.phases.flatMap((p) => G.parseAlg(p.moves));
+
+const heimat = (q) => [0, 1, 2].map((i) => q.stickers.reduce((a, st) => a + st.normal[i], 0));
+const falsch = (m) => m.cubies.filter((q) => q.type !== "center" && String(heimat(q)) !== String(q.pos));
+
+// Volles OLL und PLL: Abschnitte aus oll-pll-voll.js bauen, dabei prüfen
+if (ART === "voll") {
+  const daten = require("./oll-pll-voll.js");
+  const NAMEN = { 21: "H", 22: "Pi", 23: "Scheinwerfer", 24: "T (Chamäleon)", 25: "Fliege", 26: "Antisune", 27: "Sune" };
+  const start = (z) => { const m = new G.CubeModel(G.resolveScheme({ U: "Y", F: "G" })); m.applyAll(G.invertAlg(G.parseAlg(z))); return m; };
+  for (const teil of ["oll", "pll"]) for (const [gruppe, faelle] of daten[teil]) {
+    const s = { id: `${teil} ${gruppe}`, short: gruppe, cases: [], orientation: { U: "Y", F: "G" },
+      mask: teil === "oll" ? [["focus", "layer:U", "Y"]] : [["context", "all"]] };
+    TEXT[s.id] = { flach: teil === "oll" ? "gelb" : "alle", halten: "", text: "" };
+    for (const [name, zuege] of Object.entries(faelle)) {
+      // PLL: das U am Ende, nach dem möglichst wenige Steine gewandert sind
+      const ende = teil === "oll" ? "" : ["", "U", "U'", "U2"].sort((a, b) =>
+        falsch(start(`${zuege} ${a}`)).length - falsch(start(`${zuege} ${b}`)).length)[0];
+      const bloecke = ende ? [zuege, ende] : [zuege], m = start(bloecke.join(" "));
+      const heil = m.cubies.filter((q) => q.pos[1] < 1 || q.type === "center")
+        .every((q) => q.stickers.every((st) => String(mul(q.rot, st.normal)) === String(st.normal)));
+      if (!heil) throw new Error(`${s.id} ${name}: untere Ebenen nicht heil`);
+      s.cases.push({ id: name, phases: bloecke.map((b) => ({ moves: b })) });
+      TEXT[s.id][name] = [teil === "oll" ? `<u>${name}</u> ${NAMEN[name] || ""}` : `${name}-Perm`, ""];
+    }
+    if (teil === "oll") s.cases.sort((a, b) => a.id - b.id);
+    guide.sections.push(s);
+  }
+}
 
 function startlage(s, c) {
   const m = new G.CubeModel(G.resolveScheme(c.orientation || s.orientation));
@@ -155,16 +185,16 @@ function draufsicht(s, c) {
       if (n[1] === 1) teile.push(rect(x, z, 2 * r, 2 * r, farbe));
       else if (an || art !== "gelb") teile.push(n[0] ? rect(n[0] * 1.8, z, 0.28, 0.84, farbe) : rect(x, n[2] * 1.8, 0.84, 0.28, farbe));
     }
-    const ziel = [0, 1, 2].map((i) => q.stickers.reduce((a, st) => a + st.normal[i], 0));
-    if (q.type === art && String(ziel) !== String(q.pos)) wege.push([[x, z], [ziel[0], ziel[2]]]);
+    const ziel = heimat(q);
+    if ((q.type === art || art === "alle") && String(ziel) !== String(q.pos)) wege.push([[x, z], [ziel[0], ziel[2]], q.type]);
   }
   // Pfeile: ein Tausch bekommt zwei Spitzen, ein Kreis je Stein eine
-  const pfeile = wege.map(([a, b]) => {
+  const pfeile = wege.map(([a, b, typ]) => {
     const d = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / d, (b[1] - a[1]) / d];
-    const tausch = wege.some((w) => String(w) === String([b, a]));
+    const tausch = wege.some((w) => String(w) === String([b, a, typ]));
     const p = (o, l, q) => `${(o[0] + u[0] * l - u[1] * q).toFixed(2)},${(o[1] + u[1] * l + u[0] * q).toFixed(2)}`;
     const von = p(a, tausch ? 0.2 : 0.16, 0).split(","), bis = p(b, -0.3, 0).split(",");
-    return `<line x1="${von[0]}" y1="${von[1]}" x2="${bis[0]}" y2="${bis[1]}"/><polygon points="${p(b, -0.05, 0)} ${p(b, -0.42, 0.2)} ${p(b, -0.42, -0.2)}"/>`;
+    return `<g class="${typ}"><line x1="${von[0]}" y1="${von[1]}" x2="${bis[0]}" y2="${bis[1]}"/><polygon points="${p(b, -0.05, 0)} ${p(b, -0.42, 0.2)} ${p(b, -0.42, -0.2)}"/></g>`;
   });
   return `<svg class="flach" viewBox="-2.05 -2.05 4.1 4.1">${teile.join("")}<g class="pfeil">${pfeile.join("")}</g></svg>`;
 }
@@ -197,10 +227,10 @@ function fall(s, c, i) {
     (TEXT[s.id].lagen ? lagen(s, c) : `<div class="alg">${teile.map(block).join(" ")}</div>`) +
     (hinweis ? `<p>${schoen(hinweis)}</p>` : "") + `</div></div>`;
 }
-const schritt = (s) => `<section><header><em>${s.number}</em><h2>${s.short}</h2><small>${TEXT[s.id].halten}</small></header>` +
+const schritt = (s) => ART === "voll" ? `<section><header><h2>${s.short}</h2></header>${s.cases.map((c, i) => fall(s, c, i)).join("")}</section>` : `<section><header><em>${s.number}</em><h2>${s.short}</h2><small>${TEXT[s.id].halten}</small></header>` +
   `<p class="ziel">${schoen(TEXT[s.id].text)}</p>${s.cases.map((c, i) => fall(s, c, i)).join("")}</section>`;
 
-const spalte = (nummern, breite) => `<div class="spalte" style="--w:${breite}">${nummern.map((n) => schritt(guide.sections[n - 1])).join("")}</div>`;
+const spalte = (nummern, breite) => `<div class="spalte" style="--w:${breite}">${nummern.map((n) => schritt(guide.sections.find((s, i) => i === n - 1 || s.id === n))).join("")}</div>`;
 const ZUEGE = `<b>R</b> rechts, <b>L</b> links, <b>U</b> oben, <b>D</b> unten, <b>F</b> vorne, <b>B</b> hinten: Seite eine Vierteldrehung im Uhrzeigersinn, mit Blick direkt auf diese Seite. <b>′</b>&nbsp;heißt gegen den Uhrzeigersinn, <b>2</b> heißt halbe Drehung`;
 const BILDER = "Sie zeigen die Ausgangslage. Grau ist in diesem Schritt egal. Streifen am Rand zeigen Farben auf verdeckten Seiten.";
 const DOKUMENT = {
@@ -217,12 +247,23 @@ const DOKUMENT = {
       notation: [["Züge", "Wie auf Seite 1, dazu zwei neue: <b>r</b> dreht die rechte Seite und die mittlere Scheibe zusammen, in dieselbe Richtung wie R. <b>M</b> dreht nur die mittlere Scheibe zwischen links und rechts, in dieselbe Richtung wie L."],
         ["Bilder", "Blick von oben auf die gelbe Seite, unten im Bild ist vorne. Die Striche am Rand sind die Farben der Seitenflächen. Pfeile zeigen, wohin die Steine wandern."]],
       spalten: [[4, 5], [6, 7]], wuerfel: ["16.5mm", "19mm"], fuss: "OLL: Schritte 4 und 5. PLL: Schritte 6 und 7. Am Ende U drehen, bis alles passt." }] },
+  voll: { titel: "Volles OLL und PLL", url: "algs_02.html", hinweis: "Einsteigerfassung mit Animationen", seiten: [
+    { titel: "Volles OLL: alle 57 Fälle", unter: "Seite 1 von 2 – die ganze Oberseite in einem Schritt gelb",
+      notation: [["Züge", ZUEGE + ". Kleine Buchstaben (<b>r</b>, <b>l</b>, <b>f</b>): Seite und mittlere Scheibe daneben zusammen. <b>M</b>: nur die Scheibe zwischen links und rechts, Richtung wie L."],
+        ["Bilder", "Blick von oben, unten im Bild ist vorne. Striche am Rand: dort zeigt das Gelb zur Seite. Die Nummern sind die üblichen."]],
+      spalten: [["Kreuz", "T-Form", "C-Form", "Quadrat", "W-Form"], ["Fisch", "P-Form", "Alle Ecken gelb", "Linie"], ["Kleiner Blitz", "Rösselsprung", "L-Form"], ["Großer Blitz", "Sperrig", "Punkt"]].map((l) => l.map((n) => "oll " + n)),
+      wuerfel: ["12.5mm", "12.5mm", "12.5mm", "12.5mm"], fuss: "Erst die gelbe Form suchen, dann die Striche am Rand vergleichen." },
+    { titel: "Volles PLL: alle 21 Fälle", unter: "Seite 2 von 2 – die ganze letzte Ebene in einem Schritt lösen",
+      notation: [["Züge", "Wie auf Seite 1. Ein einzelnes <b>U</b> am Ende in einem eigenen Kästchen richtet nur noch die obere Ebene aus."],
+        ["Bilder", "Blick von oben, unten im Bild ist vorne. Schwarze Pfeile zeigen, wohin die Ecken wandern, pinke die Kanten. Die Striche am Rand sind Beispielfarben: Es zählt, welche gleich sind."]],
+      spalten: [["Nur Kanten", "Nur Ecken"], ["Benachbarte Ecken"], ["Ecken und Kanten im Kreis", "Diagonale Ecken"]].map((l) => l.map((n) => "pll " + n)),
+      wuerfel: ["21mm", "21mm", "21mm"], fuss: "Vor dem Anwenden U drehen, bis der Würfel aussieht wie im Bild." }] },
 }[ART];
 const seite = (p) => `<div class="seite">
 <div class="kopf"><div><h1>${p.titel}</h1><p>${p.unter}</p></div><a href="https://www.godsnumber.de/${DOKUMENT.url}">GodsNumber.de</a></div>
 <div class="notation">${p.notation.map(([a, b]) => `<b>${a}</b><div>${b}</div>`).join("")}</div>
-<div class="spalten">${p.spalten.map((n, i) => spalte(n, p.wuerfel[i])).join("")}</div>
-<footer><span>${p.fuss}</span><span>Zug für Zug animiert: www.godsnumber.de/${DOKUMENT.url}</span></footer>
+<div class="spalten"${p.spalten.length > 2 ? ` style="grid-template-columns: repeat(${p.spalten.length}, 1fr); gap: 4mm"` : ""}>${p.spalten.map((n, i) => spalte(n, p.wuerfel[i])).join("")}</div>
+<footer><span>${p.fuss}</span><span>${DOKUMENT.hinweis || "Zug für Zug animiert"}: www.godsnumber.de/${DOKUMENT.url}</span></footer>
 </div>`;
 const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>${DOKUMENT.titel} – Spickzettel | GodsNumber.de</title><style>
 @page { size: A4; margin: 0 }
@@ -240,8 +281,8 @@ h1 { font-size: 19pt; line-height: 1.1; letter-spacing: -.02em }
 .spalten { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; min-height: 0 }
 .spalte { display: flex; flex-direction: column; justify-content: space-between }
 /* CFOP: freier Platz verteilt sich zwischen den Fällen statt nur zwischen den Schritten */
-.cfop section { display: flex; flex-direction: column; flex: 1 1 auto }
-.cfop .fall { flex: 1 1 auto }
+.cfop section, .voll section { display: flex; flex-direction: column; flex: 1 1 auto }
+.cfop .fall, .voll .fall { flex: 1 1 auto }
 .cfop section + section { margin-top: 4mm }
 .flach rect { stroke: #1b1f2b; stroke-width: .05 } svg.flach .pfeil polygon { fill: #1b1f2b; stroke: none } .flach line { stroke: #1b1f2b; stroke-width: .11 }
 header { display: flex; align-items: center; gap: 2mm; border-bottom: .4mm solid #1b1f2b; padding-bottom: .8mm }
@@ -256,6 +297,9 @@ svg { width: var(--w); display: block } svg polygon { stroke: #1b1f2b; stroke-wi
 .alg i { font-style: normal; font-weight: 700; color: #c4006b }
 .fall u { text-decoration: none; color: #c4006b }
 .lagen { display: grid; grid-template-columns: auto 1fr; gap: 0 1.5mm; align-items: center } .lagen small { font-weight: 400 } .lagen .alg { margin: .2mm 0 }
+.voll .fall { gap: 2mm } .voll section + section { margin-top: 1.5mm } .voll h2 { font-size: 9.5pt } .voll header { padding-bottom: .3mm; border-bottom-width: .25mm }
+.voll .alg { margin: 0; line-height: 1.3 } .voll .alg span { font-size: 8pt; white-space: normal; background: none; padding: 0; letter-spacing: -.05em } .voll .alg span + span { background: #eceff4; padding: .25mm 1mm }
+.voll .flach .edge line { stroke: #c4006b } .voll .flach .pfeil .edge polygon { fill: #c4006b }
 footer { margin-top: 2.5mm; border-top: .2mm solid #c3c9d1; padding-top: 1.2mm; color: #545c6e; font-size: 7.8pt; display: flex; justify-content: space-between }
 </style></head><body class="${ART}">${DOKUMENT.seiten.map(seite).join("")}
 <script>
@@ -270,4 +314,4 @@ footer { margin-top: 2.5mm; border-top: .2mm solid #c3c9d1; padding-top: 1.2mm; 
 </script>
 </body></html>`;
 fs.writeFileSync(ZIEL, html);
-console.log("Fälle:", guide.sections.reduce((n, s) => n + s.cases.length, 0), "– alle Zugfolgen stimmen mit der Website überein.", anzahlLagen ? `Lagen in Schritt 2: ${anzahlLagen}` : "");
+console.log("Fälle:", guide.sections.reduce((n, s) => n + s.cases.length, 0), ART === "voll" ? "– untere Ebenen bleiben überall heil." : "– alle Zugfolgen stimmen mit der Website überein.", anzahlLagen ? `Lagen in Schritt 2: ${anzahlLagen}` : "");
