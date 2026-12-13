@@ -20,6 +20,7 @@ const G = global.AlgGuide, guide = G.library[ART];
 
 const SUNE = "R U R' U R U2 R'", KREUZ = "F R U R' U' F'";
 const KANTEN = "R' U R' U' R' U' R' U R U R2", ECKEN = "R U' R D2 R' U R D2 R2";
+// flach: 2D-Draufsicht statt 3D-Würfel (gelb: nur Gelb zeigen; corner/edge: Pfeile für diese Steine).
 // Schritt: Kurztext, Haltung und rand (welche verdeckten Seiten als Streifen erscheinen). Fall: [Titel, Hinweis, Züge als Blöcke (Standard: Teilschritte)]
 const LBL = {
   kreuz: { halten: "Weiß oben", rand: "unten",
@@ -76,30 +77,30 @@ const CFOP = {
     "ecke-steckt": ["Ecke steckt verdreht", "Weiß zeigt nach vorne. Kante rechts, zeigt Grün."],
     "kante-steckt": ["Kante sitzt schon", "Ecke darüber, Weiß zeigt nach rechts."],
     "kante-verdreht": ["Beide im Platz, Kante verdreht", ""] },
-  "oll-kanten": { halten: "Gelb oben", rand: "oben",
+  "oll-kanten": { halten: "Gelb oben", flach: "gelb",
     text: "Nur das Gelb der Kanten zählt.",
     "oll-linie": ["Linie", "Waagerecht halten."],
     "oll-l": ["L", "Nach hinten und links halten."],
     "oll-punkt": ["Punkt", "Haltung egal."] },
-  "oll-ecken": { halten: "Gelb oben", rand: "oben",
+  "oll-ecken": { halten: "Gelb oben", flach: "gelb",
     text: "Gelbe Ecken oben zählen. U drehen, bis der Würfel aussieht wie im Bild.",
-    "oll-sune": ["Eine Ecke: Sune", "Gelbe Ecke vorne links. Vorne rechts zeigt Gelb nach vorne."],
-    "oll-antisune": ["Eine Ecke: Antisune", "Gelbe Ecke hinten rechts. Vorne links zeigt Gelb nach vorne."],
-    "oll-scheinwerfer": ["Zwei Ecken: Scheinwerfer", "Zweimal Gelb auf derselben Seite: nach vorne halten."],
-    "oll-t": ["Zwei Ecken: T", "Gelbe Ecken rechts. Links zeigt Gelb nach vorne und hinten."],
-    "oll-schleife": ["Zwei Ecken schräg gegenüber", "Vorne links und hinten rechts. Vorne rechts zeigt Gelb nach vorne."],
-    "oll-h": ["Keine Ecke: zwei Paare", "Paare nach links und rechts halten."],
-    "oll-pi": ["Keine Ecke: ein Paar", "Paar nach links halten."] },
-  "pll-ecken": { halten: "Gelb oben", rand: "oben",
+    "oll-sune": ["Sune (Fisch)", "Eine gelbe Ecke, vorne links. Vorne rechts zeigt Gelb nach vorne."],
+    "oll-antisune": ["Antisune (Fisch, andere Richtung)", "Eine gelbe Ecke, hinten rechts. Vorne links zeigt Gelb nach vorne."],
+    "oll-scheinwerfer": ["Scheinwerfer (Headlights, U)", "Zwei gelbe Ecken. Scheinwerfer nach vorne halten."],
+    "oll-t": ["T (Chamäleon)", "Zwei gelbe Ecken, rechts halten. Links zeigt Gelb nach vorne und hinten."],
+    "oll-schleife": ["Fliege (Bowtie, L)", "Gelbe Ecken vorne links und hinten rechts. Vorne rechts zeigt Gelb nach vorne."],
+    "oll-h": ["H (Doppel-Sune)", "Keine gelbe Ecke, zwei Paare. Paare nach links und rechts halten."],
+    "oll-pi": ["Pi (Bruno)", "Keine gelbe Ecke, ein Paar. Paar nach links halten."] },
+  "pll-ecken": { halten: "Gelb oben", flach: "corner",
     text: "„Scheinwerfer“ suchen: eine Seite, auf der beide oberen Ecken dieselbe Farbe zeigen. Gibt es sie auf allen vier Seiten, weiter mit Schritt 7.",
-    "pll-ecken-nachbarn": ["Scheinwerfer auf einer Seite", "Diese Seite nach links halten."],
-    "pll-ecken-diagonal": ["Keine Scheinwerfer", "Haltung egal. Zu lang? Fall 6.1 ausführen, Scheinwerfer wieder nach links, noch einmal 6.1."] },
-  "pll-kanten": { halten: "Gelb oben", rand: "oben",
+    "pll-ecken-nachbarn": ["T-Perm", "Scheinwerfer auf genau einer Seite. Diese Seite nach links halten."],
+    "pll-ecken-diagonal": ["Y-Perm", "Keine Scheinwerfer. Haltung egal. Zu lang? Fall 6.1 ausführen, Scheinwerfer wieder nach links, noch einmal 6.1."] },
+  "pll-kanten": { halten: "Gelb oben", flach: "edge",
     text: "U drehen, bis die Ecken zu den Mittelsteinen passen. Dann zählen, wie viele Seiten ganz fertig sind.",
-    "pll-kanten-links-herum": ["Eine Seite fertig, Kante nach rechts", "Fertige Seite nach hinten. Die vordere Kante hat die Farbe der rechten Seite."],
-    "pll-kanten-rechts-herum": ["Eine Seite fertig, Kante nach links", "Fertige Seite nach hinten. Die vordere Kante hat die Farbe der linken Seite. Ersatz: zweimal 7.1."],
-    "pll-kanten-gegenueber": ["Keine Seite fertig, Kanten gegenüber", "Die vordere Kante gehört nach hinten. Haltung egal."],
-    "pll-kanten-nachbarn": ["Keine Seite fertig, Kanten benachbart", "So halten, dass die vordere Kante nach rechts gehört und die rechte nach vorne."] },
+    "pll-kanten-links-herum": ["Ua-Perm", "Eine Seite fertig, nach hinten halten. Die vordere Kante hat die Farbe der rechten Seite."],
+    "pll-kanten-rechts-herum": ["Ub-Perm", "Eine Seite fertig, nach hinten halten. Die vordere Kante hat die Farbe der linken Seite. Ersatz: zweimal 7.1."],
+    "pll-kanten-gegenueber": ["H-Perm", "Keine Seite fertig. Die vordere Kante gehört nach hinten. Haltung egal."],
+    "pll-kanten-nachbarn": ["Z-Perm", "Keine Seite fertig. So halten, dass die vordere Kante nach rechts gehört und die rechte nach vorne."] },
 };
 const TEXT = { lbl: LBL, cfop: CFOP }[ART];
 
@@ -142,6 +143,32 @@ function wuerfel(s, c) {
     `<g>${flaechen.join("")}</g><g class="lasche">${laschen.join("")}</g></svg>`;
 }
 
+// Draufsicht: oben im Bild ist hinten, unten ist vorne
+function draufsicht(s, c) {
+  const art = TEXT[s.id].flach, r = 0.47, teile = [], wege = [];
+  const rect = (x, z, w, h, f) => `<rect x="${(x - w / 2).toFixed(2)}" y="${(z - h / 2).toFixed(2)}" width="${w}" height="${h}" fill="${f}"/>`;
+  for (const q of startlage(s, c).cubies) {
+    const [x, y, z] = q.pos;
+    if (y !== 1) continue;
+    for (const st of q.stickers) {
+      const n = mul(q.rot, st.normal), an = st.role !== "hidden", farbe = an ? FARBE[st.color] : "#c3c9d1";
+      if (n[1] === 1) teile.push(rect(x, z, 2 * r, 2 * r, farbe));
+      else if (an || art !== "gelb") teile.push(n[0] ? rect(n[0] * 1.8, z, 0.28, 0.84, farbe) : rect(x, n[2] * 1.8, 0.84, 0.28, farbe));
+    }
+    const ziel = [0, 1, 2].map((i) => q.stickers.reduce((a, st) => a + st.normal[i], 0));
+    if (q.type === art && String(ziel) !== String(q.pos)) wege.push([[x, z], [ziel[0], ziel[2]]]);
+  }
+  // Pfeile: ein Tausch bekommt zwei Spitzen, ein Kreis je Stein eine
+  const pfeile = wege.map(([a, b]) => {
+    const d = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / d, (b[1] - a[1]) / d];
+    const tausch = wege.some((w) => String(w) === String([b, a]));
+    const p = (o, l, q) => `${(o[0] + u[0] * l - u[1] * q).toFixed(2)},${(o[1] + u[1] * l + u[0] * q).toFixed(2)}`;
+    const von = p(a, tausch ? 0.2 : 0.16, 0).split(","), bis = p(b, -0.3, 0).split(",");
+    return `<line x1="${von[0]}" y1="${von[1]}" x2="${bis[0]}" y2="${bis[1]}"/><polygon points="${p(b, -0.05, 0)} ${p(b, -0.42, 0.2)} ${p(b, -0.42, -0.2)}"/>`;
+  });
+  return `<svg class="flach" viewBox="-2.05 -2.05 4.1 4.1">${teile.join("")}<g class="pfeil">${pfeile.join("")}</g></svg>`;
+}
+
 const schoen = (t) => t.replace(/'/g, "′");
 const block = (b) => (b === "2×" ? `<i>2×</i>` : `<span>${schoen(b)}</span>`);
 
@@ -166,7 +193,7 @@ function fall(s, c, i) {
   const soll = moves(c).map((m) => m.label).join(" ");
   if (G.parseAlg(voll).map((m) => m.label).join(" ") !== soll) throw new Error(`${c.id}: ${voll} ≠ ${soll}`);
   const nr = ART === "cfop" ? `<u>${s.number}.${i + 1}</u> ` : "";
-  return `<div class="fall">${wuerfel(s, c)}<div><b>${nr}${titel}</b>` +
+  return `<div class="fall">${TEXT[s.id].flach ? draufsicht(s, c) : wuerfel(s, c)}<div><b>${nr}${titel}</b>` +
     (TEXT[s.id].lagen ? lagen(s, c) : `<div class="alg">${teile.map(block).join(" ")}</div>`) +
     (hinweis ? `<p>${schoen(hinweis)}</p>` : "") + `</div></div>`;
 }
@@ -187,8 +214,9 @@ const DOKUMENT = {
         ["Vorher", "Das weiße Kreuz ist fertig und liegt unten, wie bei Layer-by-Layer. Jetzt kommen vier Paare aus Ecke und Kante."]],
       spalten: [[1, 3], [2]], wuerfel: ["21mm", "21mm"], fuss: "Beispiele für das grün-orange Paar, Grün vorne. Sonst den ganzen Würfel drehen." },
     { titel: "CFOP für Einsteiger: OLL und PLL", unter: "Seite 2 von 2 – die letzte Ebene: erst alles gelb, dann alles an seinen Platz",
-      notation: [["Züge", "Wie auf Seite 1, dazu zwei neue: <b>r</b> dreht die rechte Seite und die mittlere Scheibe zusammen, in dieselbe Richtung wie R. <b>M</b> dreht nur die mittlere Scheibe zwischen links und rechts, in dieselbe Richtung wie L."]],
-      spalten: [[4, 5], [6, 7]], wuerfel: ["18mm", "18mm"], fuss: "OLL: Schritte 4 und 5. PLL: Schritte 6 und 7. Am Ende U drehen, bis alles passt." }] },
+      notation: [["Züge", "Wie auf Seite 1, dazu zwei neue: <b>r</b> dreht die rechte Seite und die mittlere Scheibe zusammen, in dieselbe Richtung wie R. <b>M</b> dreht nur die mittlere Scheibe zwischen links und rechts, in dieselbe Richtung wie L."],
+        ["Bilder", "Blick von oben auf die gelbe Seite, unten im Bild ist vorne. Die Striche am Rand sind die Farben der Seitenflächen. Pfeile zeigen, wohin die Steine wandern."]],
+      spalten: [[4, 5], [6, 7]], wuerfel: ["16.5mm", "19mm"], fuss: "OLL: Schritte 4 und 5. PLL: Schritte 6 und 7. Am Ende U drehen, bis alles passt." }] },
 }[ART];
 const seite = (p) => `<div class="seite">
 <div class="kopf"><div><h1>${p.titel}</h1><p>${p.unter}</p></div><a href="https://www.godsnumber.de/${DOKUMENT.url}">GodsNumber.de</a></div>
@@ -215,6 +243,7 @@ h1 { font-size: 19pt; line-height: 1.1; letter-spacing: -.02em }
 .cfop section { display: flex; flex-direction: column; flex: 1 1 auto }
 .cfop .fall { flex: 1 1 auto }
 .cfop section + section { margin-top: 4mm }
+.flach rect { stroke: #1b1f2b; stroke-width: .05 } svg.flach .pfeil polygon { fill: #1b1f2b; stroke: none } .flach line { stroke: #1b1f2b; stroke-width: .11 }
 header { display: flex; align-items: center; gap: 2mm; border-bottom: .4mm solid #1b1f2b; padding-bottom: .8mm }
 header em { font-style: normal; font-weight: 700; background: #c4006b; color: #fff; width: 5mm; height: 5mm; border-radius: 1.2mm; text-align: center; line-height: 5mm; font-size: 9pt }
 h2 { font-size: 11pt; flex: 1 } small { font-size: 8pt; font-weight: 700; color: #545c6e }
