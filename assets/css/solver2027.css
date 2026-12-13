@@ -55,10 +55,14 @@
     display: grid;
     grid-template-columns: repeat(8, 1fr);
     gap: 4px;
-    margin-top: 0.75rem;
+    margin-top: 0.5rem;
 }
 
 .gn-stufe {
+    border: 0;
+    font-family: inherit;
+    cursor: pointer;
+    transition: box-shadow 0.1s;
     border-radius: 4px;
     padding: 0.4rem 0.3rem;
     text-align: center;
@@ -67,6 +71,60 @@
     background: #eef1f4;
     color: var(--gn-text-leise);
     min-height: 3.6rem;
+}
+
+.gn-stufe:hover {
+    box-shadow: 0 0 0 2px #8fb4d8;
+}
+
+.gn-stufe[aria-expanded="true"],
+.gn-stufe:focus-visible {
+    outline: 2px solid #212529;
+    outline-offset: 1px;
+}
+
+/* Aufgeklappte Stufe: Würfelbilder und Erklärung */
+.gn-stufenfeld {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-top: 0.75rem;
+    padding: 1rem;
+    background: #f6f8fa;
+    border-radius: 0.375rem;
+}
+
+.gn-stufenfeld[hidden] {
+    display: none;
+}
+
+.gn-stufenfeld-text {
+    flex: 1 1 16rem;
+}
+
+.gn-wuerfelpaar {
+    display: flex;
+    gap: 1rem;
+    margin: 0 auto;
+}
+
+.gn-wuerfel {
+    margin: 0;
+    text-align: center;
+}
+
+.gn-wuerfel svg {
+    display: block;
+    width: 110px;
+    height: auto;
+    margin-bottom: 0.25rem;
+}
+
+.gn-wuerfel polygon {
+    stroke: #343a40;
+    stroke-width: 0.07;
+    stroke-linejoin: round;
 }
 
 .gn-stufe b {

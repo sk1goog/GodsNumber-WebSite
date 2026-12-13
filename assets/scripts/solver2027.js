@@ -39,6 +39,127 @@
         return e;
     }
 
+    // ---------- Stufenleiter zum Aufklappen ----------
+
+    // Fertige Steine je Stufe (wie in konfiguration.toml des Lösers) und Erklärung.
+    // Bei „zwei/vier/sechs Steine“ ist egal, welche es sind – das Bild zeigt ein Beispiel.
+    const STUFEN_INFO = {
+        1: { neu: "DR DF DL DB",
+             text: "Die vier weißen Kantensteine sitzen unten an ihrem Platz. Auch ihre zweite Farbe passt zur jeweiligen Seite." },
+        2: { neu: "DFR DLF DBL DRB",
+             text: "Zum Kreuz kommen die vier weißen Ecken. Damit ist die unterste Ebene komplett." },
+        3: { neu: "FR FL", beispiel: true,
+             text: "In der mittleren Ebene sitzen zwei der vier Kantensteine richtig. Welche zwei es sind, ist egal." },
+        4: { neu: "BL BR",
+             text: "Alle vier Kantensteine der mittleren Ebene sitzen. Die unteren zwei Ebenen sind fertig." },
+        5: { neu: "UF URF", beispiel: true,
+             text: "Jetzt kommt die oberste Ebene mit ihren acht gelben Steinen, vier Kanten und vier Ecken. Zwei davon sitzen richtig, egal welche." },
+        6: { neu: "UR UFL", beispiel: true,
+             text: "Vier der acht gelben Steine sitzen richtig, egal welche." },
+        7: { neu: "UL UB", beispiel: true,
+             text: "Sechs der acht gelben Steine sitzen richtig, egal welche. Nur zwei fehlen noch." },
+        8: { neu: "ULB UBR",
+             text: "Auch die letzten beiden Steine sitzen. Der Würfel ist gelöst." },
+    };
+    const FARBEN = { U: "#f7d038", D: "#ffffff", F: "#2e9e5b", B: "#2a6fb0", R: "#f28c28", L: "#cf3a3a" };
+    const steinId = (name) => [...name].sort().join("");
+
+    // Würfel schräg von oben: einmal mit Gelb oben (Seiten U, F, R), einmal umgedreht mit Weiß oben
+    // (Seiten D, L, B). Zusammen sind so alle sechs Seiten zu sehen. Fertige Steine farbig, Rest grau.
+    function wuerfel(fertig, umgedreht, beschriftung) {
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "-2.75 -3.15 5.5 6.3");
+        svg.setAttribute("role", "img");
+        svg.setAttribute("aria-label", beschriftung);
+        const punkt = ([x, y, z]) => `${((x - z) * 0.866).toFixed(3)},${((x + z) * 0.5 - y).toFixed(3)}`;
+        const r = 0.46; // halbe Aufkleberbreite
+        const ecken = [[-r, -r], [r, -r], [r, r], [-r, r]];
+        const [oben, links, rechts] = umgedreht ? ["D", "L", "B"] : ["U", "F", "R"];
+        for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
+            const flaechen = [
+                [oben, [a, 1, b], ecken.map(([i, j]) => [a + i, 1.5, b + j])],
+                [links, [a, b, 1], ecken.map(([i, j]) => [a + i, b + j, 1.5])],
+                [rechts, [1, a, b], ecken.map(([i, j]) => [1.5, a + i, b + j])],
+            ];
+            for (const [seite, platz, rand] of flaechen) {
+                // Platz im Bild → Platz am Würfel (x: L/R, y: D/U, z: B/F)
+                const [x, y, z] = umgedreht ? [-platz[2], -platz[1], -platz[0]] : platz;
+                const stein = (x ? (x > 0 ? "R" : "L") : "") + (y ? (y > 0 ? "U" : "D") : "") + (z ? (z > 0 ? "F" : "B") : "");
+                const farbig = stein.length === 1 || fertig.has(steinId(stein)); // Mittelsteine sitzen immer
+                const e = document.createElementNS(ns, "polygon");
+                e.setAttribute("points", rand.map(punkt).join(" "));
+                e.setAttribute("fill", farbig ? FARBEN[seite] : "#d5dade");
+                svg.append(e);
+            }
+        }
+        return svg;
+    }
+
+    function stufenfeld(d, st) {
+        const info = STUFEN_INFO[st.nummer];
+        const fertig = new Set();
+        for (let n = 1; n <= st.nummer; n++) STUFEN_INFO[n].neu.split(" ").forEach((x) => fertig.add(steinId(x)));
+
+        const bild = (umgedreht) => el("figure", { class: "gn-wuerfel" }, [
+            wuerfel(fertig, umgedreht, `Würfel nach Stufe ${st.nummer}, ${umgedreht ? "umgedreht, Weiß oben" : "Gelb oben"}`),
+            el("figcaption", { class: "gn-leise", text: umgedreht ? "umgedreht" : "Gelb oben" }),
+        ]);
+
+        const version = VERSIONEN[VERSIONEN.length - 1];
+        const m = d.messungen.find((x) => x.label === version.label && x.stufe === String(st.nummer));
+        const text = el("div", { class: "gn-stufenfeld-text" }, [
+            el("h4", { class: "h6 mb-1", text: `Stufe ${st.nummer}: ${st.name}` }),
+            el("p", { class: "mb-2", text: info.text }),
+        ]);
+        if (m && m.quote > 0) {
+            text.append(el("p", { class: "mb-2" }, [
+                el("strong", { text: prozent(m.quote) }),
+                document.createTextNode(` der ${m.anzahl} Test-Stellungen kommen bis hierher. Für diese Stufe braucht der Löser im Median `),
+                el("strong", { text: `${zahl(m.zuege_median, m.zuege_median % 1 ? 1 : 0)} Züge` }),
+                document.createTextNode(` (${version.kurz}).`),
+            ]));
+        } else {
+            text.append(el("p", { class: "mb-2", text: "So weit ist der Löser noch nicht gekommen." }));
+        }
+        text.append(el("p", { class: "gn-leise mb-0",
+            text: "Farbig: fertig. Grau: noch beliebig." + (info.beispiel ? " Das Bild zeigt ein Beispiel." : "") }));
+
+        return [el("div", { class: "gn-wuerfelpaar" }, [bild(false), bild(true)]), text];
+    }
+
+    let feldNr = 0;
+
+    function stufenleiter(d, s, kompakt) {
+        const id = `gn-stufenfeld-${++feldNr}`;
+        const leiter = el("div", { class: "gn-leiter", role: "group", "aria-label": "Stufenleiter" });
+        const feld = el("div", { class: "gn-stufenfeld", id, "aria-live": "polite" });
+        const knoepfe = new Map();
+        let offen = null;
+
+        function zeige(nummer) {
+            offen = nummer;
+            for (const [n, k] of knoepfe) k.setAttribute("aria-expanded", String(n === nummer));
+            feld.hidden = nummer === null;
+            feld.replaceChildren(...(nummer === null ? [] : stufenfeld(d, d.stufen.find((x) => x.nummer === nummer))));
+        }
+
+        for (const st of d.stufen) {
+            const zeichen = st.status === "erreicht" ? "✓ " : "";
+            const knopf = el("button", { type: "button", class: `gn-stufe ${st.status}`, "aria-controls": id }, [
+                el("b", { text: zeichen + st.nummer }),
+                document.createTextNode(st.name),
+            ]);
+            knopf.addEventListener("click", () => zeige(offen === st.nummer ? null : st.nummer));
+            knoepfe.set(st.nummer, knopf);
+            leiter.append(knopf);
+        }
+        zeige(kompakt ? null : s.trainingsstufe);
+
+        const hinweis = el("div", { class: "gn-leise mt-3", text: "Tippe auf eine Stufe, um zu sehen, was dort fertig sein muss." });
+        return [hinweis, leiter, feld];
+    }
+
     // ---------- Statuskasten ----------
 
     function statuskasten(ziel, d) {
@@ -65,16 +186,7 @@
         );
         quote.append(balken);
 
-        const leiter = el("div", { class: "gn-leiter", "aria-label": "Stufenleiter" });
-        for (const st of d.stufen) {
-            const zeichen = st.status === "erreicht" ? "✓ " : "";
-            leiter.append(el("div", { class: `gn-stufe ${st.status}`, title: `${st.name} – ${st.ziel} Steine, ${st.status}` }, [
-                el("b", { text: zeichen + st.nummer }),
-                document.createTextNode(st.name),
-            ]));
-        }
-
-        ziel.append(kopf, quote, leiter);
+        ziel.append(kopf, quote, ...stufenleiter(d, s, kompakt));
 
         if (kompakt) {
             ziel.append(el("p", { class: "mb-0 mt-3" }, [
