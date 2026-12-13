@@ -1,6 +1,7 @@
 /*
  * CFOP für Einsteiger – Inhalte für AlgGuide.
- * Abschnitte 1–3: F2L (Ecke und Kante als Paar einsetzen), 4–5: OLL in zwei Schritten.
+ * Abschnitte 1–3: F2L (Ecke und Kante als Paar einsetzen), 4–5: OLL in zwei Schritten,
+ * 6–7: PLL in zwei Schritten.
  *
  * Startzustände berechnet AlgGuide selbst (Lösung rückwärts auf einen gelösten Würfel).
  * Die F2L-Fälle zeigen den Platz vorne rechts, also das grün-orange Paar.
@@ -391,8 +392,130 @@
           },
         ],
         outro:
-          "<p><strong>Wie geht es weiter?</strong> Die Oberseite ist gelb, aber die Steine sitzen noch nicht alle am richtigen Platz. " +
-          "Dafür ist der vierte Schritt da, PLL. Bis dahin hilft dir die LBL-Anleitung ab <a href=\"algs_01.html#kanten-oben\">Die oberen Kanten sortieren</a>.</p>",
+          "<p>Die Oberseite ist gelb, aber die Steine sitzen noch nicht alle am richtigen Platz. Darum geht es im letzten Schritt, PLL.</p>",
+      },
+
+      /* ---------------------------------------------------------------- */
+      {
+        id: "pll-ecken",
+        number: "6",
+        short: "Ecken tauschen",
+        title: "PLL, Schritt 1: die Ecken an ihren Platz",
+        goal: "Die vier oberen Ecken passen zueinander: Auf jeder Seite zeigen beide Ecken dieselbe Farbe.",
+        orientation: ORIENTATION,
+        mask: [
+          ["context", "layer:D layer:E"],
+          ["context", "edges:U center:U", "Y"],
+          ["focus", "corners:U"],
+        ],
+        intro:
+          "<p><strong>PLL</strong> heißt „Permutation of the Last Layer“: Oben ist alles gelb, jetzt kommen die Steine an ihre richtigen Plätze. " +
+          "Das volle PLL hat 21 Fälle. In zwei Schritten reichen <strong>sechs</strong>: zwei für die Ecken und vier für die Kanten.</p>" +
+          "<p>Schau zuerst nur auf die Ecken. Suche eine Seite, auf der die beiden oberen Ecken <em>dieselbe Farbe</em> zeigen. Solche Paare heißen „Scheinwerfer“.</p>" +
+          "<ul><li><strong>Auf genau einer Seite:</strong> Fall 6.1</li>" +
+          "<li><strong>Auf keiner Seite:</strong> Fall 6.2</li>" +
+          "<li><strong>Auf allen vier Seiten:</strong> Die Ecken stimmen schon, weiter mit Abschnitt 7.</li></ul>",
+        cases: [
+          {
+            id: "pll-ecken-nachbarn",
+            title: "Scheinwerfer auf einer Seite",
+            situation: "Genau eine Seite hat Scheinwerfer. Halte sie nach <em>links</em>. Die beiden rechten Ecken müssen getauscht werden.",
+            phases: [
+              { moves: "R U R' U'", title: "Die bekannten vier", text: "Der Anfang ist die Zugfolge, die du schon aus dem gelben Kreuz kennst." },
+              { moves: "R' F", title: "Umgreifen", text: "R′ und F öffnen den Würfel von der anderen Seite." },
+              { moves: "R2 U' R'", title: "Ecken umsetzen", text: "Rechts halb herum, oben zurück, rechts runter." },
+              { moves: "U' R U R' F'", title: "Wieder aufräumen", text: "Danach sind die unteren Ebenen heil, und die beiden rechten Ecken haben den Platz getauscht." },
+            ],
+            tip: "Bekannt ist dieser Algorithmus als „T-Perm“. Er tauscht nebenbei auch zwei Kanten. Das stört nicht, denn die kommen erst im nächsten Schritt dran.",
+            done: "Alle vier Ecken passen zueinander.",
+          },
+          {
+            id: "pll-ecken-diagonal",
+            title: "Keine Scheinwerfer",
+            situation: "Auf keiner Seite zeigen die beiden Ecken dieselbe Farbe. Dann müssen zwei schräg gegenüberliegende Ecken getauscht werden. Wie du den Würfel hältst, ist egal, solange Gelb oben ist.",
+            phases: [
+              { moves: "F", title: "Vorderseite öffnen", text: "Ein einzelnes F vorneweg." },
+              { moves: "R U' R' U'", title: "Erster Baustein", text: "Wie die bekannten vier Züge, nur geht auch das erste U zurück." },
+              { moves: "R U R' F'", title: "Vorderseite schließen", text: "Nach F′ sind die unteren Ebenen kurz wieder heil." },
+              { moves: "R U R' U'", title: "Die bekannten vier", text: "Jetzt kommt die normale Reihenfolge." },
+              { moves: "R' F R F'", title: "Letzter Baustein", text: "Diesen Schluss kennst du fast genauso aus Fall 5.4. Danach stimmen die Ecken." },
+            ],
+            tip: "Bekannt als „Y-Perm“. Wenn dir die Zugfolge zu lang ist: Mach stattdessen zweimal den Fall 6.1. Nach dem ersten Mal gibt es immer eine Seite mit Scheinwerfern.",
+            done: "Alle vier Ecken passen zueinander.",
+          },
+        ],
+      },
+
+      /* ---------------------------------------------------------------- */
+      {
+        id: "pll-kanten",
+        number: "7",
+        short: "Kanten tauschen",
+        title: "PLL, Schritt 2: die letzten Kanten",
+        goal: "Auch die vier oberen Kanten sitzen. Der Würfel ist gelöst.",
+        orientation: ORIENTATION,
+        mask: [
+          ["context", "all"],
+          ["focus", "edges:U"],
+        ],
+        intro:
+          "<p>Drehe U, bis die Ecken zu den Mittelsteinen passen. Zähle dann die <em>fertigen Seiten</em>, also die Seiten, auf denen auch die Kante zu ihren beiden Ecken passt.</p>" +
+          "<ul><li><strong>Eine:</strong> Drei Kanten müssen im Kreis wandern, Fall 7.1 oder 7.2.</li>" +
+          "<li><strong>Keine:</strong> Je zwei Kanten müssen tauschen, Fall 7.3 oder 7.4.</li>" +
+          "<li><strong>Alle vier:</strong> Der Würfel ist schon gelöst.</li></ul>" +
+          "<p>Bei 7.3 und 7.4 kommt ein neuer Zug vor: <strong>M</strong> dreht nur die mittlere Scheibe zwischen links und rechts, in dieselbe Richtung wie L.</p>",
+        cases: [
+          {
+            id: "pll-kanten-links-herum",
+            title: "Vordere Kante muss nach rechts",
+            situation: "Eine Seite ist fertig, halte sie <em>nach hinten</em>. Die vordere Kante hat die Farbe der rechten Seite. Von oben gesehen wandern die drei Kanten gegen den Uhrzeigersinn.",
+            phases: [
+              { moves: "R U' R U", title: "Anfang", text: "Nur rechts und oben. Die rechte Seite dreht bei jedem Mal in dieselbe Richtung." },
+              { moves: "R U R", title: "Mitte", text: "Rechts, oben, rechts, alles im Uhrzeigersinn." },
+              { moves: "U' R' U' R2", title: "Schluss", text: "Oben zurück, rechts zurück, oben zurück und noch eine halbe Drehung rechts. Danach sitzt alles." },
+            ],
+            done: "Der Würfel ist gelöst!",
+          },
+          {
+            id: "pll-kanten-rechts-herum",
+            title: "Vordere Kante muss nach links",
+            situation: "Wieder ist eine Seite fertig und kommt <em>nach hinten</em>. Diesmal hat die vordere Kante die Farbe der linken Seite. Die drei Kanten wandern im Uhrzeigersinn.",
+            phases: [
+              { moves: "R2 U R U", title: "Anfang", text: "Das ist Fall 7.1 rückwärts. Er beginnt deshalb mit der halben Drehung." },
+              { moves: "R' U' R'", title: "Mitte", text: "Rechts, oben, rechts, alles gegen den Uhrzeigersinn." },
+              { moves: "U' R' U R'", title: "Schluss", text: "Oben zurück, rechts zurück, oben vor, rechts zurück." },
+            ],
+            tip: "Du kannst auch nur einen der beiden Fälle lernen und ihn zweimal ausführen. Dann wandern die Kanten in die andere Richtung.",
+            done: "Der Würfel ist gelöst!",
+          },
+          {
+            id: "pll-kanten-gegenueber",
+            title: "Gegenüberliegende Kanten tauschen",
+            situation: "Keine Seite ist fertig. Die vordere Kante gehört <em>nach hinten</em>, die rechte nach links. Wie du den Würfel hältst, ist egal, solange Gelb oben ist.",
+            phases: [
+              { moves: "M2 U M2", title: "Erster Baustein", text: "Die mittlere Scheibe halb herum, oben, und die Scheibe noch einmal halb herum." },
+              { moves: "U2", title: "Oben halb herum", text: "Die obere Ebene dreht sich um 180 Grad." },
+              { moves: "M2 U M2", title: "Derselbe Baustein", text: "Genau die drei Züge vom Anfang. Danach sitzt alles." },
+            ],
+            tip: "Bei M2 ist die Richtung egal. Mit sieben Zügen ist das der kürzeste Fall in diesem Schritt.",
+            done: "Der Würfel ist gelöst!",
+          },
+          {
+            id: "pll-kanten-nachbarn",
+            title: "Benachbarte Kanten tauschen",
+            situation: "Keine Seite ist fertig, aber die Kanten tauschen mit ihren <em>Nachbarn</em>. Halte den Würfel so, dass die vordere Kante nach rechts gehört und die rechte nach vorne.",
+            phases: [
+              { moves: "M2 U M2 U", title: "Anfang", text: "Zweimal dasselbe: die mittlere Scheibe halb herum, dann oben." },
+              { moves: "M' U2 M2 U2 M'", title: "Mitte", text: "Dieser Teil liest sich vorwärts und rückwärts gleich. M′ dreht die mittlere Scheibe in dieselbe Richtung wie R." },
+              { moves: "U2", title: "Oben ausrichten", text: "Eine halbe Drehung, und der Würfel ist gelöst." },
+            ],
+            done: "Der Würfel ist gelöst!",
+          },
+        ],
+        outro:
+          "<p><strong>Geschafft!</strong> Damit kennst du alle vier Schritte von CFOP. Für die letzte Ebene sind es 16 Fälle, zehn für OLL und sechs für PLL. " +
+          "Lerne sie in deinem Tempo: Solange dir einer fehlt, hilft an der Stelle die <a href=\"algs_01.html\">LBL-Anleitung</a> weiter. " +
+          "Wer später noch schneller werden will, lernt das volle OLL und PLL mit 57 und 21 Fällen.</p>",
       },
     ],
   });
