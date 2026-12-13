@@ -18,6 +18,10 @@
             .ag-hero { max-width: 760px; margin: 8px 0 28px; }
             .ag-hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -.02em; margin-bottom: .4em; }
             .ag-hero .lead { color: #545c6e; font-size: 1.1rem; }
+            .ag-download { display: inline-block; background: #1b1f2b; color: #fff; font-weight: 600; text-decoration: none; padding: .55em 1.1em; border-radius: 10px; margin-right: .6em; }
+            .ag-download::before { content: "↓ "; }
+            .ag-download:hover, .ag-download:focus-visible { background: #c4006b; color: #fff; }
+            .ag-download-info { display: inline-block; margin-top: .35em; color: #545c6e; font-size: .92rem; }
             .ag-steps-overview { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 0; margin: 16px 0 0; list-style: none; color: #545c6e; font-size: .92rem; }
             .ag-steps-overview li::before { content: "→ "; color: #e6007e; }
         </style>
@@ -53,6 +57,7 @@
                     <li><strong>PLL</strong> („Permutation of the Last Layer“, Abschnitte 6 und 7): Die gelben Steine kommen an ihre richtigen Plätze, erst die Ecken, dann die Kanten.</li>
                 </ul>
                 <p>Bei F2L zeigen alle Würfel das grün-orange Paar vorne rechts. Für die anderen drei Paare drehst du den ganzen Würfel und machst dasselbe.</p>
+                <p><a class="ag-download" href="assets/pdf/cfop-spickzettel.pdf" download>Spickzettel als PDF herunterladen</a> <span class="ag-download-info">zwei Seiten A4 zum Ausdrucken: vorne F2L, hinten OLL und PLL</span></p>
                 <ul class="ag-steps-overview">
                     <li>Paar einsetzen</li><li>Paar erst bilden</li><li>Ein Stein steckt fest</li><li>Gelbes Kreuz</li><li>Gelbe Fläche</li><li>Ecken tauschen</li><li>Kanten tauschen</li>
                 </ul>
