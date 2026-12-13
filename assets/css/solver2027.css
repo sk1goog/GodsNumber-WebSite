@@ -150,6 +150,9 @@
 .gn-diagramm .wert {
     font-weight: 600;
     fill: #212529;
+    stroke: #fff;
+    stroke-width: 4px;
+    paint-order: stroke;
 }
 
 .gn-diagramm .treffer {

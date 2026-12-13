@@ -100,10 +100,27 @@
                 <span class="gn-marke">als Nächstes</span>
                 <h3>Ideen für die nächste Version</h3>
                 <p>
-                Die übrigen Stillstände der ersten Ebene brauchen jetzt 5 oder 6 Züge, also mehr, als die Kurzsuche
-                durchgeht. Eine Kurzsuche bis 5 Züge würde drei Viertel davon lösen, kostet aber gut eine Sekunde je
-                Suche statt einer Zehntelsekunde. Und in der zweiten Ebene scheitern noch fast alle Versuche. Dort
-                will ich zuerst genauso nachrechnen, wie lang die fehlenden Verbesserungen sind.</p>
+                Der Löser hängt jetzt in Stufe 4, der fertigen zweiten Ebene. Bei 90 % der Stillstände dort wäre die
+                kürzeste Verbesserung genau 7 Züge lang, also einen Zug länger, als die Kurzsuche reicht. Eine Suche
+                bis 7 Züge liegt deshalb nahe. Die Tabellen dafür werden aber deutlich größer, darum muss zuerst ein
+                Versuch zeigen, wie lange sie dauert. Bei gut 9 % der Stillstände reichen auch 8 Züge nicht. Dafür
+                brauche ich später eine andere Idee.</p>
+            </div>
+
+            <div class="gn-eintrag">
+                <span class="gn-marke">12.12.2026</span><span class="gn-marke besser">deutlich besser</span>
+                <h3>v6.0 – Schnelle Kurzsuche</h3>
+                <p>
+                In der zweiten Ebene braucht jede Verbesserung mindestens 5 Züge, die Kurzsuche ging aber nur bis 4.
+                Weiter zu suchen war zu teuer: Bis 6 Züge dauerte eine Suche rund 16 Sekunden. Jetzt teilt der Löser
+                jede Zugfolge in zwei Hälften und schlägt in einer Tabelle nach, welche Enden die fertigen Steine
+                wieder heimbringen. Alle anderen Folgen prüft er gar nicht erst. Das dauert nur noch
+                <strong>2 Millisekunden</strong>. Auf 3.320 Stellungen fanden alte und neue Suche genau dasselbe.
+                <strong>Ergebnis:</strong> Auf 500 Stellungen gelingt die erste Ebene <strong>immer</strong>, die
+                halbe zweite Ebene (Stufe 3) bei <strong>97 % statt 4 %</strong>. Im Training war der Löser schon
+                nach 35 Sekunden in Stufe 4. Dort ist vorerst Schluss: Die ganze zweite Ebene schafft er nur bei
+                11 % der Stellungen. Und so schnell, wie er die Stufen 2 und 3 bestanden hat, kann er kaum etwas
+                gelernt haben. Das verdankt er vor allem der Suche.</p>
             </div>
 
             <div class="gn-eintrag">

@@ -11,12 +11,15 @@
     const VERSIONEN = [
         { label: "v1.0-grundlage", kurz: "v1.0", name: "Grundlage" },
         { label: "v2.0-drehungen", kurz: "v2.0", name: "Drehungen" },
-        { label: "v3.0-zusammenfassen", kurz: "v3.0", name: "Zusammenfassen" },
+        { label: "v3.0-zusammenfassen", kurz: "v3.0", name: "Zusammenfassen", achse: "Kürzen" },
         { label: "v4.0-erkunden", kurz: "v4.0", name: "Erkunden" },
         // v5.0 misst bis Stufe 3, die Zeile „gesamt“ ist darum nicht vergleichbar.
         // Werte bis zur ersten Ebene (Stufe 1 + 2) aus messungen/2026-12-04_v5.0-kurzsuche.csv.
         { label: "v5.0-kurzsuche", kurz: "v5.0", name: "Kurzsuche",
           bisErsteEbene: { quote: 0.87, median: 26, mittel: 25.7, min: 17, max: 33, anzahl: 100 } },
+        // Ebenso v6.0 (misst bis Stufe 4), aus messungen/2026-12-12_v6.0-kurzsuche-6.csv.
+        { label: "v6.0-kurzsuche-6", kurz: "v6.0", name: "Schnelle Kurzsuche", achse: "Schnell",
+          bisErsteEbene: { quote: 1, median: 25, mittel: 25.4, min: 16, max: 33, anzahl: 100 } },
     ];
 
     const prozent = (q, stellen = 0) =>
@@ -138,6 +141,14 @@
             svg.append(t);
         }
 
+        // Ziellinie vor den Säulen zeichnen, damit sie keine Werte durchstreicht
+        if (ziellinie != null) {
+            svg.append(s("line", { class: "ziel", x1: L, x2: B - R, y1: y(ziellinie), y2: y(ziellinie) }));
+            const t = s("text", { x: L + 4, y: y(ziellinie) - 5 });
+            t.textContent = zielText;
+            svg.append(t);
+        }
+
         const schritt = breite / daten.length;
         const sb = Math.min(44, schritt * 0.55);
         const tip = el("div", { class: "gn-tooltip" });
@@ -160,7 +171,7 @@
             n.textContent = p.kurz;
             svg.append(n);
             const n2 = s("text", { x: x + sb / 2, y: H - U + 32, "text-anchor": "middle", class: "name" });
-            n2.textContent = p.name;
+            n2.textContent = p.achse || p.name; // kurzer Name, wenn der volle nicht unter die Säule passt
             svg.append(n2);
 
             // Trefferfläche größer als die Säule
@@ -175,13 +186,6 @@
             t.addEventListener("mouseleave", () => (tip.style.opacity = 0));
             svg.append(t);
         });
-
-        if (ziellinie != null) {
-            svg.append(s("line", { class: "ziel", x1: L, x2: B - R, y1: y(ziellinie), y2: y(ziellinie) }));
-            const t = s("text", { x: B - R, y: y(ziellinie) - 5, "text-anchor": "end" });
-            t.textContent = zielText;
-            svg.append(t);
-        }
 
         ziel.replaceChildren(svg, tip);
     }
