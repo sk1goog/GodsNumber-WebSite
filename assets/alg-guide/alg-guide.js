@@ -328,13 +328,18 @@
       this.camera.position.copy(this.defaultCam);
       this.camera.lookAt(0, 0, 0);
 
-      this.scene.add(new THREE.HemisphereLight(0xffffff, 0x50555e, 0.85));
+      // Die Lichter wandern mit der Kamera mit. Sonst läge die Unterseite im Schatten,
+      // und Weiß sähe dort aus wie das Grau der ausgeblendeten Steine.
+      this.lights = new THREE.Group();
+      this.scene.add(this.lights);
+      this.defaultCamInverse = this.camera.quaternion.clone().invert();
+      this.lights.add(new THREE.HemisphereLight(0xffffff, 0x50555e, 0.85));
       const key = new THREE.DirectionalLight(0xffffff, 0.75);
       key.position.set(4, 9, 6);
-      this.scene.add(key);
+      this.lights.add(key);
       const fill = new THREE.DirectionalLight(0xffffff, 0.25);
       fill.position.set(-6, -2, -4);
-      this.scene.add(fill);
+      this.lights.add(fill);
 
       this.root = new THREE.Group();
       this.scene.add(this.root);
@@ -495,6 +500,7 @@
       const w = this.canvas.width, h = this.canvas.height;
       const size = r.getSize(new THREE.Vector2());
       if (size.x !== w || size.y !== h) r.setSize(w, h, false);
+      this.lights.quaternion.copy(this.camera.quaternion).multiply(this.defaultCamInverse);
       r.render(this.scene, this.camera);
       this.ctx.clearRect(0, 0, w, h);
       this.ctx.drawImage(r.domElement, 0, 0);
