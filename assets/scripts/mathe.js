@@ -537,89 +537,90 @@
     };
   });
 
-  /* 7 – God's Number. Zahlen: cube20.org, ab 16 Zügen geschätzt */
+  /* 7 – God's Number: 1000 Würfel, und wie viele davon mit n Zügen lösbar sind.
+     Anzahl der Stellungen je Abstand: cube20.org, ab 16 Zügen geschätzt */
   new Szene("gods-number", (s) => {
     const ANZAHL = [1, 18, 243, 3240, 43239, 574908, 7618438, 100803036, 1332343288, 17596479795, 232248063316, 3063288809012, 40374425656248, 531653418284628, 6989320578825358, 91365146187124313, 1.1e18, 1.2e19, 2.9e19, 1.5e18, 4.9e8];
-    const EXAKT = ["1", "18", "243", "3240", "43239", "574908", "7618438", "100803036", "1332343288", "17596479795", "232248063316", "3063288809012", "40374425656248", "531653418284628", "6989320578825358", "91365146187124313"];
-    const WORT = { 16: "etwa 1,1 Trillionen", 17: "etwa 12 Trillionen", 18: "etwa 29 Trillionen", 19: "etwa 1,5 Trillionen", 20: "etwa 490 Millionen" };
-    const SUPERFLIP = "U R2 F B R B2 R U2 L B2 R U' D' R2 F R' L B2 U2 F2";
-    const summe = ANZAHL.reduce((a, b) => a + b, 0), bis = ANZAHL.map((_, i) => ANZAHL.slice(0, i + 1).reduce((a, b) => a + b, 0) / summe);
+    const summe = ANZAHL.reduce((a, b) => a + b, 0);
+    const geloest = ANZAHL.map((_, i) => Math.round((ANZAHL.slice(0, i + 1).reduce((a, b) => a + b, 0) / summe) * 1000));
+    // Der Superflip hebt sich selbst auf: Dieselben 20 Züge erzeugen und lösen ihn. Kürzer geht es nicht,
+    // deshalb fehlen nach n Zügen dieser Lösung immer genau 20 - n Züge.
+    const LOESUNG = G.parseAlg("U R2 F B R B2 R U2 L B2 R U' D' R2 F R' L B2 U2 F2");
     const w = s.wuerfel(0), leinwand = $("canvas.ma-punkte", s.el), ctx = leinwand.getContext("2d"), regler = $("input", s.el);
     // feste, gemischte Reihenfolge der 1000 Punkte
     const platz = [...Array(1000).keys()]; let z = 7;
     for (let i = 999; i > 0; i--) { z = (z * 16807) % 2147483647; const j = z % (i + 1); [platz[i], platz[j]] = [platz[j], platz[i]]; }
-    const ZUEGE = G.parseAlg(SUPERFLIP);
-    // Säulen: logarithmisch, die Höhe entspricht der Zahl der Stellen von ANZAHL
-    const saeulen = ANZAHL.map((a) => {
-      const e = document.createElement("i");
-      e.style.setProperty("--h", (6 + (Math.log10(a) / 19.5) * 94) + "%");
-      s.feld("saeulen").appendChild(e);
-      return e;
-    });
+    const zuege = (n) => `${n} ${n === 1 ? "Zug" : "Züge"}`;
     let stufe = 0;
     const male = () => {
-      const dpr = Math.min(2, window.devicePixelRatio || 1), b = (leinwand.width = Math.round(leinwand.clientWidth * dpr)), k = b / 50;
-      leinwand.height = Math.round(k * 20);
-      const alt = stufe ? Math.round(bis[stufe - 1] * 1000) : 0, neu = Math.round(bis[stufe] * 1000);
+      const dpr = Math.min(2, window.devicePixelRatio || 1), b = (leinwand.width = Math.round(leinwand.clientWidth * dpr)), k = b / 40;
+      leinwand.height = Math.round(k * 25);
       platz.forEach((p, i) => {
-        ctx.fillStyle = i < alt ? "#1d2230" : i < neu ? "#e6007e" : "#dde1e9";
-        ctx.beginPath(); ctx.arc((p % 50 + 0.5) * k, (Math.floor(p / 50) + 0.5) * k, k * 0.34, 0, 7); ctx.fill();
+        ctx.fillStyle = i < geloest[stufe] ? "#14845a" : "#d5dae3";
+        ctx.beginPath(); ctx.arc((p % 40 + 0.5) * k, (Math.floor(p / 40) + 0.5) * k, k * 0.36, 0, 7); ctx.fill();
       });
     };
     const zeige = (n) => {
       stufe = n; regler.value = n; male();
-      saeulen.forEach((e, i) => { e.classList.toggle("da", i <= n); e.classList.toggle("jetzt", i === n); });
-      s.feld("flip").textContent = `${n} ${n === 1 ? "Zug" : "Züge"}`;
-      s.feld("zuege").textContent = n; regler.setAttribute("aria-valuetext", n + " Züge");
-      s.feld("neu").textContent = WORT[n] || zahl(EXAKT[n]);
-      const p = bis[n] * 100;
-      s.feld("anteil").textContent = n === 20 ? "100 %" : n === 19 ? "fast 100 %" : p < 0.01 ? "unter 0,01 %" : (n > 15 ? "etwa " : "") + p.toLocaleString("de-DE", { maximumFractionDigits: p < 1 ? 2 : 0 }) + " %";
+      regler.setAttribute("aria-valuetext", zuege(n));
+      s.feld("zuege").textContent = n;
+      s.feld("anzahl").textContent = geloest[n];
+      s.feld("rest").textContent = n === 20 ? "gelöst!" : `noch ${zuege(20 - n)}`;
     };
+    const stelle = (n) => { w.neu(LOESUNG.concat(LOESUNG.slice(0, n))); zeige(n); };
+    const weiter = async (ms, lauf) => { await w.zug(LOESUNG[stufe], ms, lauf); zeige(stufe + 1); };
+    const satz = (n) => n === 0 ? "0 Züge erlaubt: Alle 1000 Würfel bleiben verdreht."
+      : n < 15 ? `Höchstens ${zuege(n)} erlaubt: Von den 1000 Würfeln ist damit noch keiner lösbar.`
+      : n < 19 ? `Höchstens ${n} Züge erlaubt: Damit sind ${geloest[n]} von 1000 Würfeln lösbar.`
+      : n === 19 ? "Höchstens 19 Züge erlaubt: Alle 1000 sind lösbar. Nur der besonders schwere Würfel ist noch nicht fertig."
+      : "Höchstens 20 Züge erlaubt: Jetzt ist jeder Würfel lösbar, auch der schwerste.";
     new ResizeObserver(male).observe(leinwand);
-    zeige(0);
-    regler.addEventListener("input", () => { filmStoppen(); s.halt(); w.neu(ZUEGE.slice(0, +regler.value)); zeige(+regler.value);
-      s.sage(stufe ? `Dieser Würfel ist genau ${stufe} ${stufe === 1 ? "Zug" : "Züge"} vom Ziel entfernt.` : "Der gelöste Würfel: 0 Züge vom Ziel entfernt.");
-    });
-    /* Der Würfel geht den kürzesten Weg zum Superflip mit. Weil dieser Weg mit 20 Zügen optimal ist,
-       ist der Würfel nach n Zügen auch wirklich genau n Züge vom Ziel entfernt. */
-    const weiter = async (ms, lauf) => { await w.zug(ZUEGE[stufe], ms, lauf); zeige(stufe + 1); };
-    const zurueck = async (ms, lauf) => { await w.zug(G.invertAlg([ZUEGE[stufe - 1]])[0], ms, lauf); zeige(stufe - 1); };
-    const aufStufe = () => w.neu(ZUEGE.slice(0, stufe)); // nach einem abgebrochenen Durchlauf
+    stelle(0);
+    regler.addEventListener("input", () => { filmStoppen(); s.halt(); stelle(+regler.value); s.sage(satz(stufe)); });
+
+    const beispiel = async (lauf) => {
+      zeige(0); w.neu(); s.feld("rest").textContent = "gelöst";
+      s.sage("Zuerst ein einfaches Beispiel: Wir verdrehen einen gelösten Würfel mit drei Zügen.");
+      await warte(2200, lauf);
+      let n = 0;
+      await w.folge("R U F", 700, lauf, () => { s.feld("rest").textContent = `noch ${zuege(++n)}`; });
+      await warte(900, lauf);
+      s.sage("Wer den kürzesten Weg kennt, löst ihn mit drei Zügen: dieselben Züge rückwärts.");
+      await warte(2000, lauf);
+      await w.folge("F' U' R'", 900, lauf, () => { n--; s.feld("rest").textContent = n ? `noch ${zuege(n)}` : "gelöst!"; });
+      await warte(1500, lauf);
+    };
     return {
       knoepfe: {
-        superflip: async (lauf) => {
-          aufStufe(); s.sage("Zug für Zug zum Superflip, der Stellung mit zwölf gekippten Kanten …");
-          while (stufe < 20) await weiter(330, lauf);
-          s.sage("Der Superflip: Alle Steine sitzen am richtigen Platz, aber jede der zwölf Kanten ist gekippt. Kürzer als mit 20 Zügen lässt er sich nicht lösen.");
+        beispiel: async (lauf) => {
+          await beispiel(lauf);
+          s.sage("Genauso hat jeder verdrehte Würfel einen kürzesten Weg. Die Frage ist nur: Wie lang kann der höchstens sein?");
+          await warte(5000, lauf); stelle(0);
         },
-        loesen: async (lauf) => {
-          aufStufe(); s.sage("Und auf dem kürzesten Weg zurück …");
-          while (stufe > 0) await zurueck(330, lauf);
-          s.sage("Gelöst. Kein Würfel der Welt braucht dafür mehr als 20 Züge.");
-        },
+        anfang: async () => { stelle(0); s.sage("Zieh den Regler: Wie viele Züge braucht es, bis alle Punkte grün sind?"); },
       },
       film: async (lauf) => {
-        const SAETZE = {
-          1: "Ein Zug: 18 Stellungen. Der Würfel entfernt sich jetzt Zug für Zug vom Ziel, und die Säulen zählen mit.",
-          5: "Jeder weitere Zug bringt ungefähr dreizehnmal so viele neue Stellungen wie der vorige.",
-          10: "10 Züge: 232 Milliarden neue Stellungen. Trotzdem ist unten noch kein einziger Punkt gefärbt, so riesig ist das Ganze.",
-          15: "Nach 15 Zügen leuchten endlich die ersten zwei von tausend Punkten. Jetzt geht es schnell.",
-          17: "17 Züge: knapp ein Drittel ist erreicht.",
-          18: "18 Züge: Auf einen Schlag ist fast alles erreicht. Die meisten verdrehten Würfel sind genau 18 Züge vom Ziel entfernt.",
-          19: "19 Züge: Es fehlt nur noch ein winziger Rest.",
-        };
-        w.neu(); zeige(0);
-        s.sage("Wie weit kann ein Würfel vom Ziel entfernt sein? Wir starten gelöst und gehen nach außen.");
-        await warte(3200, lauf);
-        while (stufe < 20) {
-          if (SAETZE[stufe + 1]) s.sage(SAETZE[stufe + 1]);
-          await weiter(550, lauf);
-          await warte(SAETZE[stufe] ? 900 + SAETZE[stufe].length * 35 : 450, lauf);
-        }
-        await s.erzaehle("Bei 20 ist Schluss. Nur etwa 490 Millionen Stellungen brauchen wirklich 20 Züge, ungefähr eine von 90 Milliarden.", lauf);
-        await s.erzaehle("Eine davon siehst du gerade: den Superflip. Alle Steine sitzen am richtigen Platz, aber jede der zwölf Kanten ist gekippt.", lauf);
-        s.sage("Mehr als 20 Züge braucht keine einzige Stellung. Das ist God’s Number, bewiesen im Juli 2010.");
-        await warte(4000, lauf);
+        await beispiel(lauf);
+        await s.erzaehle("Jeder verdrehte Würfel hat so einen kürzesten Weg. Aber wie lang ist der höchstens? Das testen wir.", lauf);
+        stelle(0);
+        await s.erzaehle("Jeder Punkt ist ein zufällig verdrehter Würfel, 1000 Stück. Grau heißt: noch nicht lösbar. Grün heißt: lösbar.", lauf);
+        await s.erzaehle("Der große Würfel ist ein besonders schwerer Fall. Ihn lösen wir nebenbei mit, Zug für Zug auf dem kürzesten Weg.", lauf);
+        s.sage("Wir erlauben erst einen Zug, dann zwei, dann drei … Alle Punkte bleiben grau: So wenige Züge reichen für keinen der 1000.");
+        while (stufe < 14) { await weiter(550, lauf); await warte(350, lauf); }
+        await s.erzaehle("14 Züge, und immer noch alles grau! Zufällig verdrehte Würfel liegen fast nie näher am Ziel.", lauf);
+        for (const text of [
+          "15 Züge: Die ersten 2 von 1000 Würfeln sind lösbar.",
+          `16 Züge: ${geloest[16]} von 1000.`,
+          `17 Züge: ${geloest[17]}, also knapp ein Drittel.`,
+          `18 Züge: ${geloest[18]} von 1000! Für die meisten Würfel sind 17 oder 18 Züge der kürzeste Weg.`,
+          "19 Züge: Alle 1000 sind lösbar. Sind wir fertig? Nein, dem großen Würfel fehlt noch ein Zug.",
+        ]) { s.sage(text); await weiter(700, lauf); await warte(1500 + text.length * 40, lauf); }
+        await s.erzaehle("So schwere Würfel gibt es, aber sie sind extrem selten: ungefähr einer von 90 Milliarden.", lauf);
+        s.sage("Der 20. Zug …");
+        await weiter(1100, lauf); await warte(900, lauf);
+        await s.erzaehle("… und auch er ist gelöst. 20 Züge reichen für jeden verdrehten Würfel, und für manche braucht man wirklich alle 20.", lauf);
+        s.sage("Diese 20 heißt God’s Number: So viele Züge bräuchte ein allwissender Spieler höchstens. Bewiesen wurde das im Juli 2010 mit viel Rechenzeit.");
+        await warte(6500, lauf);
       },
     };
   });

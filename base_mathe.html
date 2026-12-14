@@ -169,25 +169,29 @@
 
             <section class="ma-szene" id="gods-number" data-kurz="God’s Number">
                 <h2><span>7</span>Warum 20 Züge immer reichen</h2>
-                <p>Wie weit ist ein verdrehter Würfel höchstens vom Ziel entfernt? Mit dem Regler gehst du Zug für Zug nach außen, der Würfel dreht mit.</p>
+                <p>Stell dir vor, 1000 zufällig verdrehte Würfel liegen auf einem Tisch, und du kennst für jeden den kürzesten Lösungsweg. Wie viele Züge musst du dir erlauben, damit du alle lösen kannst?</p>
                 <div class="ma-karte">
                     <div class="ma-buehne">
-                        <div class="ma-wuerfel"><span data-feld="flip">0 Züge</span></div>
-                        <div class="ma-daten"><div><p class="ma-leise">Neue Stellungen je Zugzahl, 0 bis 20</p>
-                            <div class="ma-turm" data-feld="saeulen" role="img" aria-label="Säulen: Zahl der Stellungen, die genau so viele Züge brauchen, von 0 bis 20 Zügen, logarithmisch"></div>
-                            <p class="ma-leise ma-fein">Eine Stufe höher bedeutet rund dreizehnmal so viele Stellungen.</p></div>
-                            <p class="ma-leise">Anteil an allen Stellungen, 1 Punkt = 1 Tausendstel</p>
-                            <canvas class="ma-punkte" role="img" aria-label="1000 Punkte: Anteil der Stellungen, die mit der gewählten Zugzahl erreichbar sind"></canvas>
-                            <label class="ma-regler"><span class="ma-leise">Abstand vom gelösten Würfel: <strong data-feld="zuege">0</strong> Züge</span><input type="range" min="0" max="20" value="0"></label>
-                            <dl class="ma-werte"><dt>brauchen genau so viele</dt><dd data-feld="neu"></dd><dt>bis hierhin erreicht</dt><dd data-feld="anteil"></dd></dl></div>
+                        <div class="ma-wuerfel" data-name="Besonders schwerer Würfel"><span data-feld="rest">noch 20 Züge</span></div>
+                        <div class="ma-daten">
+                            <label class="ma-regler"><span>Erlaubte Züge: <strong data-feld="zuege">0</strong></span><input type="range" min="0" max="20" value="0"></label>
+                            <div><span class="ma-zahl" data-feld="anzahl">0</span> <span class="ma-leise">von 1000 Würfeln lösbar</span></div>
+                            <canvas class="ma-punkte" role="img" aria-label="1000 Punkte, jeder steht für einen verdrehten Würfel. Grün: mit den erlaubten Zügen lösbar, grau: noch nicht."></canvas>
+                            <p class="ma-leise ma-legende"><i class="gut"></i>lösbar <i></i>noch nicht lösbar</p>
+                        </div>
                     </div>
-                    <p class="ma-untertitel" aria-live="polite">Zieh den Regler oder drück auf Abspielen.</p>
+                    <p class="ma-untertitel" aria-live="polite">Zieh den Regler oder drück auf Abspielen: Wie viele Züge braucht es, bis alle Punkte grün sind?</p>
                     <div class="ma-knoepfe">
                         <button type="button" class="ma-knopf ma-haupt" data-los>▶ Abspielen</button>
-                        <button type="button" class="ma-knopf" data-tu="superflip">Schnell zum Superflip</button>
-                        <button type="button" class="ma-knopf" data-tu="loesen">Auf kürzestem Weg lösen</button>
+                        <button type="button" class="ma-knopf" data-tu="beispiel">Beispiel mit 3 Zügen</button>
+                        <button type="button" class="ma-knopf" data-tu="anfang">Zurück auf Anfang</button>
                     </div>
                 </div>
+                <details class="ma-mehr">
+                    <summary>Mehr dazu: der schwere Würfel und die Zahlen</summary>
+                    <p>Der große Würfel ist der <strong>Superflip</strong>: Alle Steine sitzen am richtigen Platz, aber jede der zwölf Kanten ist gekippt. Er war 1995 die erste Stellung, für die bewiesen wurde, dass sie wirklich 20 Züge braucht.</p>
+                    <p>Wie viele der 1000 Würfel grün werden, ist der Durchschnitt, umgerechnet aus allen 43 Trillionen Stellungen. Etwa 490 Millionen davon brauchen 20 Züge, keine einzige braucht mehr.</p>
+                </details>
             </section>
 
             <p class="ma-leise">Alle Zähler berechnet die Seite live am Würfelmodell. Die Verteilung in Szene 7 stammt von <a class="gn-link" href="https://www.cube20.org/" target="_blank" rel="noopener">cube20.org</a>, die Werte ab 16 Zügen sind Schätzungen. Wie nah mein eigener Löser an die 20 herankommt, steht beim <a class="gn-link" href="solver2027.html">Solver 2027</a>.</p>
