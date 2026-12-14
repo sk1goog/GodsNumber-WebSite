@@ -47,16 +47,25 @@
 .ma-messer small { grid-column: 1 / -1; color: #2c5f4a; }
 .ma-messer .verletzt { background: #fde6ea; border-left-color: #c0182f; }
 .ma-messer .verletzt small { color: #8c1224; }
-.ma-welten { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
-.ma-welten span { aspect-ratio: 1; border-radius: 5px; background: #e6eaf1; display: grid; place-items: center; font-size: .8rem; color: var(--ok); font-weight: 700; }
-.ma-welten span.hier { background: #c0182f; color: #fff; }
-.ma-welten span.hier:first-child { background: var(--ok); }
+.ma-welten { display: grid; grid-template-columns: auto repeat(4, minmax(0, 1fr)); gap: 4px; align-items: center; }
+.ma-welten em { font-style: normal; font-size: .76rem; line-height: 1.2; color: var(--soft); text-align: center; }
+.ma-welten em:nth-child(5n + 1) { text-align: left; padding-right: 4px; white-space: nowrap; }
+.ma-welten span { height: 24px; border-radius: 5px; background: #e6eaf1; display: grid; place-items: center; font-size: .8rem; color: var(--ok); font-weight: 700; }
+.ma-welten span.besucht { background: #f0b9c1; }
+.ma-welten span.hier { background: #c0182f; }
+.ma-welten em:nth-child(6) + span.besucht { background: #bfe3d1; }
+.ma-welten em:nth-child(6) + span.hier { background: var(--ok); color: #fff; }
 .ma-urteil { margin: 0; font-weight: 600; color: var(--ok); }
 .ma-urteil.verletzt { color: #c0182f; }
 
 .ma-ergebnis { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: center; border-top: 1px solid var(--line); padding: 14px 20px; }
 canvas.ma-ring { width: 100%; max-width: 290px; aspect-ratio: 1; align-self: center; }
-canvas.ma-punkte { width: 100%; aspect-ratio: 40 / 25; }
+canvas.ma-punkte { width: 100%; aspect-ratio: 50 / 20; }
+.ma-turm { display: grid; grid-template-columns: repeat(21, 1fr); gap: 3px; align-items: end; height: 96px; border-bottom: 2px solid var(--line); }
+.ma-turm i { height: 0; background: var(--ink); border-radius: 3px 3px 0 0; transition: height .4s, background .4s; }
+.ma-turm i.da { height: var(--h); }
+.ma-turm i.jetzt { background: var(--akzent); }
+.ma-fein { font-size: .84rem; margin-top: 4px; }
 .ma-saeulen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .ma-saeule { text-align: center; min-width: 0; }
 .ma-saeule > div { position: relative; height: 130px; background: var(--tint); border-radius: 8px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }

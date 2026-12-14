@@ -295,8 +295,14 @@
   /* 3 – Drei Gesetze */
   new Szene("gesetze", (s) => {
     const w = s.wuerfel(0);
-    const welten = s.feld("welten");
-    for (let i = 0; i < 12; i++) { const d = document.createElement("span"); d.textContent = i === 0 ? "✓" : ""; welten.appendChild(d); }
+    // Tafel der zwölf Welten: Zeile = Rest der Eckendrehung, Spalte = Kippung und Parität
+    const welten = [], besucht = new Set();
+    const setzeFeld = (art, text) => { const d = document.createElement(art); d.textContent = text; s.feld("welten").appendChild(d); return d; };
+    ["", "Kanten gut", "getauscht", "gekippt", "beides"].forEach((x) => setzeFeld("em", x));
+    for (let i = 0; i < 12; i++) {
+      if (i % 4 === 0) setzeFeld("em", ["Ecken gut", "Rest 1", "Rest 2"][i / 4]);
+      welten.push(setzeFeld("span", i ? "" : "✓"));
+    }
     const messe = () => {
       const g = gesetze(w.modell), rest = g.drehung % 3, kipp = g.gekippt % 2, par = g.pEcken ^ g.pKanten;
       const wort = (p) => (p ? "ungerade" : "gerade");
@@ -305,7 +311,9 @@
       setze("kippung", g.gekippt, !kipp, kipp ? "ungerade" : "gerade Zahl");
       setze("paritaet", `${wort(g.pEcken)} / ${wort(g.pKanten)}`, !par, par ? "Ecken und Kanten verschieden" : "Ecken und Kanten gleich");
       const welt = rest * 4 + kipp * 2 + par;
-      [...welten.children].forEach((d, i) => d.classList.toggle("hier", i === welt));
+      besucht.add(welt);
+      welten.forEach((d, i) => { d.classList.toggle("hier", i === welt); d.classList.toggle("besucht", besucht.has(i)); });
+      s.feld("besucht").textContent = besucht.size;
       s.feld("urteil").textContent = welt ? "In dieser Welt ist der Würfel unlösbar." : "Lösbar: Dieser Würfel ist durch Züge erreichbar.";
       s.feld("urteil").classList.toggle("verletzt", !!welt);
       return welt;
@@ -317,13 +325,13 @@
     const mische = async (n, ms, lauf) => { for (let i = 0; i < n; i++) { await w.zug(zufall(), ms, lauf); messe(); } };
     const an = (pos) => w.modell.cubies.find((c) => gleich(c.pos, pos));
     /** Steine herausziehen, im Modell ändern, wieder einsetzen */
-    const eingriff = async (steine, aendern, lauf) => {
+    const eingriff = async (steine, aendern, lauf, ms) => {
       const start = steine.map((c) => c.mesh.position.clone()), q0 = steine.map((c) => c.mesh.quaternion.clone());
       steine.forEach((c, i) => aendern(c, i));
       w.sync();
       const ziel = steine.map((c) => c.mesh.position.clone()), q1 = steine.map((c) => c.mesh.quaternion.clone());
       try {
-        await verlauf(1300, (t) => {
+        await verlauf(ms || 1300, (t) => {
           steine.forEach((c, i) => {
             c.mesh.position.lerpVectors(start[i], ziel[i], t).multiplyScalar(1 + 0.75 * Math.sin(Math.PI * t));
             c.mesh.quaternion.copy(q0[i]).slerp(q1[i], t);
@@ -333,12 +341,12 @@
       } finally { w.sync(); messe(); }
     };
     const TRICK = {
-      ecke: (lauf) => eingriff([an([1, 1, 1])], (c) => { c.rot = matMal([[0, 0, 1], [1, 0, 0], [0, 1, 0]], c.rot); }, lauf),
-      kante: (lauf) => eingriff([an([0, 1, 1])], (c) => { c.rot = matMal([[-1, 0, 0], [0, 0, 1], [0, 1, 0]], c.rot); }, lauf),
-      tausch: (lauf) => eingriff([an([0, 1, 1]), an([1, 1, 0])], (c, i) => {
+      ecke: (lauf, ms) => eingriff([an([1, 1, 1])], (c) => { c.rot = matMal([[0, 0, 1], [1, 0, 0], [0, 1, 0]], c.rot); }, lauf, ms),
+      kante: (lauf, ms) => eingriff([an([0, 1, 1])], (c) => { c.rot = matMal([[-1, 0, 0], [0, 0, 1], [0, 1, 0]], c.rot); }, lauf, ms),
+      tausch: (lauf, ms) => eingriff([an([0, 1, 1]), an([1, 1, 0])], (c, i) => {
         const r = i ? [[0, 0, -1], [0, 1, 0], [1, 0, 0]] : [[0, 0, 1], [0, 1, 0], [-1, 0, 0]];
         c.rot = matMal(r, c.rot); c.pos = mal(r, c.pos).map((v) => v || 0);
-      }, lauf),
+      }, lauf, ms),
     };
     const SATZ = {
       ecke: "Eine einzelne Ecke von Hand verdreht. Das Gesetz der Eckendrehung schlägt an.",
@@ -347,14 +355,31 @@
     };
     const trick = async (art, lauf) => { s.sage(SATZ[art]); await TRICK[art](lauf); };
     const neu = () => { w.neu(); messe(); };
+    const vonVorn = () => { besucht.clear(); neu(); };
+    // Elf Eingriffe, von denen jeder in eine noch nicht besuchte Welt führt
+    const RUNDGANG = ["tausch", "kante", "tausch", "ecke", "tausch", "kante", "tausch", "ecke", "tausch", "kante", "tausch"];
+    const rundgang = async (lauf) => {
+      vonVorn();
+      s.sage("Rundgang: Jeder Eingriff von Hand führt in eine andere Welt. Tauschen und Kippen wechseln die Spalte, eine verdrehte Ecke wechselt die Zeile.");
+      await warte(2500, lauf);
+      for (const art of RUNDGANG) { await TRICK[art](lauf, 750); await warte(650, lauf); }
+      s.sage("Alle zwölf Welten besucht: 3 Möglichkeiten für die Ecken mal 2 fürs Kippen mal 2 fürs Tauschen. Lösbar ist der Würfel nur in der mit dem Haken.");
+    };
     return {
       knoepfe: {
         mischen: async (lauf) => { const vorher = messe(); await mische(20, 130, lauf); s.sage(vorher ? "20 Züge später: Die Welt ist dieselbe. Mit Drehen allein kommt man hier nicht mehr heraus." : "20 zufällige Züge, und alle drei Gesetze gelten noch."); },
-        trick: (lauf, art) => trick(art, lauf),
-        neu: async () => { neu(); s.sage("Wieder gelöst. Alle drei Gesetze gelten."); },
+        trick: async (lauf, art) => {
+          const start = messe(); // die ausführlichen Sätze stimmen nur vom lösbaren Würfel aus
+          if (start) { s.sage("Noch ein Eingriff …"); await TRICK[art](lauf); } else await trick(art, lauf);
+          const g = besucht.size;
+          if (!messe()) s.sage("Die Eingriffe heben sich auf: Der Würfel ist wieder in der lösbaren Welt.");
+          else if (start) s.sage(`${{ ecke: "Ecke verdreht: Der Würfel wechselt die Zeile der Tafel.", kante: "Kante gekippt: Der Würfel wechselt die Spalte der Tafel.", tausch: "Kanten getauscht: Der Würfel wechselt die Spalte der Tafel." }[art]} Du hast ${g} von 12 Welten besucht.`);
+        },
+        rundgang,
+        neu: async () => { vonVorn(); s.sage("Wieder gelöst. Alle drei Gesetze gelten."); },
       },
       film: async (lauf) => {
-        neu();
+        vonVorn();
         await s.erzaehle("Drei Messgeräte beobachten den Würfel. Wir drehen wild und schauen, ob eines davon anschlägt.", lauf);
         await mische(16, 260, lauf);
         await s.erzaehle("Die Zahlen springen, aber die Regeln halten: Summe durch 3 teilbar, Kippungen gerade, beide Paritäten gleich.", lauf);
@@ -363,7 +388,8 @@
         for (const art of ["ecke", "kante", "tausch"]) { await trick(art, lauf); await warte(3600, lauf); if (art !== "tausch") { neu(); await warte(500, lauf); } }
         s.sage("Wir versuchen, das durch Drehen zu reparieren …");
         await mische(16, 200, lauf);
-        await s.erzaehle("Keine Chance. Es gibt zwölf getrennte Welten, 3 mal 2 mal 2, und kein Zug führt von einer in die andere. Nur in einer ist der Würfel lösbar.", lauf);
+        await s.erzaehle("Keine Chance: Der Würfel bleibt in seiner Welt. Kein Zug führt von einer Welt in eine andere, das geht nur von Hand.", lauf);
+        await rundgang(lauf); await warte(6500, lauf);
         neu();
         s.sage("Deshalb ist ein zufällig zusammengesteckter Würfel nur mit der Wahrscheinlichkeit 1 zu 12 lösbar. Probier die Knöpfe selbst aus.");
       },
@@ -522,18 +548,28 @@
     // feste, gemischte Reihenfolge der 1000 Punkte
     const platz = [...Array(1000).keys()]; let z = 7;
     for (let i = 999; i > 0; i--) { z = (z * 16807) % 2147483647; const j = z % (i + 1); [platz[i], platz[j]] = [platz[j], platz[i]]; }
+    const ZUEGE = G.parseAlg(SUPERFLIP);
+    // Säulen: logarithmisch, die Höhe entspricht der Zahl der Stellen von ANZAHL
+    const saeulen = ANZAHL.map((a) => {
+      const e = document.createElement("i");
+      e.style.setProperty("--h", (6 + (Math.log10(a) / 19.5) * 94) + "%");
+      s.feld("saeulen").appendChild(e);
+      return e;
+    });
     let stufe = 0;
     const male = () => {
-      const dpr = Math.min(2, window.devicePixelRatio || 1), b = (leinwand.width = Math.round(leinwand.clientWidth * dpr)), k = b / 40;
-      leinwand.height = Math.round(k * 25);
+      const dpr = Math.min(2, window.devicePixelRatio || 1), b = (leinwand.width = Math.round(leinwand.clientWidth * dpr)), k = b / 50;
+      leinwand.height = Math.round(k * 20);
       const alt = stufe ? Math.round(bis[stufe - 1] * 1000) : 0, neu = Math.round(bis[stufe] * 1000);
       platz.forEach((p, i) => {
         ctx.fillStyle = i < alt ? "#1d2230" : i < neu ? "#e6007e" : "#dde1e9";
-        ctx.beginPath(); ctx.arc((p % 40 + 0.5) * k, (Math.floor(p / 40) + 0.5) * k, k * 0.34, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.arc((p % 50 + 0.5) * k, (Math.floor(p / 50) + 0.5) * k, k * 0.34, 0, 7); ctx.fill();
       });
     };
     const zeige = (n) => {
       stufe = n; regler.value = n; male();
+      saeulen.forEach((e, i) => { e.classList.toggle("da", i <= n); e.classList.toggle("jetzt", i === n); });
+      s.feld("flip").textContent = `${n} ${n === 1 ? "Zug" : "Züge"}`;
       s.feld("zuege").textContent = n; regler.setAttribute("aria-valuetext", n + " Züge");
       s.feld("neu").textContent = WORT[n] || zahl(EXAKT[n]);
       const p = bis[n] * 100;
@@ -541,33 +577,49 @@
     };
     new ResizeObserver(male).observe(leinwand);
     zeige(0);
-    regler.addEventListener("input", () => { filmStoppen(); s.halt(); zeige(+regler.value); });
-    const superflip = async (ms, lauf) => {
-      w.neu(); let n = 0; s.feld("flip").textContent = "0 Züge";
-      await w.folge(SUPERFLIP, ms, lauf, () => { s.feld("flip").textContent = `${++n} ${n === 1 ? "Zug" : "Züge"}`; });
-      s.sage("Der Superflip: Alle Steine sitzen am richtigen Platz, aber jede der zwölf Kanten ist gekippt. Kürzer als mit 20 Zügen lässt er sich nicht lösen.");
-    };
+    regler.addEventListener("input", () => { filmStoppen(); s.halt(); w.neu(ZUEGE.slice(0, +regler.value)); zeige(+regler.value);
+      s.sage(stufe ? `Dieser Würfel ist genau ${stufe} ${stufe === 1 ? "Zug" : "Züge"} vom Ziel entfernt.` : "Der gelöste Würfel: 0 Züge vom Ziel entfernt.");
+    });
+    /* Der Würfel geht den kürzesten Weg zum Superflip mit. Weil dieser Weg mit 20 Zügen optimal ist,
+       ist der Würfel nach n Zügen auch wirklich genau n Züge vom Ziel entfernt. */
+    const weiter = async (ms, lauf) => { await w.zug(ZUEGE[stufe], ms, lauf); zeige(stufe + 1); };
+    const zurueck = async (ms, lauf) => { await w.zug(G.invertAlg([ZUEGE[stufe - 1]])[0], ms, lauf); zeige(stufe - 1); };
+    const aufStufe = () => w.neu(ZUEGE.slice(0, stufe)); // nach einem abgebrochenen Durchlauf
     return {
-      knoepfe: { superflip: (lauf) => { s.sage("Wir drehen " + schoen(SUPERFLIP) + " …"); return superflip(330, lauf); } },
+      knoepfe: {
+        superflip: async (lauf) => {
+          aufStufe(); s.sage("Zug für Zug zum Superflip, der Stellung mit zwölf gekippten Kanten …");
+          while (stufe < 20) await weiter(330, lauf);
+          s.sage("Der Superflip: Alle Steine sitzen am richtigen Platz, aber jede der zwölf Kanten ist gekippt. Kürzer als mit 20 Zügen lässt er sich nicht lösen.");
+        },
+        loesen: async (lauf) => {
+          aufStufe(); s.sage("Und auf dem kürzesten Weg zurück …");
+          while (stufe > 0) await zurueck(330, lauf);
+          s.sage("Gelöst. Kein Würfel der Welt braucht dafür mehr als 20 Züge.");
+        },
+      },
       film: async (lauf) => {
-        w.neu(); zeige(0); s.feld("flip").textContent = "0 Züge";
-        await s.erzaehle("Jeder Punkt steht für ein Tausendstel aller Stellungen. Wir starten beim gelösten Würfel und fragen: Wie viele Stellungen brauchen genau einen Zug, zwei Züge, drei Züge?", lauf);
-        for (let n = 1; n <= 15; n++) {
-          zeige(n);
-          if (n === 1) s.sage("Ein Zug: 18 Stellungen. Danach wächst die Zahl mit jedem Zug ungefähr um das Dreizehnfache.");
-          if (n === 15) s.sage("Nach 15 Zügen sind es schon rund 100 Billiarden Stellungen, und trotzdem leuchten erst zwei von tausend Punkten.");
-          await warte(n === 1 ? 4200 : n === 15 ? 2500 : 520, lauf);
-        }
+        const SAETZE = {
+          1: "Ein Zug: 18 Stellungen. Der Würfel entfernt sich jetzt Zug für Zug vom Ziel, und die Säulen zählen mit.",
+          5: "Jeder weitere Zug bringt ungefähr dreizehnmal so viele neue Stellungen wie der vorige.",
+          10: "10 Züge: 232 Milliarden neue Stellungen. Trotzdem ist unten noch kein einziger Punkt gefärbt, so riesig ist das Ganze.",
+          15: "Nach 15 Zügen leuchten endlich die ersten zwei von tausend Punkten. Jetzt geht es schnell.",
+          17: "17 Züge: knapp ein Drittel ist erreicht.",
+          18: "18 Züge: Auf einen Schlag ist fast alles erreicht. Die meisten verdrehten Würfel sind genau 18 Züge vom Ziel entfernt.",
+          19: "19 Züge: Es fehlt nur noch ein winziger Rest.",
+        };
+        w.neu(); zeige(0);
+        s.sage("Wie weit kann ein Würfel vom Ziel entfernt sein? Wir starten gelöst und gehen nach außen.");
         await warte(3200, lauf);
-        zeige(16); s.sage("16 Züge …"); await warte(1300, lauf);
-        zeige(17); s.sage("17 Züge: knapp ein Drittel."); await warte(2400, lauf);
-        zeige(18); await s.erzaehle("18 Züge: Auf einen Schlag ist fast alles erreicht. Die meisten verdrehten Würfel sind genau 18 Züge vom Ziel entfernt.", lauf);
-        zeige(19); await warte(1500, lauf);
-        zeige(20); await s.erzaehle("Und bei 20 ist Schluss. Nur etwa 490 Millionen Stellungen brauchen wirklich 20 Züge, ungefähr eine von 90 Milliarden.", lauf);
-        s.sage("Eine davon bauen wir jetzt, den Superflip.");
-        await superflip(420, lauf); await warte(5500, lauf);
+        while (stufe < 20) {
+          if (SAETZE[stufe + 1]) s.sage(SAETZE[stufe + 1]);
+          await weiter(550, lauf);
+          await warte(SAETZE[stufe] ? 900 + SAETZE[stufe].length * 35 : 450, lauf);
+        }
+        await s.erzaehle("Bei 20 ist Schluss. Nur etwa 490 Millionen Stellungen brauchen wirklich 20 Züge, ungefähr eine von 90 Milliarden.", lauf);
+        await s.erzaehle("Eine davon siehst du gerade: den Superflip. Alle Steine sitzen am richtigen Platz, aber jede der zwölf Kanten ist gekippt.", lauf);
         s.sage("Mehr als 20 Züge braucht keine einzige Stellung. Das ist God’s Number, bewiesen im Juli 2010.");
-        await warte(3000, lauf);
+        await warte(4000, lauf);
       },
     };
   });

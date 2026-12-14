@@ -95,16 +95,18 @@
                                 <div data-feld="kippung"><span>Gekippte Kanten</span><b></b><small></small></div>
                                 <div data-feld="paritaet"><span>Vertauschung Ecken / Kanten</span><b></b><small></small></div>
                             </div>
+                            <p class="ma-leise">Die zwölf Welten, besucht: <strong data-feld="besucht">1</strong> von 12</p>
                             <div class="ma-welten" data-feld="welten" aria-hidden="true"></div>
                             <p class="ma-urteil" data-feld="urteil"></p></div>
                     </div>
-                    <p class="ma-untertitel" aria-live="polite">Die Messgeräte zeigen den Würfel links live. Die zwölf Kästchen sind die zwölf Welten, nur die mit dem Haken ist lösbar.</p>
+                    <p class="ma-untertitel" aria-live="polite">Die Messgeräte zeigen den Würfel live. Die Tafel zeigt, in welcher der zwölf Welten er gerade ist. Kombiniere die Schummel-Knöpfe, um alle zu erreichen.</p>
                     <div class="ma-knoepfe">
                         <button type="button" class="ma-knopf ma-haupt" data-los>▶ Abspielen</button>
                         <button type="button" class="ma-knopf" data-tu="mischen">20 Züge mischen</button>
                         <button type="button" class="ma-knopf" data-tu="trick" data-wert="ecke">Schummeln: Ecke verdrehen</button>
                         <button type="button" class="ma-knopf" data-tu="trick" data-wert="kante">Schummeln: Kante kippen</button>
                         <button type="button" class="ma-knopf" data-tu="trick" data-wert="tausch">Schummeln: 2 Kanten tauschen</button>
+                        <button type="button" class="ma-knopf" data-tu="rundgang">Alle 12 Welten besuchen</button>
                         <button type="button" class="ma-knopf" data-tu="neu">Zurücksetzen</button>
                     </div>
                 </div>
@@ -167,18 +169,23 @@
 
             <section class="ma-szene" id="gods-number" data-kurz="God’s Number">
                 <h2><span>7</span>Warum 20 Züge immer reichen</h2>
-                <p>Wie weit ist ein verdrehter Würfel höchstens vom Ziel entfernt? Mit dem Regler gehst du Zug für Zug nach außen. Alle 1000 Punkte zusammen sind die 43 Trillionen Stellungen.</p>
+                <p>Wie weit ist ein verdrehter Würfel höchstens vom Ziel entfernt? Mit dem Regler gehst du Zug für Zug nach außen, der Würfel dreht mit.</p>
                 <div class="ma-karte">
                     <div class="ma-buehne">
-                        <div class="ma-wuerfel"></div>
-                        <div class="ma-daten"><canvas class="ma-punkte" role="img" aria-label="1000 Punkte: Anteil der Stellungen, die mit der gewählten Zugzahl erreichbar sind"></canvas>
+                        <div class="ma-wuerfel"><span data-feld="flip">0 Züge</span></div>
+                        <div class="ma-daten"><div><p class="ma-leise">Neue Stellungen je Zugzahl, 0 bis 20</p>
+                            <div class="ma-turm" data-feld="saeulen" role="img" aria-label="Säulen: Zahl der Stellungen, die genau so viele Züge brauchen, von 0 bis 20 Zügen, logarithmisch"></div>
+                            <p class="ma-leise ma-fein">Eine Stufe höher bedeutet rund dreizehnmal so viele Stellungen.</p></div>
+                            <p class="ma-leise">Anteil an allen Stellungen, 1 Punkt = 1 Tausendstel</p>
+                            <canvas class="ma-punkte" role="img" aria-label="1000 Punkte: Anteil der Stellungen, die mit der gewählten Zugzahl erreichbar sind"></canvas>
                             <label class="ma-regler"><span class="ma-leise">Abstand vom gelösten Würfel: <strong data-feld="zuege">0</strong> Züge</span><input type="range" min="0" max="20" value="0"></label>
-                            <dl class="ma-werte"><dt>brauchen genau so viele</dt><dd data-feld="neu"></dd><dt>bis hierhin erreicht</dt><dd data-feld="anteil"></dd><dt>Superflip am Würfel</dt><dd data-feld="flip">0 Züge</dd></dl></div>
+                            <dl class="ma-werte"><dt>brauchen genau so viele</dt><dd data-feld="neu"></dd><dt>bis hierhin erreicht</dt><dd data-feld="anteil"></dd></dl></div>
                     </div>
                     <p class="ma-untertitel" aria-live="polite">Zieh den Regler oder drück auf Abspielen.</p>
                     <div class="ma-knoepfe">
                         <button type="button" class="ma-knopf ma-haupt" data-los>▶ Abspielen</button>
-                        <button type="button" class="ma-knopf" data-tu="superflip">Superflip in 20 Zügen bauen</button>
+                        <button type="button" class="ma-knopf" data-tu="superflip">Schnell zum Superflip</button>
+                        <button type="button" class="ma-knopf" data-tu="loesen">Auf kürzestem Weg lösen</button>
                     </div>
                 </div>
             </section>
