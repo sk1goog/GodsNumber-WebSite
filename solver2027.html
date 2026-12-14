@@ -100,11 +100,27 @@
                 <span class="gn-marke">als Nächstes</span>
                 <h3>Ideen für die nächste Version</h3>
                 <p>
-                Der Löser hängt jetzt in Stufe 4, der fertigen zweiten Ebene. Bei 90 % der Stillstände dort wäre die
-                kürzeste Verbesserung genau 7 Züge lang, also einen Zug länger, als die Kurzsuche reicht. Eine Suche
-                bis 7 Züge liegt deshalb nahe. Die Tabellen dafür werden aber deutlich größer, darum muss zuerst ein
-                Versuch zeigen, wie lange sie dauert. Bei gut 9 % der Stillstände reichen auch 8 Züge nicht. Dafür
-                brauche ich später eine andere Idee.</p>
+                Am meisten scheitert der Löser jetzt in Stufe 7, meist fehlen dann noch zwei gelbe Kanten und zwei
+                gelbe Ecken. Dort will ich zuerst nachrechnen, wie lang die fehlenden Verbesserungen sind. In Stufe 4
+                ist nur ein Problem übrig: Mittelkanten, die am richtigen Platz sitzen, aber verkehrt herum. Um so
+                eine Kante zu drehen, reichen 8 Züge nicht. Der Löser müsste lernen, kurz einen Schritt
+                zurückzugehen. Einfach noch weiter zu suchen ist zu teuer: Bis 9 Züge würde jede Suche etwa 13-mal so lange
+                dauern.</p>
+            </div>
+
+            <div class="gn-eintrag">
+                <span class="gn-marke">13.12.2026</span><span class="gn-marke besser">erste ganze Würfel</span>
+                <h3>v7.0 – Kurzsuche bis 8 Züge</h3>
+                <p>
+                In Stufe 4 fehlte der Kurzsuche fast immer genau ein Zug Reichweite. Jetzt sucht sie bis 8 statt
+                bis 6 Züge. Das Verfahren ist dasselbe, und eine Suche ohne Fund dauert nur rund
+                30 Millisekunden. <strong>Ergebnis:</strong> Auf 500 Stellungen gelingt die ganze zweite Ebene
+                (Stufe 4) bei <strong>84 % statt 11 %</strong>. Im Training war der Löser nach gut 15 Minuten in
+                Stufe 7. Und zum ersten Mal hat er Würfel ganz gelöst: <strong>55 von 500</strong>, mit 47 bis
+                90 Zügen, im Median 67. Etwas Glück war dabei: Alle 55 waren schon nach Stufe 7 fertig, weil die
+                letzten Steine nebenbei mit an ihren Platz kamen. Fehlte danach noch etwas, gelang der letzte Schritt
+                kein einziges Mal. Und in Stufe 7 wurde der Löser trotz 44 Minuten Training nicht besser, dort blieb
+                er bei 39 % stehen.</p>
             </div>
 
             <div class="gn-eintrag">

@@ -9,17 +9,22 @@
 
     // Die Hauptmessung je Version (Gegenproben und Zusatzläufe bleiben im Bericht)
     const VERSIONEN = [
-        { label: "v1.0-grundlage", kurz: "v1.0", name: "Grundlage" },
-        { label: "v2.0-drehungen", kurz: "v2.0", name: "Drehungen" },
+        { label: "v1.0-grundlage", kurz: "v1.0", name: "Grundlage", achse: "Start" },
+        { label: "v2.0-drehungen", kurz: "v2.0", name: "Drehungen", achse: "Drehen" },
         { label: "v3.0-zusammenfassen", kurz: "v3.0", name: "Zusammenfassen", achse: "Kürzen" },
         { label: "v4.0-erkunden", kurz: "v4.0", name: "Erkunden" },
         // v5.0 misst bis Stufe 3, die Zeile „gesamt“ ist darum nicht vergleichbar.
         // Werte bis zur ersten Ebene (Stufe 1 + 2) aus messungen/2026-12-04_v5.0-kurzsuche.csv.
-        { label: "v5.0-kurzsuche", kurz: "v5.0", name: "Kurzsuche",
+        { label: "v5.0-kurzsuche", kurz: "v5.0", name: "Kurzsuche", achse: "4 Züge",
           bisErsteEbene: { quote: 0.87, median: 26, mittel: 25.7, min: 17, max: 33, anzahl: 100 } },
         // Ebenso v6.0 (misst bis Stufe 4), aus messungen/2026-12-12_v6.0-kurzsuche-6.csv.
-        { label: "v6.0-kurzsuche-6", kurz: "v6.0", name: "Schnelle Kurzsuche", achse: "Schnell",
+        { label: "v6.0-kurzsuche-6", kurz: "v6.0", name: "Schnelle Kurzsuche", achse: "6 Züge",
           bisErsteEbene: { quote: 1, median: 25, mittel: 25.4, min: 16, max: 33, anzahl: 100 } },
+        // Ebenso v7.0 (misst bis Stufe 7), aus messungen/2026-12-13_v7.0-kurzsuche-8.csv.
+        // Stufe 8 wurde extra gemessen, auf einer Kopie der Datenbank mit 500 anderen Stellungen.
+        { label: "v7.0-kurzsuche-8", kurz: "v7.0", name: "Kurzsuche bis 8 Züge", achse: "8 Züge",
+          ganzGeloest: "v7.0-bis-stufe-8-kurzsuche-8",
+          bisErsteEbene: { quote: 1, median: 25.5, mittel: 25.4, min: 16, max: 33, anzahl: 100 } },
     ];
 
     const prozent = (q, stellen = 0) =>
@@ -112,11 +117,21 @@
             el("h4", { class: "h6 mb-1", text: `Stufe ${st.nummer}: ${st.name}` }),
             el("p", { class: "mb-2", text: info.text }),
         ]);
-        if (m && m.quote > 0) {
+        const ganz = st.nummer === 8 && version.ganzGeloest
+            && d.messungen.find((x) => x.label === version.ganzGeloest && x.stufe === "gesamt");
+        if (ganz && ganz.quote > 0) {
+            text.append(el("p", { class: "mb-2" }, [
+                document.createTextNode("In einer Zusatzmessung waren "),
+                el("strong", { text: `${Math.round(ganz.quote * ganz.anzahl)} von ${ganz.anzahl} Würfeln` }),
+                document.createTextNode(" ganz gelöst, im Median mit "),
+                el("strong", { text: `${zahl(ganz.zuege_median, ganz.zuege_median % 1 ? 1 : 0)} Zügen` }),
+                document.createTextNode(` (${version.kurz}). Trainiert hat der Löser diese Stufe noch nicht.`),
+            ]));
+        } else if (m && m.quote > 0) {
             text.append(el("p", { class: "mb-2" }, [
                 el("strong", { text: prozent(m.quote) }),
                 document.createTextNode(` der ${m.anzahl} Test-Stellungen kommen bis hierher. Für diese Stufe braucht der Löser im Median `),
-                el("strong", { text: `${zahl(m.zuege_median, m.zuege_median % 1 ? 1 : 0)} Züge` }),
+                el("strong", { text: `${zahl(m.zuege_median, m.zuege_median % 1 ? 1 : 0)} ${m.zuege_median === 1 ? "Zug" : "Züge"}` }),
                 document.createTextNode(` (${version.kurz}).`),
             ]));
         } else {
