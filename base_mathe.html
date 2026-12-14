@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" lang="de">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>Die Mathematik des Würfels, animiert | GodsNumber</title>
+        <meta name="description" content="Die Mathematik des Rubik’s Cube in sieben animierten Szenen: 43 Trillionen Stellungen, drei unverletzliche Gesetze, Kommutatoren und God’s Number 20 – zum Zusehen und Ausprobieren."/>
+        <link rel="canonical" href="https://www.godsnumber.de/base_mathe.html"/>
+        <meta property="og:title" content="Die Mathematik des Würfels, animiert | GodsNumber"/>
+        <meta property="og:description" content="Sieben animierte Szenen mit 3D-Würfel: vom Zählen der Stellungen bis zu God’s Number 20."/>
+        <meta property="og:image" content="https://www.godsnumber.de/assets/img/MathsFormulas.jpg"/>
+        <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css"/>
+        <link rel="stylesheet" href="assets/css/styles.css"/>
+        <link rel="stylesheet" href="assets/css/mathe.css"/>
+        <link rel="icon" href="favicon.png" type="image/png"/>
+        <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+    </head>
+    <body class="d-flex flex-column min-vh-100">
+        <nav class="navbar navbar-expand-md my-navbar-bg mb-0 pb-0">
+            <div class="container-fluid"><a href="index.html"><img src="assets/img/GodCubeLogo.png" alt="GodsNumber – zur Startseite" class="pb-0 gn-logo"/></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navcol-2" aria-controls="navcol-2" aria-expanded="false"><span class="visually-hidden">Menü öffnen</span><span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navcol-2">
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Start</a></li>
+                        <li class="nav-item"><a class="nav-link" href="solver2027.html">Solver 2027</a></li>
+                        <li class="nav-item"><a class="nav-link" href="scripts.html">Skripte</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="base.html">Grundlagen</a></li>
+                        <li class="nav-item"><a class="nav-link" href="algs.html">Lösungswege</a></li>
+                        <li class="nav-item"><a class="nav-link" href="links.html">Links</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">Über mich</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <main class="container flex-fill py-4 ma">
+            <a class="gn-zurueck" href="base.html">← Zurück zu Grundlagen</a>
+            <header class="ma-kopf">
+                <h1>Die Mathematik des Würfels, animiert</h1>
+                <p class="lead">Sieben kurze Szenen zeigen, was in dem bunten Würfel steckt: riesige Zahlen, Gesetze, die niemand brechen kann, und die Antwort auf die Frage, warum 20 Züge immer reichen.</p>
+                <p>Lehn dich zurück und sieh dir alles als Film an, oder spiel jede Szene einzeln ab und probier sie selbst aus. Jeden Würfel kannst du mit der Maus oder dem Finger drehen.</p>
+                <button type="button" class="ma-knopf ma-haupt" id="film-start">▶ Film starten</button>
+                <ol class="ma-inhalt"><li><a href="#bausteine">Bausteine</a></li><li><a href="#zaehlen">Stellungen zählen</a></li><li><a href="#gesetze">Drei Gesetze</a></li><li><a href="#reihenfolge">Reihenfolge</a></li><li><a href="#rueckkehr">Rückkehr</a></li><li><a href="#kommutator">Kommutator</a></li><li><a href="#gods-number">God’s Number</a></li></ol>
+            </header>
+            <noscript><p>Für die Animationen wird JavaScript benötigt. Den Inhalt gibt es auch als Text auf der Seite <a href="base.html">Grundlagen</a>.</p></noscript>
+
+            <section class="ma-szene" id="bausteine" data-kurz="Bausteine">
+                <h2><span>1</span>Woraus der Würfel besteht</h2>
+                <p>Von außen sieht man 54 bunte Felder. Für die Mathematik zählen aber nicht die Felder, sondern die Steine, auf denen sie kleben.</p>
+                <div class="ma-karte">
+                    <div class="ma-buehne">
+                        <div class="ma-wuerfel"></div>
+                        <div class="ma-daten"><div class="ma-zahl" data-feld="zahl">26</div><p class="ma-leise" data-feld="text">sichtbare Steine</p></div>
+                    </div>
+                    <p class="ma-untertitel" aria-live="polite">Drück auf Abspielen oder zieh den Würfel selbst auseinander.</p>
+                    <div class="ma-knoepfe">
+                        <button type="button" class="ma-knopf ma-haupt" data-los>▶ Abspielen</button>
+                        <button type="button" class="ma-knopf" data-tu="sorte" data-wert="alle">Auseinanderziehen</button>
+                        <button type="button" class="ma-knopf" data-tu="sorte" data-wert="center">Mittelsteine</button>
+                        <button type="button" class="ma-knopf" data-tu="sorte" data-wert="corner">Ecken</button>
+                        <button type="button" class="ma-knopf" data-tu="sorte" data-wert="edge">Kanten</button>
+                        <button type="button" class="ma-knopf" data-tu="zusammen">Zusammensetzen</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="ma-szene" id="zaehlen" data-kurz="Stellungen zählen">
+                <h2><span>2</span>Wie aus 20 Steinen 43 Trillionen werden</h2>
+                <p>Kein Mensch und kein Computer hat alle Stellungen einzeln gezählt. Es reicht, den Würfel in Gedanken Stein für Stein zusammenzubauen.</p>
+                <div class="ma-karte">
+                    <div class="ma-buehne">
+                        <div class="ma-wuerfel"></div>
+                        <div class="ma-daten"><div class="ma-zahl klein" data-feld="zahl">43.252.003.274.489.856.000</div><p class="ma-leise" data-feld="faktor">43 Trillionen Stellungen</p>
+                            <div class="ma-skala" aria-hidden="true"><i data-feld="balken"></i></div>
+                            <p class="ma-leise">Jedes Zwanzigstel des Balkens bedeutet zehnmal so viel.</p>
+                            <ul class="ma-marken"><li data-ab="9.9">mehr als Menschen auf der Erde</li><li data-ab="17.64">mehr als Sekunden seit dem Urknall</li></ul></div>
+                    </div>
+                    <p class="ma-untertitel" aria-live="polite">Drück auf Abspielen und sieh zu, wie die Zahl mit jedem Stein wächst.</p>
+                    <div class="ma-knoepfe">
+                        <button type="button" class="ma-knopf ma-haupt" data-los>▶ Abspielen</button>
+                        <button type="button" class="ma-knopf" data-tu="ergebnis">Zum Ergebnis</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="ma-szene" id="gesetze" data-kurz="Drei Gesetze">
+                <h2><span>3</span>Drei Gesetze und zwölf Welten</h2>
+                <p>Egal wie wild du drehst: Drei Dinge ändern sich nie. Versuch, sie zu brechen. Mit Zügen klappt es nicht, nur mit Schummeln.</p>
+                <div class="ma-karte">
+                    <div class="ma-buehne">
+                        <div class="ma-wuerfel"></div>
+                        <div class="ma-daten"><div class="ma-messer">
+                                <div data-feld="drehung"><span>Summe der Eckendrehungen</span><b></b><small></small></div>
+                                <div data-feld="kippung"><span>Gekippte Kanten</span><b></b><small></small></div>
+                                <div data-feld="paritaet"><span>Vertauschung Ecken / Kanten</span><b></b><small></small></div>
+                            </div>
+                            <div class="ma-welten" data-feld="welten" aria-hidden="true"></div>
+                            <p class="ma-urteil" data-feld="urteil"></p></div>
+                    </div>
+                    <p class="ma-untertitel" aria-live="polite">Die Messgeräte zeigen den Würfel links live. Die zwölf Kästchen sind die zwölf Welten, nur die mit dem Haken ist lösbar.</p>
+                    <div class="ma-knoepfe">
+                        <button type="button" class="ma-knopf ma-haupt" data-los>▶ Abspielen</button>
+                        <button type="button" class="ma-knopf" data-tu="mischen">20 Züge mischen</button>
+                        <button type="button" class="ma-knopf" data-tu="trick" data-wert="ecke">Schummeln: Ecke verdrehen</button>
+                        <button type="button" class="ma-knopf" data-tu="trick" data-wert="kante">Schummeln: Kante kippen</button>
+                        <button type="button" class="ma-knopf" data-tu="trick" data-wert="tausch">Schummeln: 2 Kanten tauschen</button>
+                        <button type="button" class="ma-knopf" data-tu="neu">Zurücksetzen</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="ma-szene" id="reihenfolge" data-kurz="Reihenfolge">
+                <h2><span>4</span>Erst rechts, dann oben – oder umgekehrt?</h2>
+                <p>Zwei gleiche Würfel, zweimal dieselben zwei Züge, nur in anderer Reihenfolge. Kommt dasselbe heraus?</p>
+                <div class="ma-karte">
+                    <div class="ma-buehne zwei">
+                        <div class="ma-wuerfel" data-name="Linker Würfel"><span data-feld="links"></span></div>
+                        <div class="ma-wuerfel" data-name="Rechter Würfel"><span data-feld="rechts"></span></div>
+                        <div class="ma-daten ma-ergebnis"><div class="ma-zahl" data-feld="zahl">–</div><p class="ma-leise" data-feld="text">noch nichts gedreht</p></div>
+                    </div>
+                    <p class="ma-untertitel" aria-live="polite">Such dir ein Paar aus oder drück auf Abspielen.</p>
+                    <div class="ma-knoepfe">
+                        <button type="button" class="ma-knopf ma-haupt" data-los>▶ Abspielen</button>
+                        <button type="button" class="ma-knopf" data-tu="paar" data-wert="R U">R und U</button>
+                        <button type="button" class="ma-knopf" data-tu="paar" data-wert="F R">F und R</button>
+                        <button type="button" class="ma-knopf" data-tu="paar" data-wert="R L">R und L</button>
+                        <button type="button" class="ma-knopf" data-tu="paar" data-wert="U2 R2">U2 und R2</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="ma-szene" id="rueckkehr" data-kurz="Rückkehr">
+                <h2><span>5</span>Alles kehrt zurück</h2>
+                <p>Wiederhole irgendeine Zugfolge immer weiter. Erst wird das Chaos größer, aber irgendwann ist der Würfel von allein wieder gelöst. Immer.</p>
+                <div class="ma-karte">
+                    <div class="ma-buehne">
+                        <div class="ma-wuerfel"></div>
+                        <div class="ma-daten"><p class="ma-leise">Wiederholte Folge: <strong data-feld="folge"></strong></p><canvas class="ma-ring" role="img" aria-label="Ring: Zahl der richtig sitzenden Steine nach jeder Wiederholung"></canvas><p class="ma-leise" data-feld="kreise" style="min-height:3em"></p></div>
+                    </div>
+                    <p class="ma-untertitel" aria-live="polite">Jeder Strahl im Ring ist eine Wiederholung. Je länger er ist, desto mehr Steine sitzen richtig.</p>
+                    <div class="ma-knoepfe">
+                        <button type="button" class="ma-knopf ma-haupt" data-los>▶ Abspielen</button>
+                        <button type="button" class="ma-knopf" data-tu="folge" data-wert="R U R' U'">R U R′ U′</button>
+                        <button type="button" class="ma-knopf" data-tu="folge" data-wert="R U">R U</button>
+                        <button type="button" class="ma-knopf" data-tu="folge" data-wert="R U2 D' B D'">R U2 D′ B D′</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="ma-szene" id="kommutator" data-kurz="Kommutator">
+                <h2><span>6</span>Der Trick, nur drei Steine zu bewegen</h2>
+                <p>Jeder einzelne Zug bewegt acht Steine. Wie löst man dann das letzte Stück, ohne den Rest zu zerstören? Mit der Folge X Y X′ Y′, dem Kommutator. Graue Steine sitzen richtig, farbige nicht.</p>
+                <div class="ma-karte">
+                    <div class="ma-buehne">
+                        <div class="ma-wuerfel"></div>
+                        <div class="ma-daten"><div><span class="ma-zahl" data-feld="zahl">0</span> <span class="ma-leise">Steine sitzen gerade falsch</span></div><div class="ma-saeulen"><div class="ma-saeule"><div><i></i><b></b></div><strong>X</strong><code></code></div><div class="ma-saeule"><div><i></i><b></b></div><strong>Y</strong><code></code></div><div class="ma-saeule"><div><i></i><b></b></div><strong>X′</strong><code></code></div><div class="ma-saeule"><div><i></i><b></b></div><strong>Y′</strong><code></code></div></div><p class="ma-leise">Falsch sitzende Steine nach jedem Teil</p></div>
+                    </div>
+                    <p class="ma-untertitel" aria-live="polite">Drück auf Abspielen und achte darauf, wie das Chaos wächst und wieder verschwindet.</p>
+                    <div class="ma-knoepfe">
+                        <button type="button" class="ma-knopf ma-haupt" data-los>▶ Abspielen</button>
+                        <button type="button" class="ma-knopf" data-tu="ganz">Schnell durchlaufen</button>
+                        <button type="button" class="ma-knopf" data-tu="woanders">An anderer Stelle (A X A′)</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="ma-szene" id="gods-number" data-kurz="God’s Number">
+                <h2><span>7</span>Warum 20 Züge immer reichen</h2>
+                <p>Wie weit ist ein verdrehter Würfel höchstens vom Ziel entfernt? Mit dem Regler gehst du Zug für Zug nach außen. Alle 1000 Punkte zusammen sind die 43 Trillionen Stellungen.</p>
+                <div class="ma-karte">
+                    <div class="ma-buehne">
+                        <div class="ma-wuerfel"></div>
+                        <div class="ma-daten"><canvas class="ma-punkte" role="img" aria-label="1000 Punkte: Anteil der Stellungen, die mit der gewählten Zugzahl erreichbar sind"></canvas>
+                            <label class="ma-regler"><span class="ma-leise">Abstand vom gelösten Würfel: <strong data-feld="zuege">0</strong> Züge</span><input type="range" min="0" max="20" value="0"></label>
+                            <dl class="ma-werte"><dt>brauchen genau so viele</dt><dd data-feld="neu"></dd><dt>bis hierhin erreicht</dt><dd data-feld="anteil"></dd><dt>Superflip am Würfel</dt><dd data-feld="flip">0 Züge</dd></dl></div>
+                    </div>
+                    <p class="ma-untertitel" aria-live="polite">Zieh den Regler oder drück auf Abspielen.</p>
+                    <div class="ma-knoepfe">
+                        <button type="button" class="ma-knopf ma-haupt" data-los>▶ Abspielen</button>
+                        <button type="button" class="ma-knopf" data-tu="superflip">Superflip in 20 Zügen bauen</button>
+                    </div>
+                </div>
+            </section>
+
+            <p class="ma-leise">Alle Zähler berechnet die Seite live am Würfelmodell. Die Verteilung in Szene 7 stammt von <a class="gn-link" href="https://www.cube20.org/" target="_blank" rel="noopener">cube20.org</a>, die Werte ab 16 Zügen sind Schätzungen. Wie nah mein eigener Löser an die 20 herankommt, steht beim <a class="gn-link" href="solver2027.html">Solver 2027</a>.</p>
+            <div class="ma-filmleiste" hidden><span></span><button type="button" class="ma-knopf">■ Stopp</button></div>
+        </main>
+
+        <footer class="text-center py-4 my-navbar-bg">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-12 col-lg-6 text-center text-lg-start mb-3 mb-lg-0">
+                        <p class="text-muted mb-0">Copyright &copy; GodsNumber.de</p>
+                    </div>
+                    <div class="col-12 col-lg-6 text-center text-lg-end">
+                        <ul class="list-inline mb-0">
+                            <li class="list-inline-item"><a class="cube-link" href="impressum.html">Impressum</a></li>
+                            <li class="list-inline-item"><a class="cube-link" href="datenschutz.html">Datenschutz</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+        <script src="assets/vendor/three/0.147.0/three.min.js"></script>
+        <script src="assets/vendor/three/0.147.0/OrbitControls.js"></script>
+        <script src="assets/alg-guide/alg-guide.js"></script>
+        <script src="assets/scripts/mathe.js"></script>
+    </body>
+</html>
