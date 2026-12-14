@@ -218,6 +218,65 @@
     cursor: default;
 }
 
+/* Farbtabelle Version × Stufe */
+.gn-stufenkarte {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 2px;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.gn-stufenkarte th {
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    color: var(--gn-text-leise);
+    vertical-align: top;
+    text-align: center;
+    padding: 0.2rem 0.1rem;
+}
+
+.gn-stufenkarte th b {
+    display: block;
+    font-size: 0.875rem;
+    color: #212529;
+}
+
+.gn-stufenkarte th:first-child {
+    width: 20%;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.gn-stufenkarte td {
+    height: 2.5rem;
+    text-align: center;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.gn-stufenkarte td.leer {
+    color: var(--gn-text-leise);
+    font-weight: 400;
+}
+
+@media (max-width: 575px) {
+    .gn-stufenkarte .gn-stufenname,
+    .gn-stufenkarte .gn-prozent {
+        display: none;
+    }
+
+    .gn-stufenkarte th:first-child {
+        width: 2.4rem;
+    }
+
+    .gn-stufenkarte td {
+        font-size: 0.8rem;
+    }
+}
+
 .gn-tooltip {
     position: absolute;
     pointer-events: none;

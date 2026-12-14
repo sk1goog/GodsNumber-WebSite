@@ -250,6 +250,70 @@
         }).filter(Boolean);
     }
 
+    // Farbtabelle: je Version eine Zeile, je Stufe der Anteil der geschafften Stellungen
+    function stufenkarte(ziel, d) {
+        const hell = [234, 241, 248], dunkel = [29, 84, 138]; // ein Farbton, dunkler als --gn-akzent für lesbare Zahlen
+        const tip = el("div", { class: "gn-tooltip" });
+        ziel.style.position = "relative";
+
+        const kopf = el("tr", {}, [el("th", { scope: "col" }, [el("span", { class: "visually-hidden", text: "Version" })])]);
+        for (const st of d.stufen) {
+            kopf.append(el("th", { scope: "col" }, [
+                el("b", { text: st.nummer }), el("span", { class: "gn-stufenname", text: st.name }),
+            ]));
+        }
+
+        let zusatz = false;
+        const zeilen = VERSIONEN.map((v) => {
+            const zeile = el("tr", {}, [el("th", { scope: "row" }, [
+                el("b", { text: v.kurz }), el("span", { class: "gn-stufenname", text: v.name }),
+            ])]);
+            for (const st of d.stufen) {
+                const suche = (label) => d.messungen.find((x) => x.label === label && x.stufe === String(st.nummer));
+                let m = suche(v.label);
+                const extra = !m && st.nummer === 8 && Boolean(v.ganzGeloest);
+                if (extra) m = suche(v.ganzGeloest);
+                if (!m) {
+                    zeile.append(el("td", { class: "leer" }, [
+                        el("span", { "aria-hidden": "true", text: "–" }),
+                        el("span", { class: "visually-hidden", text: "nicht erreicht" }),
+                    ]));
+                    continue;
+                }
+                zusatz = zusatz || extra;
+                const farbe = hell.map((h, i) => Math.round(h + (dunkel[i] - h) * m.quote));
+                const zelle = el("td", {
+                    style: `background:rgb(${farbe.join(",")});color:${m.quote > 0.75 ? "#fff" : "#000"}`,
+                }, [
+                    document.createTextNode(zahl(m.quote * 100)),
+                    el("span", { class: "gn-prozent", text: " %" }),
+                    document.createTextNode(extra ? "*" : ""),
+                ]);
+                zelle.addEventListener("mousemove", (e) => {
+                    const box = ziel.getBoundingClientRect();
+                    tip.replaceChildren(el("b", { text: `${v.kurz} ${v.name}` }), el("br"),
+                        `Stufe ${st.nummer}, ${st.name}: ${Math.round(m.quote * m.anzahl)} von ${m.anzahl} Stellungen`);
+                    const links = e.clientX - box.left; // rechts genug Platz lassen
+                    tip.style.left = `${Math.max(0, Math.min(links + 12, box.width - tip.offsetWidth))}px`;
+                    tip.style.top = `${e.clientY - box.top + 18}px`;
+                    tip.style.opacity = 1;
+                });
+                zelle.addEventListener("mouseleave", () => (tip.style.opacity = 0));
+                zeile.append(zelle);
+            }
+            return zeile;
+        });
+
+        ziel.replaceChildren(
+            el("table", { class: "gn-stufenkarte" }, [
+                el("caption", { class: "visually-hidden", text: "Anteil der geschafften Stellungen je Version und Stufe in Prozent" }),
+                el("thead", {}, [kopf]), el("tbody", {}, zeilen),
+            ]),
+            el("div", { class: "gn-leise mt-2", text: "– im Training nicht erreicht, deshalb nicht gemessen" }),
+            ...(zusatz ? [el("div", { class: "gn-leise", text: "* Zusatzmessung mit 500 anderen Stellungen, diese Stufe ist noch nicht trainiert" })] : []),
+            tip);
+    }
+
     // Einfaches Säulendiagramm als SVG, eine Reihe, eine Achse
     function saeulen(ziel, daten, { wert, format, max, ziellinie, zielText, tooltip }) {
         const B = 360, H = 220, L = 38, R = 6, O = 22, U = 36;
@@ -322,6 +386,9 @@
         const tooltip = (p) =>
             `<b>${p.kurz} ${p.name}</b><br>erste Ebene gelöst: ${prozent(p.quote)}<br>` +
             `Züge: Median ${zahl(p.median, 1)}, Ø ${zahl(p.mittel, 1)}<br>kürzeste ${p.min}, längste ${p.max}`;
+
+        const k = document.getElementById("gn-stufenkarte");
+        if (k) stufenkarte(k, d);
 
         const q = document.getElementById("gn-verlauf-quote");
         if (q) saeulen(q, daten, {
