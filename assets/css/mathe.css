@@ -34,8 +34,9 @@
 /* feste Mindesthöhe, damit die Seite beim Wechsel der Sätze nicht springt */
 .ma-untertitel { margin: 0; padding: 14px 20px; min-height: 5.6em; display: flex; align-items: center; background: var(--ink); color: #fff; font-size: 1.04rem; }
 
-.ma-skala { position: relative; height: 14px; border-radius: 7px; background: #e6eaf1; margin: 6px 0 0; }
-.ma-skala i { position: absolute; inset: 0 auto 0 0; border-radius: 7px; background: var(--akzent); transition: width .3s; }
+.ma-rechnung { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: .94rem; }
+.ma-rechnung dt { font-weight: 400; color: var(--soft); }
+.ma-rechnung dd { margin: 0; font-variant-numeric: tabular-nums; min-height: 3.2em; }
 .ma-marken { list-style: none; margin: 0; padding: 0; font-size: .9rem; color: #8a91a0; }
 .ma-marken li::before { content: "○ "; }
 .ma-marken li.erreicht { color: var(--ink); }
@@ -67,7 +68,7 @@ canvas.ma-punkte { width: 100%; aspect-ratio: 40 / 25; }
 .ma-saeule i { background: #8a91a0; transition: height .4s; }
 .ma-saeule.an i, .ma-saeule:last-child i { background: var(--akzent); }
 .ma-saeule b { position: absolute; inset: 6px 0 auto; }
-.ma-saeule strong { display: block; margin-top: 4px; }
+.ma-saeule strong { display: block; margin-top: 4px; font-size: .86rem; line-height: 1.25; min-height: 2.5em; }
 .ma-saeule code { font-size: .78rem; color: var(--soft); }
 .ma-regler { display: grid; gap: 4px; }
 .ma-regler input { width: 100%; accent-color: var(--akzent); min-height: 32px; }
@@ -95,5 +96,6 @@ canvas.ma-punkte { width: 100%; aspect-ratio: 40 / 25; }
   .ma-knoepfe { padding: 12px 14px 16px; }
   .ma-untertitel { font-size: .98rem; min-height: 8.2em; padding: 12px 16px; }
   canvas.ma-ring { max-width: 220px; }
+  .ma-saeule strong { font-size: .8rem; min-height: 3.75em; }
 }
 @media (prefers-reduced-motion: reduce) { .ma * { transition: none !important; } }

@@ -41,7 +41,7 @@
                 <p class="lead">Sieben kurze Szenen zeigen, was in dem bunten Würfel steckt: riesige Zahlen, Gesetze, die niemand brechen kann, und die Antwort auf die Frage, warum 20 Züge immer reichen.</p>
                 <p>Lehn dich zurück und sieh dir alles als Film an, oder spiel jede Szene einzeln ab und probier sie selbst aus. Jeden Würfel kannst du mit der Maus oder dem Finger drehen.</p>
                 <button type="button" class="ma-knopf ma-haupt" id="film-start">▶ Film starten</button>
-                <ol class="ma-inhalt"><li><a href="#bausteine">Bausteine</a></li><li><a href="#zaehlen">Stellungen zählen</a></li><li><a href="#gesetze">Drei Gesetze</a></li><li><a href="#reihenfolge">Reihenfolge</a></li><li><a href="#rueckkehr">Rückkehr</a></li><li><a href="#kommutator">Kommutator</a></li><li><a href="#gods-number">God’s Number</a></li></ol>
+                <ol class="ma-inhalt"><li><a href="#bausteine">Bausteine</a></li><li><a href="#zaehlen">Stellungen zählen</a></li><li><a href="#gesetze">Drei Gesetze</a></li><li><a href="#reihenfolge">Reihenfolge</a></li><li><a href="#rueckkehr">Rückkehr</a></li><li><a href="#kommutator">Der Drei-Ecken-Trick</a></li><li><a href="#gods-number">God’s Number</a></li></ol>
             </header>
             <noscript><p>Für die Animationen wird JavaScript benötigt. Den Inhalt gibt es auch als Text auf der Seite <a href="base.html">Grundlagen</a>.</p></noscript>
 
@@ -72,9 +72,8 @@
                     <div class="ma-buehne">
                         <div class="ma-wuerfel"></div>
                         <div class="ma-daten"><div class="ma-zahl klein" data-feld="zahl">43.252.003.274.489.856.000</div><p class="ma-leise" data-feld="faktor">43 Trillionen Stellungen</p>
-                            <div class="ma-skala" aria-hidden="true"><i data-feld="balken"></i></div>
-                            <p class="ma-leise">Jedes Zwanzigstel des Balkens bedeutet zehnmal so viel.</p>
-                            <ul class="ma-marken"><li data-ab="9.9">mehr als Menschen auf der Erde</li><li data-ab="17.64">mehr als Sekunden seit dem Urknall</li></ul></div>
+                            <dl class="ma-rechnung"><dt>Ecken</dt><dd data-feld="ecken"></dd><dt>mal Kanten</dt><dd data-feld="kanten"></dd></dl>
+                            <ul class="ma-marken"><li data-ab="7.93">mehr als Einwohner in Deutschland</li><li data-ab="9.92">mehr als Menschen auf der Erde</li><li data-ab="17.64">mehr als Sekunden seit dem Urknall</li></ul></div>
                     </div>
                     <p class="ma-untertitel" aria-live="polite">Drück auf Abspielen und sieh zu, wie die Zahl mit jedem Stein wächst.</p>
                     <div class="ma-knoepfe">
@@ -110,11 +109,17 @@
                         <button type="button" class="ma-knopf" data-tu="neu">Zurücksetzen</button>
                     </div>
                 </div>
+                <details class="ma-mehr">
+                    <summary>Was messen die drei Geräte?</summary>
+                    <p><strong>Summe der Eckendrehungen:</strong> Jede Ecke sitzt gerade (0), einmal im Uhrzeigersinn verdreht (1) oder zweimal (2). Über alle acht Ecken zusammengezählt, ergibt das immer 0, 3, 6, 9 oder eine andere durch 3 teilbare Zahl.</p>
+                    <p><strong>Gekippte Kanten:</strong> Jede Kante sitzt richtig herum oder gekippt. Ein Zug kippt entweder gar keine oder eine gerade Anzahl, deshalb bleibt die Summe immer gerade.</p>
+                    <p><strong>Vertauschung:</strong> Wie oft müsste man zwei Ecken von Hand tauschen, bis alle am richtigen Platz sind? Und wie oft zwei Kanten? Beide Zahlen sind immer gleichzeitig gerade oder gleichzeitig ungerade. Nur zwei Kanten zu tauschen und sonst nichts, geht deshalb nicht.</p>
+                </details>
             </section>
 
             <section class="ma-szene" id="reihenfolge" data-kurz="Reihenfolge">
                 <h2><span>4</span>Erst rechts, dann oben – oder umgekehrt?</h2>
-                <p>Zwei gleiche Würfel, zweimal dieselben zwei Züge, nur in anderer Reihenfolge. Kommt dasselbe heraus?</p>
+                <p>Zwei gleiche Würfel, zweimal dieselben zwei Züge, nur in anderer Reihenfolge. Kommt dasselbe heraus? Die Buchstaben stehen für die Seite, die gedreht wird: R rechts, L links, U oben, D unten, F vorne, B hinten. Ein Strich (R′) heißt andersherum, eine 2 (R2) heißt halbe Drehung.</p>
                 <div class="ma-karte">
                     <div class="ma-buehne zwei">
                         <div class="ma-wuerfel" data-name="Linker Würfel"><span data-feld="links"></span></div>
@@ -134,11 +139,11 @@
 
             <section class="ma-szene" id="rueckkehr" data-kurz="Rückkehr">
                 <h2><span>5</span>Alles kehrt zurück</h2>
-                <p>Wiederhole irgendeine Zugfolge immer weiter. Erst wird das Chaos größer, aber irgendwann ist der Würfel von allein wieder gelöst. Immer.</p>
+                <p>Nimm einen gelösten Würfel und wiederhole immer dieselben Züge. Erst wird das Chaos größer, aber irgendwann ist der Würfel von allein wieder gelöst. Das klappt mit jeder Zugfolge.</p>
                 <div class="ma-karte">
                     <div class="ma-buehne">
                         <div class="ma-wuerfel"></div>
-                        <div class="ma-daten"><p class="ma-leise">Wiederholte Folge: <strong data-feld="folge"></strong></p><canvas class="ma-ring" role="img" aria-label="Ring: Zahl der richtig sitzenden Steine nach jeder Wiederholung"></canvas><p class="ma-leise" data-feld="kreise" style="min-height:3em"></p></div>
+                        <div class="ma-daten"><p class="ma-leise">Diese Züge immer wieder: <strong data-feld="folge"></strong></p><canvas class="ma-ring" role="img" aria-label="Ring: Zahl der richtig sitzenden Steine nach jeder Wiederholung"></canvas><p class="ma-leise" data-feld="kreise" style="min-height:3em"></p></div>
                     </div>
                     <p class="ma-untertitel" aria-live="polite">Jeder Strahl im Ring ist eine Wiederholung. Je länger er ist, desto mehr Steine sitzen richtig.</p>
                     <div class="ma-knoepfe">
@@ -150,21 +155,25 @@
                 </div>
             </section>
 
-            <section class="ma-szene" id="kommutator" data-kurz="Kommutator">
+            <section class="ma-szene" id="kommutator" data-kurz="Der Drei-Ecken-Trick">
                 <h2><span>6</span>Der Trick, nur drei Steine zu bewegen</h2>
-                <p>Jeder einzelne Zug bewegt acht Steine. Wie löst man dann das letzte Stück, ohne den Rest zu zerstören? Mit der Folge X Y X′ Y′, dem Kommutator. Graue Steine sitzen richtig, farbige nicht.</p>
+                <p>Jeder einzelne Zug bewegt acht Steine. Wie löst man dann das letzte Stück, ohne den Rest zu zerstören? Mit vier Schritten: hin, drehen, zurück, zurückdrehen. Grau sind die Steine, die richtig sitzen, farbig die falschen.</p>
                 <div class="ma-karte">
                     <div class="ma-buehne">
                         <div class="ma-wuerfel"></div>
-                        <div class="ma-daten"><div><span class="ma-zahl" data-feld="zahl">0</span> <span class="ma-leise">Steine sitzen gerade falsch</span></div><div class="ma-saeulen"><div class="ma-saeule"><div><i></i><b></b></div><strong>X</strong><code></code></div><div class="ma-saeule"><div><i></i><b></b></div><strong>Y</strong><code></code></div><div class="ma-saeule"><div><i></i><b></b></div><strong>X′</strong><code></code></div><div class="ma-saeule"><div><i></i><b></b></div><strong>Y′</strong><code></code></div></div><p class="ma-leise">Falsch sitzende Steine nach jedem Teil</p></div>
+                        <div class="ma-daten"><div><span class="ma-zahl" data-feld="zahl">0</span> <span class="ma-leise" data-feld="wort">Steine sitzen falsch</span></div><div class="ma-saeulen"><div class="ma-saeule"><div><i></i><b></b></div><strong>1. Hin</strong><code></code></div><div class="ma-saeule"><div><i></i><b></b></div><strong>2. Drehen</strong><code></code></div><div class="ma-saeule"><div><i></i><b></b></div><strong>3. Zurück</strong><code></code></div><div class="ma-saeule"><div><i></i><b></b></div><strong>4. Zurück&shy;drehen</strong><code></code></div></div><p class="ma-leise">So viele Steine sitzen nach jedem Schritt falsch</p></div>
                     </div>
                     <p class="ma-untertitel" aria-live="polite">Drück auf Abspielen und achte darauf, wie das Chaos wächst und wieder verschwindet.</p>
                     <div class="ma-knoepfe">
                         <button type="button" class="ma-knopf ma-haupt" data-los>▶ Abspielen</button>
                         <button type="button" class="ma-knopf" data-tu="ganz">Schnell durchlaufen</button>
-                        <button type="button" class="ma-knopf" data-tu="woanders">An anderer Stelle (A X A′)</button>
+                        <button type="button" class="ma-knopf" data-tu="woanders">Mit drei anderen Ecken</button>
                     </div>
                 </div>
+                <details class="ma-mehr">
+                    <summary>Wie heißt das in der Mathematik?</summary>
+                    <p>Nennt man Schritt 1 <strong>X</strong> und Schritt 2 <strong>Y</strong>, dann ist der Trick die Folge X Y X′ Y′. Sie heißt <strong>Kommutator</strong>. Stellt man einen Zug davor und nimmt ihn am Ende zurück, heißt das <strong>Konjugation</strong>: gleiche Wirkung an anderer Stelle.</p>
+                </details>
             </section>
 
             <section class="ma-szene" id="gods-number" data-kurz="God’s Number">

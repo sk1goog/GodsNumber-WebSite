@@ -241,11 +241,17 @@
         for (const art of ["alle", "center", "corner", "edge"]) await s.erzaehle(await sorte(art, lauf), lauf);
         await zusammen(lauf);
         tafel("4 + 4", "Ecken und Kanten pro Zug");
-        s.sage("Jeder Zug bewegt genau vier Ecken und vier Kanten. Eine Ecke landet dabei immer auf einem Eckenplatz, eine Kante immer auf einem Kantenplatz.");
-        await w.folge("R U F' L2 B' D", 650, lauf);
-        await warte(1500, lauf);
-        await w.folge("D' B L2 F U' R'", 260, lauf);
-        s.sage("Merke: 20 Steine bewegen sich, 8 Ecken und 12 Kanten. Alles Weitere ist die Frage, wo sie liegen und wie sie gedreht sind.");
+        s.sage("Jetzt drehen wir. Farbig sind nur die Steine, die der Zug bewegt: immer genau vier Ecken und vier Kanten.");
+        for (const seite of ["R", "U", "F"]) {
+          const mv = G.parseAlg(seite)[0];
+          w.neu("", w.modell.affected(mv).filter((c) => c.type !== "center").map((c) => c.name));
+          await warte(1200, lauf); await w.zug(mv, 1100, lauf); await warte(1100, lauf);
+        }
+        w.neu();
+        s.sage("Eine Ecke landet immer auf einem Eckenplatz, eine Kante immer auf einem Kantenplatz. Sie mischen sich nie.");
+        await w.folge("R U F' L2", 700, lauf); await warte(1500, lauf); await w.folge("L2 F U' R'", 350, lauf);
+        tafel("8 + 12", "bewegliche Ecken und Kanten");
+        s.sage("Merke: 20 Steine wandern, 8 Ecken und 12 Kanten. Ab jetzt geht es nur noch darum, wo sie liegen und wie sie gedreht sind.");
       },
     };
   });
@@ -262,29 +268,34 @@
       s.feld("zahl").textContent = zahl(n);
       s.feld("faktor").textContent = faktor;
       const log = n > 1n ? n.toString().length - 1 + Math.log10(Number(n.toString()[0] + "." + n.toString().slice(1, 8))) : 0;
-      s.feld("balken").style.width = (log / 20) * 100 + "%";
       $$("[data-ab]", s.el).forEach((m) => m.classList.toggle("erreicht", log >= +m.dataset.ab));
     };
-    const ende = () => { w.neu(); zeige(schritte.reduce((p, x) => p * BigInt(x.plaetze * x.lagen), 1n), "43 Trillionen Stellungen"); };
+    /** Die ersten k Faktoren als Rechnung, Ecken und Kanten in je einer Zeile */
+    const rechnung = (k) => {
+      const teil = (a, b) => schritte.slice(a, Math.min(b, k)).map((x) => x.plaetze * x.lagen).join(" × ");
+      s.feld("ecken").textContent = teil(0, 8) || "–"; s.feld("kanten").textContent = k > 8 ? teil(8, 20) : "–";
+    };
+    const ende = () => { w.neu(); rechnung(20); zeige(schritte.reduce((p, x) => p * BigInt(x.plaetze * x.lagen), 1n), "43 Trillionen Stellungen"); };
     ende();
     return {
       knoepfe: { ergebnis: async () => { ende(); s.sage("Das Ergebnis: 8! · 3⁷ · 12! · 2¹¹ / 2. Wer jede Sekunde eine Stellung ansieht, braucht rund 1,4 Billionen Jahre."); } },
       film: async (lauf) => {
         w.neu();
         w.modell.cubies.forEach((c) => c.type !== "center" && c.mesh.scale.setScalar(0.001)); w.zeichne();
-        let n = 1n; zeige(n, "noch kein Stein eingesetzt");
+        let n = 1n; rechnung(0); zeige(n, "noch kein Stein eingesetzt");
         await s.erzaehle("Wir bauen den Würfel Stein für Stein zusammen und zählen bei jedem, wie viele Möglichkeiten er hat.", lauf);
         for (let i = 0; i < schritte.length; i++) {
           const x = schritte[i], c = w.modell.cubies.find((q) => q.name === x.n);
           if (i === 0) s.sage("Die erste Ecke hat 8 freie Plätze und kann dort auf 3 Arten gedreht sein: 24 Möglichkeiten.");
-          if (i === 1) s.sage("Für die zweite Ecke sind noch 7 Plätze frei. Die Möglichkeiten werden malgenommen.");
+          if (i === 1) s.sage("Für die zweite Ecke sind noch 7 Plätze frei, wieder mal 3 Drehungen: 21. Jede davon passt zu jeder der 24 ersten, also malnehmen.");
           if (i === 7) s.sage("Die letzte Ecke hat keine Wahl mehr: Platz und Drehung stehen durch die anderen sieben fest.");
           if (i === 8) s.sage("Jetzt die Kanten: 12 freie Plätze, und jede kann normal oder gekippt sitzen.");
           if (i === 18) s.sage("Bei den letzten beiden Kanten greifen die Gesetze aus Szene 3: Ihre Plätze stehen schon fest, und nur eine darf noch wählen, ob sie gekippt ist.");
-          n *= BigInt(x.plaetze * x.lagen);
+          if (i === 10) s.sage("So geht es weiter: Mit jeder Kante wird ein Platz weniger frei, aber die Gesamtzahl wächst rasant.");
+          n *= BigInt(x.plaetze * x.lagen); rechnung(i + 1);
           zeige(n, `${i < 8 ? "Ecke " + (i + 1) : "Kante " + (i - 7)}: mal ${x.plaetze} ${x.plaetze === 1 ? "Platz" : "Plätze"} mal ${x.lagen} ${x.lagen === 1 ? "Lage" : "Lagen"}`);
           await verlauf(350, (t) => { c.mesh.scale.setScalar(Math.max(0.001, t)); w.zeichne(); }, lauf);
-          await warte(i < 2 || i === 8 ? 3600 : i === 7 || i === 18 ? 4600 : 420, lauf);
+          await warte(i < 2 || i === 8 ? 4200 : i === 7 || i === 18 ? 4600 : 420, lauf);
         }
         zeige(n, "43 Trillionen Stellungen");
         await s.erzaehle("Fertig: gut 43 Trillionen Stellungen. Wer jede Sekunde eine davon ansieht, braucht rund 1,4 Billionen Jahre, etwa hundertmal so lange, wie das Universum alt ist.", lauf);
@@ -399,20 +410,25 @@
   /* 4 – Reihenfolge */
   new Szene("reihenfolge", (s) => {
     const a = s.wuerfel(0), b = s.wuerfel(1);
-    const vergleiche = () => { const x = felder(a.modell), y = felder(b.modell); return Object.keys(x).filter((k) => x[k] !== y[k]).length; };
+    const SEITE = { R: "die rechte", L: "die linke", U: "die obere", D: "die untere", F: "die vordere", B: "die hintere" };
+    const wort = (z) => `${SEITE[z[0]]} Seite${z[1] === "2" ? " halb" : ""}`;
+    /** Plätze, auf denen die beiden Würfel verschieden aussehen */
+    const vergleiche = () => { const x = felder(a.modell), y = felder(b.modell); return new Set(Object.keys(x).filter((k) => x[k] !== y[k]).map((k) => k.split("|")[0])); };
+    const markiere = (wf, folge, plaetze) => wf.neu(folge, wf.modell.cubies.filter((c) => plaetze.has(String(c.pos))).map((c) => c.name));
     const zeige = (p, q) => {
       s.feld("links").textContent = schoen(`${p} ${q}`); s.feld("rechts").textContent = schoen(`${q} ${p}`);
     };
     const paar = async (text, ms, lauf) => {
       const [p, q] = text.split(" ");
       a.neu(); b.neu(); zeige(p, q); s.feld("zahl").textContent = "–"; s.feld("text").textContent = "noch nichts gedreht";
-      s.sage(`Links erst ${p}, dann ${q}. Rechts umgekehrt.`);
-      await warte(700, lauf);
+      s.sage(`Links drehen wir erst ${wort(p)}, dann ${wort(q)}. Rechts genau umgekehrt.`);
+      await warte(2200, lauf);
       await Promise.all([a.folge(`${p} ${q}`, ms, lauf), b.folge(`${q} ${p}`, ms, lauf)]);
-      const n = vergleiche();
+      const plaetze = vergleiche(), n = plaetze.size;
       s.feld("zahl").textContent = n;
-      s.feld("text").textContent = n ? "von 54 Feldern sind verschieden" : "Felder verschieden: beide Würfel sind gleich";
-      s.sage(n ? `Dieselben zwei Züge, andere Reihenfolge, anderes Ergebnis: ${n} Felder unterscheiden sich.` : `${p} und ${q} liegen sich gegenüber und berühren keinen gemeinsamen Stein. Hier ist die Reihenfolge egal.`);
+      s.feld("text").textContent = n ? "Stellen, an denen sich die Würfel unterscheiden" : "Unterschiede: beide Würfel sind gleich";
+      if (n) { await warte(1200, lauf); markiere(a, `${p} ${q}`, plaetze); markiere(b, `${q} ${p}`, plaetze); }
+      s.sage(n ? `Dieselben zwei Züge, aber ein anderes Ergebnis! Farbig sind nur die ${n} Stellen, an denen sich die beiden Würfel unterscheiden.` : "Kein Unterschied. Die beiden Seiten liegen sich gegenüber und haben keinen Stein gemeinsam, deshalb ist die Reihenfolge hier egal.");
       return n;
     };
     zeige("R", "U");
@@ -421,7 +437,7 @@
       film: async (lauf) => {
         await paar("R U", 900, lauf); await warte(4500, lauf);
         await paar("R L", 900, lauf); await warte(5000, lauf);
-        s.sage("Beim Rechnen mit Zahlen ist 3 mal 5 dasselbe wie 5 mal 3. Beim Würfel gilt das nicht, und genau das macht ihn schwer. Mathematiker sagen: Die Gruppe ist nicht kommutativ.");
+        s.sage("Beim Rechnen mit Zahlen ist 3 mal 5 dasselbe wie 5 mal 3. Beim Würfel gilt das nicht, und genau das macht ihn schwer.");
         await warte(4500, lauf);
       },
     };
@@ -455,8 +471,8 @@
     const laufe = async (folge, lauf) => {
       waehle(folge);
       const zuege = G.parseAlg(folge), n = daten.ordnung, langsam = n < 10 ? n : 2;
-      s.sage(`Wir wiederholen ${schoen(folge)} immer wieder. Die Strahlen zeigen, wie viele der 20 Steine nach jeder Runde richtig sitzen.`);
-      await warte(1200, lauf);
+      s.sage(`Wir drehen ${schoen(folge)} immer wieder${n < 10 ? "" : " (im Zeitraffer)"}. Jede Runde gibt einen Strahl. Je länger, desto mehr Steine sitzen richtig.`);
+      await warte(3000, lauf);
       const einzeln = async (ms) => { for (const z of zuege) await w.zug(z, ms, lauf); runde++; male(); };
       while (runde < langsam) await einzeln(n < 10 ? 190 : 260);
       // Zeitraffer: mehrere Runden pro Bild, die letzte wieder sichtbar gedreht
@@ -468,17 +484,17 @@
       }, lauf);
       while (runde < n) await einzeln(260);
       const l = daten.laengen, liste = l.length > 1 ? l.slice(0, -1).join(", ") + " und " + l[l.length - 1] : String(l[0]);
-      s.feld("kreise").textContent = `Kreislängen: ${liste}. Kleinstes gemeinsames Vielfaches: ${zahl(daten.kgv)}`;
-      s.sage(`Nach ${zahl(n)} Runden ist der Würfel wieder gelöst. Jeder Stein läuft in seinem eigenen Kreis; erst nach ${zahl(daten.kgv)} Runden sind alle gleichzeitig zu Hause.`);
+      s.feld("kreise").textContent = `${zahl(daten.kgv)} ist die kleinste Zahl, die durch ${liste} teilbar ist.`;
+      s.sage(`Nach ${zahl(n)} Runden wieder gelöst! Manche Steine sind alle ${l[0]} Runden zu Hause, andere erst alle ${l[l.length - 1]}. Wie bei Läufern auf verschieden langen Bahnen treffen sich alle erst jetzt.`);
     };
     waehle("R U");
     return {
       knoepfe: { folge: (lauf, wert) => laufe(wert, lauf) },
       film: async (lauf) => {
-        await laufe("R U R' U'", lauf); await warte(4800, lauf);
-        await laufe("R U", lauf); await warte(5500, lauf);
-        await laufe("R U2 D' B D'", lauf); await warte(5000, lauf);
-        s.sage("1260 ist der Rekord: Keine Zugfolge braucht mehr Wiederholungen, bis alles zurückkehrt.");
+        await laufe("R U R' U'", lauf); await warte(8500, lauf);
+        await laufe("R U", lauf); await warte(8500, lauf);
+        await laufe("R U2 D' B D'", lauf); await warte(8500, lauf);
+        s.sage("1260 Runden sind der Rekord. Keine Zugfolge braucht länger, bis der Würfel von selbst wieder gelöst ist.");
         await warte(3500, lauf);
       },
     };
@@ -499,6 +515,7 @@
       const n = geaendert();
       w.neu(bisher, n);                      // danach nur die veränderten Steine farbig
       s.feld("zahl").textContent = n.length;
+      s.feld("wort").textContent = n.length === 1 ? "Stein sitzt falsch" : "Steine sitzen falsch";
       return n.length;
     };
     const schritt = async (i, ms, lauf) => {
@@ -511,28 +528,29 @@
     const kurz = async (lauf, ms) => { leere(); for (let i = 0; i < 4; i++) { await schritt(i, ms, lauf); await warte(500, lauf); } };
     return {
       knoepfe: {
-        ganz: async (lauf) => { s.sage("X, Y, X rückwärts, Y rückwärts …"); await kurz(lauf, 330); s.sage("Übrig bleiben drei Ecken. Alle anderen 17 Steine sitzen wieder richtig."); },
+        ganz: async (lauf) => { s.sage("Hin, oben drehen, zurück, oben zurückdrehen …"); await kurz(lauf, 330); s.sage("Übrig bleiben drei Ecken. Die anderen 17 Steine sitzen wieder richtig."); },
         woanders: async (lauf) => {
-          leere(); s.sage(`Erst ${A}, dann der ganze Kommutator, dann ${A} rückgängig.`);
+          leere(); s.sage("Derselbe Trick für andere Ecken: Wir drehen vorher die vordere Seite halb herum, machen die vier Schritte und drehen sie wieder zurück.");
+          await warte(3500, lauf);
           await block(A, 400, lauf); await warte(500, lauf);
-          for (let i = 0; i < 4; i++) await schritt(i, 280, lauf);
-          saeulen.forEach((e) => e.classList.remove("an"));
+          for (const [, t] of teile) await block(t, 380, lauf);
+          await warte(500, lauf);
           const n = await block(inv(A), 400, lauf);
-          s.sage(`Wieder sind es nur ${n} Ecken, aber andere als vorher. Das ist die Konjugation A X A′: gleiche Wirkung, anderer Ort.`);
+          s.sage(`Wieder sitzen nur ${n} Ecken falsch, aber an anderen Plätzen. So lässt sich ein einziger Trick überall am Würfel einsetzen.`);
         },
       },
       film: async (lauf) => {
         leere();
-        await s.erzaehle("Wie ändert man nur wenige Steine, wenn jeder Zug gleich acht bewegt? Mit einem Trick: hin, her und beides wieder zurück.", lauf);
-        s.sage(`X ist die Folge ${schoen(X)}. Sie holt vorne rechts eine Ecke aus der oberen Ebene. Der Rest der oberen Ebene bleibt heil.`);
-        await schritt(0, 750, lauf); await warte(3800, lauf);
-        s.sage("Y dreht die obere Ebene weiter. Jetzt steht dort, wo vorher die eine Ecke war, eine andere.");
-        await schritt(1, 750, lauf); await warte(3800, lauf);
-        s.sage("X rückwärts räumt unten wieder auf, setzt die geholte Ecke aber an den falschen Platz.");
-        await schritt(2, 750, lauf); await warte(3800, lauf);
-        s.sage("Y rückwärts dreht die obere Ebene zurück …");
+        await s.erzaehle("Das Problem kurz vor Schluss: Fast alles ist gelöst, aber jeder Zug bringt acht Steine durcheinander. Dieser Trick aus vier Schritten hilft.", lauf);
+        s.sage("Schritt 1: Wir holen vorne rechts eine Ecke aus der oberen Ebene nach unten. Oben ist nur dieser eine Platz verändert, unten herrscht Chaos.");
+        await schritt(0, 750, lauf); await warte(5000, lauf);
+        s.sage("Schritt 2: Wir drehen die obere Ebene weiter. An dem Platz vorne rechts steht jetzt eine andere Ecke.");
+        await schritt(1, 750, lauf); await warte(4600, lauf);
+        s.sage("Schritt 3: Schritt 1 rückwärts. Unten stimmt alles wieder, bis auf eine Ecke: Dort ist jetzt die andere gelandet.");
+        await schritt(2, 750, lauf); await warte(5000, lauf);
+        s.sage("Schritt 4: Wir drehen die obere Ebene zurück …");
         const n = await schritt(3, 750, lauf);
-        await s.erzaehle(`… und fast alles ist wieder heil. Nur ${n} Ecken haben im Kreis die Plätze getauscht. Auf diesem Gedanken beruhen viele Lösungsschritte.`, lauf);
+        await s.erzaehle(`… und 17 Steine sitzen wieder richtig. Nur ${n} Ecken haben im Kreis die Plätze getauscht. Viele Schritte beim Lösen beruhen auf diesem Trick.`, lauf);
       },
     };
   });
